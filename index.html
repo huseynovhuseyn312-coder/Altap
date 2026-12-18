@@ -405,18 +405,26 @@
       "Chevrolet", "Nissan", "Ford", "Lada (VAZ)", "BYD", "Changan"
     ];
 
-    const REGIONS = [
-      "Bakı", "Abşeron", "Ağcabədi", "Ağdam", "Ağdaş", "Ağstafa", "Ağsu",
-      "Astara", "Babək", "Balakən", "Beyləqan", "Bərdə", "Biləsuvar", "Cəbrayıl",
-      "Cəlilabad", "Culfa", "Daşkəsən", "Füzuli", "Gədəbəy", "Gəncə", "Goranboy",
-      "Göyçay", "Göygöl", "Hacıqabul", "Xaçmaz", "Xankəndi", "Xızı", "Xocalı",
-      "Xocavənd", "İmişli", "İsmayıllı", "Kəlbəcər", "Kəngərli", "Kürdəmir",
-      "Laçın", "Lerik", "Lənkəran", "Masallı", "Mingəçevir", "Naftalan",
-      "Naxçıvan", "Neftçala", "Oğuz", "Ordubad", "Qax", "Qazax", "Qəbələ",
-      "Qobustan", "Quba", "Qubadlı", "Qusar", "Saatlı", "Sabirabad", "Salyan",
-      "Samux", "Sədərək", "Siyəzən", "Sumqayıt", "Şabran", "Şahbuz", "Şamaxı",
-      "Şəki", "Şəmkir", "Şərur", "Şuşa", "Tərtər", "Tovuz", "Ucar", "Yardımlı",
-      "Yevlax", "Zəngilan", "Zərdab", "Zaqatala"
+        const REGIONS = [
+      // Bakı rayonları
+      "Bakı (Binəqədi)", "Bakı (Xətai)", "Bakı (Xəzər)", "Bakı (Qaradağ)",
+      "Bakı (Nərimanov)", "Bakı (Nəsimi)", "Bakı (Nizami)", "Bakı (Pirallahı)",
+      "Bakı (Sabunçu)", "Bakı (Səbail)", "Bakı (Suraxanı)", "Bakı (Yasamal)",
+      // Respublika tabeli şəhərlər və rayonlar
+      "Abşeron", "Ağcabədi", "Ağdam", "Ağdaş", "Ağstafa", "Ağsu", "Astara",
+      "Babək", "Balakən", "Beyləqan", "Bərdə", "Biləsuvar", "Cəbrayıl",
+      "Cəlilabad", "Culfa", "Daşkəsən", "Füzuli", "Gədəbəy", "Gəncə",
+      "Goranboy", "Göyçay", "Göygöl", "Hacıqabul", "Xaçmaz", "Xankəndi",
+      "Xızı", "Xocalı", "Xocavənd", "İmişli", "İsmayıllı", "Kəlbəcər",
+      "Kəngərli", "Kürdəmir", "Laçın", "Lerik", "Lənkəran", "Masallı",
+      "Mingəçevir", "Naftalan", "Naxçıvan", "Neftçala", "Oğuz", "Ordubad",
+      "Qax", "Qazax", "Qəbələ", "Qobustan", "Quba", "Qubadlı", "Qusar",
+      "Saatlı", "Sabirabad", "Salyan", "Samux", "Sədərək", "Shahbuz",
+      "Siyəzən", "Sumqayıt", "Şabran", "Şahbuz", "Şamaxı", "Şəki",
+      "Şəmkir", "Şərur", "Şirvan", "Şuşa", "Tərtər", "Tovuz", "Ucar",
+      "Yardımlı", "Yevlax", "Zaqatala", "Zəngilan", "Zərdab"
+    ].filter((v, i, a) => !v.includes("Shahbuz") && a.indexOf(v) === i);
+
     ];
 
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70";
