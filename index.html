@@ -520,4 +520,122 @@
           <input id="pCredit" type="checkbox" />
           Kredit / Barter
         </label>
-        <div class="
+        <div class="modal-actions form-full">
+          <button class="btn btn-gold" type="submit">Elanı dərc et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      "Avtomobil", "Ehtiyat hissələri", "Əmlak", "Saat & Lüks",
+      "Elektronika", "Audio-video", "Məişət texnikası", "Mebel",
+      "Tikinti və təmir", "İş elanları", "Xidmətlər", "Geyim",
+      "Uşaq aləmi", "Heyvanlar", "İdman və hobbi"
+    ];
+
+    const CAR_MODELS = {
+      "Mercedes-Benz": ["C-Class", "E-Class", "S-Class", "GLE", "GLS", "G-Class"],
+      "BMW": ["3 Series", "5 Series", "7 Series", "X5", "X6", "X7"],
+      "Porsche": ["911", "Cayenne", "Macan", "Panamera"],
+      "Toyota": ["Camry", "Corolla", "RAV4", "Land Cruiser", "Prado"],
+      "Lexus": ["ES", "RX", "GX", "LX"],
+      "Hyundai": ["Elantra", "Sonata", "Tucson", "Santa Fe"],
+      "Kia": ["Cerato", "Optima / K5", "Sportage", "Sorento"],
+      "Audi": ["A4", "A6", "A8", "Q5", "Q7", "Q8"],
+      "Land Rover": ["Range Rover", "Range Rover Sport", "Defender", "Discovery"],
+      "Volkswagen": ["Golf", "Passat", "Tiguan", "Touareg"],
+      "Chevrolet": ["Cruze", "Malibu", "Equinox", "Tahoe"],
+      "Nissan": ["Sunny", "Teana", "X-Trail", "Patrol"],
+      "Ford": ["Focus", "Fusion", "Escape", "Explorer"],
+      "Lada (VAZ)": ["Niva", "Priora", "Granta", "Vesta"],
+      "BYD": ["Destroyer 05", "Qin Plus", "Song Plus", "Han"],
+      "Changan": ["Uni-V", "Uni-K", "CS55 Plus", "CS75 Plus"]
+    };
+    const CAR_BRANDS = Object.keys(CAR_MODELS);
+
+    const SYNONYMS = {
+      mersedes: "mercedes-benz", mercedes: "mercedes-benz", merse: "mercedes-benz",
+      ayfon: "iphone", iphone: "iphone",
+      porse: "porsche", porshe: "porsche",
+      bmv: "bmw",
+      ev: "menzil", villa: "menzil",
+      saat: "rolex", qolbaq: "rolex"
+    };
+
+    const POPULAR_QUERIES = ["Porsche Cayenne", "iPhone 16", "Rolex", "4 otaqlı mənzil", "Mercedes W213"];
+
+    const REGIONS = [
+      "Bakı", "Abşeron", "Ağcabədi", "Ağdam", "Ağdaş", "Ağstafa", "Ağsu", "Astara",
+      "Babək", "Balakən", "Beyləqan", "Bərdə", "Biləsuvar", "Cəbrayıl",
+      "Cəlilabad", "Culfa", "Daşkəsən", "Füzuli", "Gədəbəy", "Gəncə",
+      "Goranboy", "Göyçay", "Göygöl", "Hacıqabul", "Xaçmaz", "Xankəndi",
+      "Xızı", "Xocalı", "Xocavənd", "İmişli", "İsmayıllı", "Kəlbəcər",
+      "Kəngərli", "Kürdəmir", "Laçın", "Lerik", "Lənkəran", "Masallı",
+      "Mingəçevir", "Naftalan", "Naxçıvan", "Neftçala", "Oğuz", "Ordubad",
+      "Qax", "Qazax", "Qəbələ", "Qobustan", "Quba", "Qubadlı", "Qusar",
+      "Saatlı", "Sabirabad", "Salyan", "Samux", "Sədərək", "Siyəzən",
+      "Sumqayıt", "Şabran", "Şahbuz", "Şamaxı", "Şəki", "Şəmkir",
+      "Şərur", "Şirvan", "Şuşa", "Tərtər", "Tovuz", "Ucar", "Yardımlı",
+      "Yevlax", "Zaqatala", "Zəngilan", "Zərdab"
+    ];
+
+    const CATEGORY_FILTERS = {
+      "Avtomobil": [
+        { key: "brand", label: "Marka", type: "select", options: CAR_BRANDS },
+        { key: "model", label: "Model", type: "model", dependsOn: "brand" },
+        { key: "fuel", label: "Yanacaq", type: "select", options: ["Benzin", "Dizel", "Hibrid", "Plug-in Hibrid", "Elektrik", "Qaz"] },
+        { key: "gearbox", label: "Sürətlər qutusu", type: "select", options: ["Avtomat", "Mexaniki", "Variator", "Robot"] },
+        { key: "drive", label: "Ötürücü", type: "select", options: ["Ön", "Arxa", "Tam (4x4)"] },
+        { key: "body", label: "Ban növü", type: "select", options: ["Sedan", "SUV / Offroader", "Coupe", "Hetçbek", "Universal", "Pikap", "Minivan"] },
+        { key: "yearMin", label: "İl (min)", type: "number", placeholder: "2015", isMinFor: "year" },
+        { key: "yearMax", label: "İl (maks)", type: "number", placeholder: "2026", isMaxFor: "year" }
+      ],
+      "Ehtiyat hissələri": [
+        { key: "partType", label: "Hissə növü", type: "select", options: ["Mühərrik", "Asqı və əyləc", "Kuza və işıq", "Şin və disk", "Elektronika", "Salon", "Yağlar"] },
+        { key: "brand", label: "Uyğun marka", type: "select", options: CAR_BRANDS },
+        { key: "condition", label: "Vəziyyəti", type: "select", options: ["Yeni", "İşlənmiş (Orijinal)", "Dublikat"] }
+      ],
+      "Əmlak": [
+        { key: "dealType", label: "Elan növü", type: "select", options: ["Satış", "Kirayə (aylıq)", "Kirayə (günlük)"] },
+        { key: "propType", label: "Əmlak tipi", type: "select", options: ["Yeni tikili", "Köhnə tikili", "Həyət evi / Villa", "Torpaq", "Obyekt / Ofis"] },
+        { key: "rooms", label: "Otaq sayı", type: "select", options: ["1", "2", "3", "4", "5+"] },
+        { key: "deed", label: "Çıxarış (Kupça)", type: "select", options: ["Bəli", "Xeyr"] }
+      ],
+      "Saat & Lüks": [
+        { key: "movement", label: "Mexanizm / Rejim", type: "select", options: ["Avtomat (Mexaniki)", "Əl ilə qurulan", "Kvars", "Smart / Ağıllı", "Hibrid"] },
+        { key: "material", label: "Korpus", type: "select", options: ["Paslanmaz polad", "Qızıl (750/585)", "Titan", "Keramika", "Karbon"] },
+        { key: "condition", label: "Vəziyyəti", type: "select", options: ["Yeni (Qutu + sənəd)", "İdeal", "Sənədsiz"] }
+      ],
+      "Elektronika": [
+        { key: "deviceType", label: "Cihaz", type: "select", options: ["Telefon", "Noutbuk", "Planşet", "Oyun konsolu", "Aksesuar"] },
+        { key: "memory", label: "Yaddaş", type: "select", options: ["64 GB", "128 GB", "256 GB", "512 GB", "1 TB"] },
+        { key: "condition", label: "Vəziyyəti", type: "select", options: ["Yeni", "İşlənmiş"] }
+      ]
+    };
+
+    const SPEC_LABELS = {
+      brand: "Marka", model: "Model", fuel: "Yanacaq", gearbox: "Sürətlər qutusu",
+      drive: "Ötürücü", body: "Ban növü", year: "İl", partType: "Hissə növü",
+      condition: "Vəziyyəti", movement: "Mexanizm", material: "Korpus",
+      dealType: "Növ", propType: "Əmlak tipi", rooms: "Otaq sayı", deed: "Çıxarış",
+      deviceType: "Cihaz", memory: "Yaddaş"
+    };
+
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70";
+
+    const DEFAULT_LISTINGS = [
+      {
+        id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", city: "Bakı",
+        price: 168000, vip: true, credit: true, date: "Bu gün", phone: "994508848188",
+        imgs: [FALLBACK_IMG, "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=70"],
+        desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə.",
+        specs: { brand: "Porsche", model: "Cayenne", fuel: "Benzin", gearbox: "Avtomat", drive: "Tam (4x4)", body: "SUV / Offroader", year: 2023 }
+      },
+      {
+        id: 2, title: "Ağ Şəhərdə 4 otaqlı mənzil", cat: "Əmlak", city: "Bakı",
+        price: 490000, vip: true, credit: true, date: "Dünən", phone: "994508848188",
+        imgs: ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=70"],
+        desc: "Çıxarışlı, dizayner təmiri.",
+        specs:
