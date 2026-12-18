@@ -81,7 +81,6 @@
       padding: 12px 14px 48px;
     }
 
-    /* Sıx filtr paneli */
     .filters {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -91,7 +90,7 @@
     }
     .filter-row {
       display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr 1fr 1fr 1fr auto;
+      grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr 1fr 1fr auto;
       gap: 8px;
       align-items: center;
     }
@@ -123,7 +122,6 @@
     }
     .check-inline input { width: auto; }
 
-    /* Kateqoriyalar */
     .cats {
       display: flex;
       gap: 6px;
@@ -158,7 +156,6 @@
     .bar-info h2 { font-size: 16px; color: var(--gold); }
     .muted { color: var(--muted); font-size: 12.5px; }
 
-    /* Kompakt 4-5 sütunlu grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -232,7 +229,6 @@
       line-height: 1;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -300,7 +296,7 @@
           <option value="">Bütün markalar</option>
         </select>
         <select id="citySelect" onchange="render()">
-          <option value="">Bütün rayon/şəhər</option>
+          <option value="">Bütün bölgələr</option>
         </select>
         <input id="minPrice" type="number" placeholder="Min AZN" oninput="render()" />
         <input id="maxPrice" type="number" placeholder="Maks AZN" oninput="render()" />
@@ -359,7 +355,7 @@
           </select>
         </div>
         <div>
-          <label class="muted">Rayon / Şəhər</label>
+          <label class="muted">Bölgə / Şəhər</label>
           <select id="pCity"></select>
         </div>
         <div>
@@ -405,12 +401,8 @@
       "Chevrolet", "Nissan", "Ford", "Lada (VAZ)", "BYD", "Changan"
     ];
 
-        const REGIONS = [
-      // Bakı rayonları
-      "Bakı (Binəqədi)", "Bakı (Xətai)", "Bakı (Xəzər)", "Bakı (Qaradağ)",
-      "Bakı (Nərimanov)", "Bakı (Nəsimi)", "Bakı (Nizami)", "Bakı (Pirallahı)",
-      "Bakı (Sabunçu)", "Bakı (Səbail)", "Bakı (Suraxanı)", "Bakı (Yasamal)",
-      // Respublika tabeli şəhərlər və rayonlar
+    const REGIONS = [
+      "Bakı",
       "Abşeron", "Ağcabədi", "Ağdam", "Ağdaş", "Ağstafa", "Ağsu", "Astara",
       "Babək", "Balakən", "Beyləqan", "Bərdə", "Biləsuvar", "Cəbrayıl",
       "Cəlilabad", "Culfa", "Daşkəsən", "Füzuli", "Gədəbəy", "Gəncə",
@@ -419,12 +411,10 @@
       "Kəngərli", "Kürdəmir", "Laçın", "Lerik", "Lənkəran", "Masallı",
       "Mingəçevir", "Naftalan", "Naxçıvan", "Neftçala", "Oğuz", "Ordubad",
       "Qax", "Qazax", "Qəbələ", "Qobustan", "Quba", "Qubadlı", "Qusar",
-      "Saatlı", "Sabirabad", "Salyan", "Samux", "Sədərək", "Shahbuz",
-      "Siyəzən", "Sumqayıt", "Şabran", "Şahbuz", "Şamaxı", "Şəki",
-      "Şəmkir", "Şərur", "Şirvan", "Şuşa", "Tərtər", "Tovuz", "Ucar",
-      "Yardımlı", "Yevlax", "Zaqatala", "Zəngilan", "Zərdab"
-    ].filter((v, i, a) => !v.includes("Shahbuz") && a.indexOf(v) === i);
-
+      "Saatlı", "Sabirabad", "Salyan", "Samux", "Sədərək", "Siyəzən",
+      "Sumqayıt", "Şabran", "Şahbuz", "Şamaxı", "Şəki", "Şəmkir",
+      "Şərur", "Şirvan", "Şuşa", "Tərtər", "Tovuz", "Ucar", "Yardımlı",
+      "Yevlax", "Zaqatala", "Zəngilan", "Zərdab"
     ];
 
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70";
@@ -466,8 +456,8 @@
       }
     ];
 
-    const STORAGE_KEY = "altap_listings_v2";
-    const FAV_KEY = "altap_favs_v2";
+    const STORAGE_KEY = "altap_listings_v4";
+    const FAV_KEY = "altap_favs_v4";
     let activeCat = "";
     let activeView = "all";
 
@@ -488,7 +478,7 @@
         CAR_BRANDS.map(b => `<option value="${b}">${b}</option>`).join("");
 
       const cityOpts = REGIONS.map(r => `<option value="${r}">${r}</option>`).join("");
-      document.getElementById("citySelect").innerHTML = `<option value="">Bütün rayon/şəhər</option>` + cityOpts;
+      document.getElementById("citySelect").innerHTML = `<option value="">Bütün bölgələr</option>` + cityOpts;
       document.getElementById("pCity").innerHTML = cityOpts;
 
       const catBar = document.getElementById("catBar");
@@ -672,3 +662,30 @@
       ev.preventDefault();
       const cat = document.getElementById("pCat").value;
       const list = getListings();
+      list.unshift({
+        id: Date.now(),
+        title: document.getElementById("pTitle").value.trim(),
+        cat,
+        brand: cat === "Avtomobil" ? document.getElementById("pBrand").value : "",
+        city: document.getElementById("pCity").value,
+        year: Number(document.getElementById("pYear").value || 0),
+        price: Number(document.getElementById("pPrice").value),
+        phone: document.getElementById("pPhone").value.trim(),
+        img: document.getElementById("pImg").value.trim() || FALLBACK_IMG,
+        desc: document.getElementById("pDesc").value.trim(),
+        vip: document.getElementById("pVip").checked,
+        date: "İndi"
+      });
+      saveListings(list);
+      ev.target.reset();
+      syncPostBrands();
+      closeModal("postModal");
+      setView("all");
+    }
+
+    initSelects();
+    updateFavCount();
+    render();
+  </script>
+</body>
+</html>
