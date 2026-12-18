@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AlTap.az — Lüks və Seçilmiş Elanlar</title>
+  <title>AlTap.az — Elanlar və Lüks Kataloq</title>
   <style>
     :root {
       --bg: #0b0b0d;
       --panel: #141418;
-      --panel-2: #1c1c22;
+      --panel-2: #1b1b21;
       --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-soft: rgba(212, 175, 55, 0.15);
       --text: #f5f3ee;
       --muted: #a4a096;
-      --border: rgba(212, 175, 55, 0.25);
-      --danger: #e05252;
+      --border: rgba(212, 175, 55, 0.24);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,51 +21,52 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.4;
     }
 
-    /* Üst menyu */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 11, 13, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 11, 13, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1200px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .logo {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-      text-decoration: none;
-    }
-    .nav-actions {
-      display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
     button, .btn, select, input, textarea {
       font: inherit;
-      border-radius: 10px;
+      border-radius: 8px;
     }
     .btn {
-      padding: 9px 14px;
+      padding: 7px 12px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
       cursor: pointer;
       font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .btn:hover { border-color: var(--gold); }
     .btn-gold {
@@ -76,46 +76,70 @@
     }
 
     .wrap {
-      max-width: 1200px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 12px 14px 48px;
     }
 
-    /* Axtarış və filtr paneli */
+    /* Sıx filtr paneli */
     .filters {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
-      gap: 10px;
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 14px;
-      margin-bottom: 20px;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
     }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr 1fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-extra {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .filter-extra.hidden { display: none; }
+
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 8px 10px;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid rgba(255,255,255,0.12);
     }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .check-inline input { width: auto; }
 
-    /* Kateqoriya düymələri */
+    /* Kateqoriyalar */
     .cats {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 18px;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
     }
     .cat-pill {
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
       white-space: nowrap;
       cursor: pointer;
+      font-size: 13px;
     }
     .cat-pill.active {
       background: var(--gold-soft);
@@ -124,38 +148,32 @@
       font-weight: 700;
     }
 
-    .section-title {
+    .bar-info {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 18px 0 12px;
+      margin-bottom: 8px;
+      gap: 8px;
     }
-    .section-title h2 {
-      font-size: 18px;
-      color: var(--gold);
-    }
-    .muted { color: var(--muted); font-size: 14px; }
+    .bar-info h2 { font-size: 16px; color: var(--gold); }
+    .muted { color: var(--muted); font-size: 12.5px; }
 
-    /* Elan şəbəkəsi */
+    /* Kompakt 4-5 sütunlu grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 10px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
+    .card:hover { border-color: var(--gold); }
     .thumb-wrap {
       position: relative;
       aspect-ratio: 4 / 3;
@@ -170,47 +188,48 @@
     }
     .badge-vip {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 7px;
+      left: 7px;
       background: var(--gold);
       color: #0b0b0d;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
     .card-body {
-      padding: 12px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 3px;
       flex: 1;
     }
-    .price {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gold);
-    }
+    .price { font-size: 16px; font-weight: 800; color: var(--gold); }
     .title {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .meta {
       margin-top: auto;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255,255,255,0.06);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 11.5px;
       color: var(--muted);
-      padding-top: 8px;
-      border-top: 1px solid rgba(255,255,255,0.06);
     }
     .fav-btn {
       background: transparent;
       border: none;
       color: var(--gold);
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
+      line-height: 1;
     }
 
     /* Modal */
@@ -221,44 +240,42 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--panel);
       border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 16px;
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
     .form-full { grid-column: 1 / -1; }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
-    @media (max-width: 900px) {
-      .filters { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 980px) {
+      .filter-row { grid-template-columns: 1fr 1fr 1fr; }
+      .filter-extra { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 560px) {
-      .filters, .form-grid { grid-template-columns: 1fr; }
+      .filter-row, .filter-extra, .form-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     }
   </style>
 </head>
@@ -267,8 +284,8 @@
     <div class="nav">
       <a class="logo" href="#top" onclick="resetView()">AlTap.az</a>
       <div class="nav-actions">
-        <button class="btn" id="btnAll" onclick="setView('all')">Bütün elanlar</button>
-        <button class="btn" id="btnFav" onclick="setView('fav')">Seçilmişlər (<span id="favCount">0</span>)</button>
+        <button class="btn" onclick="setView('all')">Elanlar</button>
+        <button class="btn" onclick="setView('fav')">Seçilmişlər (<span id="favCount">0</span>)</button>
         <button class="btn btn-gold" onclick="openPostModal()">+ Elan yerləşdir</button>
       </div>
     </div>
@@ -276,40 +293,50 @@
 
   <main class="wrap" id="top">
     <section class="filters">
-      <input id="qInput" type="search" placeholder="Axtarış (məs: Porsche, villa, Rolex)..." oninput="render()" />
-      <select id="citySelect" onchange="render()">
-        <option value="">Bütün şəhərlər</option>
-        <option value="Bakı">Bakı</option>
-        <option value="Biləsuvar">Biləsuvar</option>
-        <option value="Salyan">Salyan</option>
-        <option value="Gəncə">Gəncə</option>
-      </select>
-      <input id="minPrice" type="number" placeholder="Min AZN" oninput="render()" />
-      <input id="maxPrice" type="number" placeholder="Maks AZN" oninput="render()" />
-      <select id="sortSelect" onchange="render()">
-        <option value="vip">VIP / Seçilmiş</option>
-        <option value="new">Ən yenilər</option>
-        <option value="priceAsc">Ucuzdan bahaya</option>
-        <option value="priceDesc">Bahadan ucuza</option>
-      </select>
-      <button class="btn" onclick="clearFilters()">Sıfırla</button>
+      <div class="filter-row">
+        <input id="qInput" type="search" placeholder="Axtarış: model, ünvan, kod..." oninput="render()" />
+        <select id="catSelect" onchange="onCatSelectChange()"></select>
+        <select id="brandSelect" onchange="render()">
+          <option value="">Bütün markalar</option>
+        </select>
+        <select id="citySelect" onchange="render()">
+          <option value="">Bütün rayon/şəhər</option>
+        </select>
+        <input id="minPrice" type="number" placeholder="Min AZN" oninput="render()" />
+        <input id="maxPrice" type="number" placeholder="Maks AZN" oninput="render()" />
+        <button class="btn" type="button" onclick="toggleExtraFilters()">Ətraflı</button>
+      </div>
+
+      <div class="filter-extra hidden" id="extraFilters">
+        <input id="minYear" type="number" placeholder="İl (min, məs: 2018)" oninput="render()" />
+        <input id="maxYear" type="number" placeholder="İl (maks, məs: 2026)" oninput="render()" />
+        <select id="sortSelect" onchange="render()">
+          <option value="vip">Sıralama: VIP</option>
+          <option value="new">Ən yenilər</option>
+          <option value="priceAsc">Ucuzdan bahaya</option>
+          <option value="priceDesc">Bahadan ucuza</option>
+        </select>
+        <label class="check-inline">
+          <input id="onlyVip" type="checkbox" onchange="render()" />
+          Yalnız VIP elanlar
+        </label>
+        <button class="btn" type="button" onclick="clearFilters()">Sıfırla</button>
+      </div>
     </section>
 
     <div class="cats" id="catBar"></div>
 
-    <div class="section-title">
-      <h2 id="listTitle">VIP və Seçilmiş Elanlar</h2>
+    <div class="bar-info">
+      <h2 id="listTitle">Elanlar</h2>
       <span class="muted" id="resultCount">0 elan</span>
     </div>
     <div class="grid" id="listingsGrid"></div>
   </main>
 
-  <!-- Elan Detalları Modalı -->
   <div class="modal-backdrop" id="detailModal" onclick="closeOnBackdrop(event, 'detailModal')">
     <div class="modal" id="detailContent"></div>
   </div>
 
-  <!-- Yeni Elan Modalı -->
   <div class="modal-backdrop" id="postModal" onclick="closeOnBackdrop(event, 'postModal')">
     <div class="modal">
       <div class="modal-head">
@@ -319,44 +346,44 @@
       <form onsubmit="addListing(event)" class="form-grid">
         <div class="form-full">
           <label class="muted">Başlıq</label>
-          <input id="pTitle" required placeholder="Məs: Mercedes-Benz S500" />
+          <input id="pTitle" required placeholder="Məs: BMW X5 M Competition" />
         </div>
         <div>
           <label class="muted">Kateqoriya</label>
-          <select id="pCat">
-            <option value="Avtomobil">Avtomobil</option>
-            <option value="Əmlak">Əmlak</option>
-            <option value="Saat & Lüks">Saat & Lüks</option>
-            <option value="Elektronika">Elektronika</option>
+          <select id="pCat" onchange="syncPostBrands()"></select>
+        </div>
+        <div>
+          <label class="muted">Marka (Avtomobil üçün)</label>
+          <select id="pBrand">
+            <option value="">Seçilməyib</option>
           </select>
         </div>
         <div>
-          <label class="muted">Şəhər</label>
-          <select id="pCity">
-            <option value="Bakı">Bakı</option>
-            <option value="Biləsuvar">Biləsuvar</option>
-            <option value="Salyan">Salyan</option>
-            <option value="Gəncə">Gəncə</option>
-          </select>
+          <label class="muted">Rayon / Şəhər</label>
+          <select id="pCity"></select>
+        </div>
+        <div>
+          <label class="muted">İl (opsional)</label>
+          <input id="pYear" type="number" placeholder="2023" />
         </div>
         <div>
           <label class="muted">Qiymət (AZN)</label>
-          <input id="pPrice" type="number" required min="1" placeholder="25000" />
+          <input id="pPrice" type="number" required min="1" placeholder="95000" />
         </div>
         <div>
           <label class="muted">Telefon / WhatsApp</label>
-          <input id="pPhone" required placeholder="994508848188" />
+          <input id="pPhone" required value="994508848188" />
         </div>
         <div class="form-full">
-          <label class="muted">Şəkil linki (URL — boş qalsa standart şəkil düşəcək)</label>
+          <label class="muted">Şəkil linki (URL)</label>
           <input id="pImg" type="url" placeholder="https://..." />
         </div>
         <div class="form-full">
           <label class="muted">Təsvir</label>
           <textarea id="pDesc" rows="3" placeholder="Vəziyyəti, sənədlər, əlavə məlumat..."></textarea>
         </div>
-        <label class="form-full" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-          <input id="pVip" type="checkbox" style="width:auto;" />
+        <label class="check-inline form-full">
+          <input id="pVip" type="checkbox" />
           VIP nişanı ilə önə çıxar
         </label>
         <div class="modal-actions form-full">
@@ -367,41 +394,143 @@
   </div>
 
   <script>
-    const CATEGORIES = ["Hamısı", "Avtomobil", "Əmlak", "Saat & Lüks", "Elektronika"];
+    const CATEGORIES = [
+      "Avtomobil", "Əmlak", "Saat & Lüks", "Elektronika",
+      "İş elanları", "Xidmətlər", "Mebel", "Geyim"
+    ];
+
+    const CAR_BRANDS = [
+      "Mercedes-Benz", "BMW", "Porsche", "Toyota", "Lexus",
+      "Hyundai", "Kia", "Audi", "Land Rover", "Volkswagen",
+      "Chevrolet", "Nissan", "Ford", "Lada (VAZ)", "BYD", "Changan"
+    ];
+
+    const REGIONS = [
+      "Bakı", "Abşeron", "Ağcabədi", "Ağdam", "Ağdaş", "Ağstafa", "Ağsu",
+      "Astara", "Babək", "Balakən", "Beyləqan", "Bərdə", "Biləsuvar", "Cəbrayıl",
+      "Cəlilabad", "Culfa", "Daşkəsən", "Füzuli", "Gədəbəy", "Gəncə", "Goranboy",
+      "Göyçay", "Göygöl", "Hacıqabul", "Xaçmaz", "Xankəndi", "Xızı", "Xocalı",
+      "Xocavənd", "İmişli", "İsmayıllı", "Kəlbəcər", "Kəngərli", "Kürdəmir",
+      "Laçın", "Lerik", "Lənkəran", "Masallı", "Mingəçevir", "Naftalan",
+      "Naxçıvan", "Neftçala", "Oğuz", "Ordubad", "Qax", "Qazax", "Qəbələ",
+      "Qobustan", "Quba", "Qubadlı", "Qusar", "Saatlı", "Sabirabad", "Salyan",
+      "Samux", "Sədərək", "Siyəzən", "Sumqayıt", "Şabran", "Şahbuz", "Şamaxı",
+      "Şəki", "Şəmkir", "Şərur", "Şuşa", "Tərtər", "Tovuz", "Ucar", "Yardımlı",
+      "Yevlax", "Zəngilan", "Zərdab", "Zaqatala"
+    ];
+
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70";
 
     const DEFAULT_LISTINGS = [
       {
-        id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", city: "Bakı",
-        price: 168000, vip: true, date: "Bu gün", phone: "994508848188",
-        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70",
-        desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə, tam komplektasiya."
+        id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", brand: "Porsche",
+        city: "Bakı", year: 2023, price: 168000, vip: true, date: "Bu gün",
+        phone: "994508848188", img: FALLBACK_IMG,
+        desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə."
       },
       {
-        id: 2, title: "Ağ Şəhərdə 4 otaqlı lüks mənzil", cat: "Əmlak", city: "Bakı",
-        price: 490000, vip: true, date: "Dünən", phone: "994508848188",
+        id: 2, title: "BMW X5 xDrive40i", cat: "Avtomobil", brand: "BMW",
+        city: "Gəncə", year: 2021, price: 96000, vip: true, date: "Dünən",
+        phone: "994508848188",
+        img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=70",
+        desc: "M-paket, tam komplektasiya."
+      },
+      {
+        id: 3, title: "Ağ Şəhərdə 4 otaqlı mənzil", cat: "Əmlak", brand: "",
+        city: "Bakı", year: 2024, price: 490000, vip: true, date: "2 gün əvvəl",
+        phone: "994508848188",
         img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=70",
-        desc: "Çıxarışlı, panoramik görünüş, dizayner təmiri."
+        desc: "Çıxarışlı, panoramik mənzərə."
       },
       {
-        id: 3, title: "Rolex Datejust 41 Gold", cat: "Saat & Lüks", city: "Bakı",
-        price: 34500, vip: false, date: "2 gün əvvəl", phone: "994508848188",
+        id: 4, title: "Rolex Datejust 41 Gold", cat: "Saat & Lüks", brand: "",
+        city: "Bakı", year: 2025, price: 34500, vip: false, date: "3 gün əvvəl",
+        phone: "994508848188",
         img: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=70",
-        desc: "Qutu və sənədləri tamdır, orijinallığa zəmanət."
+        desc: "Qutu və sənədləri tamdır."
       },
       {
-        id: 4, title: "iPhone 16 Pro Max 512GB", cat: "Elektronika", city: "Salyan",
-        price: 2750, vip: false, date: "3 gün əvvəl", phone: "994508848188",
-        img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=70",
-        desc: "Bağlı qutu, rəsmi zəmanət."
+        id: 5, title: "Toyota Camry Hybrid", cat: "Avtomobil", brand: "Toyota",
+        city: "Biləsuvar", year: 2022, price: 46500, vip: false, date: "4 gün əvvəl",
+        phone: "994508848188",
+        img: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=70",
+        desc: "Səliqəli vəziyyətdə, az yürüş."
       }
     ];
 
-    const STORAGE_KEY = "altap_listings_v1";
-    const FAV_KEY = "altap_favs_v1";
-
-    let activeCat = "Hamısı";
+    const STORAGE_KEY = "altap_listings_v2";
+    const FAV_KEY = "altap_favs_v2";
+    let activeCat = "";
     let activeView = "all";
+
+    function initSelects() {
+      const catSelect = document.getElementById("catSelect");
+      catSelect.innerHTML = `<option value="">Bütün kateqoriyalar</option>` +
+        CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      const pCat = document.getElementById("pCat");
+      pCat.innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      const brandSelect = document.getElementById("brandSelect");
+      brandSelect.innerHTML = `<option value="">Bütün markalar</option>` +
+        CAR_BRANDS.map(b => `<option value="${b}">${b}</option>`).join("");
+
+      const pBrand = document.getElementById("pBrand");
+      pBrand.innerHTML = `<option value="">Marka seçin</option>` +
+        CAR_BRANDS.map(b => `<option value="${b}">${b}</option>`).join("");
+
+      const cityOpts = REGIONS.map(r => `<option value="${r}">${r}</option>`).join("");
+      document.getElementById("citySelect").innerHTML = `<option value="">Bütün rayon/şəhər</option>` + cityOpts;
+      document.getElementById("pCity").innerHTML = cityOpts;
+
+      const catBar = document.getElementById("catBar");
+      catBar.innerHTML =
+        `<button class="cat-pill active" data-cat="" onclick="selectCat('')">Hamısı</button>` +
+        CATEGORIES.map(c => `<button class="cat-pill" data-cat="${c}" onclick="selectCat('${c}')">${c}</button>`).join("");
+
+      syncBrandState();
+      syncPostBrands();
+    }
+
+    function syncBrandState() {
+      const cat = document.getElementById("catSelect").value;
+      const brandSelect = document.getElementById("brandSelect");
+      const isCar = cat === "Avtomobil" || cat === "";
+      brandSelect.disabled = !isCar;
+      if (!isCar) brandSelect.value = "";
+    }
+
+    function syncPostBrands() {
+      const pCat = document.getElementById("pCat").value;
+      const pBrand = document.getElementById("pBrand");
+      pBrand.disabled = pCat !== "Avtomobil";
+      if (pCat !== "Avtomobil") pBrand.value = "";
+    }
+
+    function onCatSelectChange() {
+      activeCat = document.getElementById("catSelect").value;
+      highlightCatBar();
+      syncBrandState();
+      render();
+    }
+
+    function selectCat(cat) {
+      activeCat = cat;
+      document.getElementById("catSelect").value = cat;
+      highlightCatBar();
+      syncBrandState();
+      render();
+    }
+
+    function highlightCatBar() {
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === activeCat);
+      });
+    }
+
+    function toggleExtraFilters() {
+      document.getElementById("extraFilters").classList.toggle("hidden");
+    }
 
     function getListings() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -425,21 +554,9 @@
       document.getElementById("favCount").textContent = getFavs().length;
     }
 
-    function renderCats() {
-      const bar = document.getElementById("catBar");
-      bar.innerHTML = CATEGORIES.map(c =>
-        `<button class="cat-pill ${c === activeCat ? "active" : ""}" onclick="selectCat('${c}')">${c}</button>`
-      ).join("");
-    }
-    function selectCat(cat) {
-      activeCat = cat;
-      renderCats();
-      render();
-    }
     function setView(view) {
       activeView = view;
-      document.getElementById("listTitle").textContent =
-        view === "fav" ? "Seçilmiş Elanlar" : "VIP və Seçilmiş Elanlar";
+      document.getElementById("listTitle").textContent = view === "fav" ? "Seçilmişlər" : "Elanlar";
       render();
     }
     function resetView() {
@@ -447,30 +564,39 @@
       clearFilters();
     }
     function clearFilters() {
-      activeCat = "Hamısı";
-      document.getElementById("qInput").value = "";
-      document.getElementById("citySelect").value = "";
-      document.getElementById("minPrice").value = "";
-      document.getElementById("maxPrice").value = "";
+      activeCat = "";
+      ["qInput", "catSelect", "brandSelect", "citySelect", "minPrice", "maxPrice", "minYear", "maxYear"]
+        .forEach(id => { document.getElementById(id).value = ""; });
       document.getElementById("sortSelect").value = "vip";
-      renderCats();
+      document.getElementById("onlyVip").checked = false;
+      highlightCatBar();
+      syncBrandState();
       render();
     }
 
     function render() {
       const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const cat = activeCat || document.getElementById("catSelect").value;
+      const brand = document.getElementById("brandSelect").value;
       const city = document.getElementById("citySelect").value;
       const minP = Number(document.getElementById("minPrice").value || 0);
       const maxP = Number(document.getElementById("maxPrice").value || Infinity);
+      const minY = Number(document.getElementById("minYear").value || 0);
+      const maxY = Number(document.getElementById("maxYear").value || 9999);
+      const onlyVip = document.getElementById("onlyVip").checked;
       const sort = document.getElementById("sortSelect").value;
       const favs = new Set(getFavs());
 
       let items = getListings().filter(item => {
         if (activeView === "fav" && !favs.has(item.id)) return false;
-        if (activeCat !== "Hamısı" && item.cat !== activeCat) return false;
+        if (cat && item.cat !== cat) return false;
+        if (brand && item.brand !== brand) return false;
         if (city && item.city !== city) return false;
+        if (onlyVip && !item.vip) return false;
         if (item.price < minP || item.price > maxP) return false;
-        if (q && !(`${item.title} ${item.cat} ${item.city} ${item.desc}`).toLowerCase().includes(q)) return false;
+        const yr = Number(item.year || 0);
+        if (yr && (yr < minY || yr > maxY)) return false;
+        if (q && !(`${item.title} ${item.brand || ""} ${item.cat} ${item.city} ${item.desc || ""}`).toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -496,12 +622,10 @@
           <div class="card-body">
             <div class="price">${Number(item.price).toLocaleString("az-AZ")} AZN</div>
             <div class="title">${item.title}</div>
-            <div class="muted">${item.cat}</div>
+            <div class="muted">${item.cat}${item.brand ? " • " + item.brand : ""}${item.year ? " • " + item.year : ""}</div>
             <div class="meta">
-              <span>${item.city} • ${item.date}</span>
-              <button class="fav-btn" title="Seçilmişlər" onclick="toggleFav(${item.id}, event)">
-                ${favs.has(item.id) ? "★" : "☆"}
-              </button>
+              <span>${item.city}, ${item.date}</span>
+              <button class="fav-btn" onclick="toggleFav(${item.id}, event)">${favs.has(item.id) ? "★" : "☆"}</button>
             </div>
           </div>
         </article>
@@ -517,12 +641,12 @@
           <h3>${item.title}</h3>
           <button class="btn" onclick="closeModal('detailModal')">Bağla</button>
         </div>
-        <div class="thumb-wrap" style="border-radius:12px;margin-bottom:14px;">
+        <div class="thumb-wrap" style="border-radius:10px;margin-bottom:10px;">
           <img src="${item.img || FALLBACK_IMG}" alt="${item.title}" onerror="this.src='${FALLBACK_IMG}'" />
         </div>
-        <div class="price" style="margin-bottom:8px;">${Number(item.price).toLocaleString("az-AZ")} AZN</div>
-        <p class="muted" style="margin-bottom:10px;">${item.cat} • ${item.city} • ${item.date}</p>
-        <p style="margin-bottom:14px;">${item.desc || "Əlavə məlumat qeyd olunmayıb."}</p>
+        <div class="price">${Number(item.price).toLocaleString("az-AZ")} AZN</div>
+        <p class="muted" style="margin:6px 0;">${item.cat}${item.brand ? " • " + item.brand : ""} • ${item.city}${item.year ? " • " + item.year + "-ci il" : ""}</p>
+        <p style="margin-bottom:10px;">${item.desc || "Əlavə məlumat qeyd olunmayıb."}</p>
         <div class="modal-actions">
           <a class="btn btn-gold" href="tel:+${phoneClean}">Zəng et</a>
           <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phoneClean}">WhatsApp</a>
@@ -532,41 +656,11 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
-    function openPostModal() {
-      document.getElementById("postModal").classList.add("open");
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-    function closeOnBackdrop(ev, id) {
-      if (ev.target.id === id) closeModal(id);
-    }
+    function openPostModal() { document.getElementById("postModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeOnBackdrop(ev, id) { if (ev.target.id === id) closeModal(id); }
 
     function addListing(ev) {
       ev.preventDefault();
+      const cat = document.getElementById("pCat").value;
       const list = getListings();
-      const newItem = {
-        id: Date.now(),
-        title: document.getElementById("pTitle").value.trim(),
-        cat: document.getElementById("pCat").value,
-        city: document.getElementById("pCity").value,
-        price: Number(document.getElementById("pPrice").value),
-        phone: document.getElementById("pPhone").value.trim(),
-        img: document.getElementById("pImg").value.trim() || FALLBACK_IMG,
-        desc: document.getElementById("pDesc").value.trim(),
-        vip: document.getElementById("pVip").checked,
-        date: "İndi"
-      };
-      list.unshift(newItem);
-      saveListings(list);
-      ev.target.reset();
-      closeModal("postModal");
-      setView("all");
-    }
-
-    renderCats();
-    updateFavCount();
-    render();
-  </script>
-</body>
-</html>
