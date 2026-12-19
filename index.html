@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>altap.az — Elan və Kataloq</title>
-  <meta name="description" content="altap.az: Tap.az, Turbo.az və Lalafo üslubunda kataloq, marka filtrləri, səbət və WhatsApp sifarişi." />
+  <title>altap.az — Kateqoriyalar və Çeşidlər</title>
+  <meta name="description" content="altap.az: geniş kateqoriyalar, alt-çeşidlər, markalar, səbət və WhatsApp sifarişi." />
   <link rel="canonical" href="https://altap.az/" />
   <meta name="theme-color" content="#0b0b0d" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -19,7 +19,6 @@
       --gold-2: #f4d57c;
       --ink: #f6f4ee;
       --muted: #a69f90;
-      --ok: #34d399;
     }
 
     body.light {
@@ -31,7 +30,6 @@
       --gold-2: #92400e;
       --ink: #111827;
       --muted: #4b5563;
-      --ok: #059669;
     }
 
     * { box-sizing: border-box; }
@@ -125,7 +123,7 @@
       margin: 16px auto 40px;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 260px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -148,7 +146,7 @@
     }
     .side-title:first-child { margin-top: 0; }
 
-    .filter-list { display: flex; flex-direction: column; gap: 5px; }
+    .filter-list { display: flex; flex-direction: column; gap: 4px; }
     .filter-item {
       text-align: left;
       border: 1px solid transparent;
@@ -181,78 +179,60 @@
       margin-bottom: 14px;
     }
 
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--gold); color: #0b0b0d; border-color: var(--gold); font-weight: 700; }
-
-    .grid {
+    .cat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 12px;
     }
 
-    .ad-card {
+    .cat-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      overflow: hidden;
+      padding: 14px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
 
-    .ad-thumb {
-      height: 112px;
-      background: linear-gradient(135deg, #1b1812, #2b2314);
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       border-bottom: 1px solid var(--line);
-      padding: 12px;
+      padding-bottom: 8px;
+    }
+
+    .cat-head h3 { margin: 0; font-size: 16px; color: var(--gold-2); }
+    .cat-head span { font-size: 12px; color: var(--muted); }
+
+    .sub-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sub-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sub-btn.selected {
+      background: var(--gold);
+      color: #0b0b0d;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .brands-line { font-size: 12px; color: var(--muted); }
+
+    .cat-foot {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
     }
-
-    body.light .ad-thumb {
-      background: linear-gradient(135deg, #e5e7eb, #f9fafb);
-    }
-
-    .ad-price {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gold-2);
-    }
-
-    .ad-badges {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .ad-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .ad-title { margin: 0; font-size: 15px; font-weight: 700; }
-    .ad-desc { margin: 0; font-size: 12px; color: var(--muted); flex: 1; }
-    .ad-meta { font-size: 11px; color: var(--ok); }
-
-    .ad-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .ad-actions .btn { flex: 1; padding: 7px 8px; font-size: 12px; text-align: center; }
 
     dialog {
       border: 1px solid var(--line);
@@ -280,10 +260,10 @@
 <body>
   <header class="topbar">
     <div class="topbar-in">
-      <a class="logo" href="#top">altap.az <span>ELAN</span></a>
+      <a class="logo" href="#top">altap.az <span>KATALOQ</span></a>
 
       <div class="searchbar">
-        <input id="q" type="search" placeholder="Model, marka və ya xüsusiyyət axtar..." />
+        <input id="q" type="search" placeholder="Kateqoriya, çeşid və ya marka axtar..." />
         <select id="city" aria-label="Şəhər">
           <option value="Bakı">Bakı</option>
           <option value="Sumqayıt">Sumqayıt</option>
@@ -302,12 +282,13 @@
 
   <div class="wrap" id="top">
     <aside class="sidebar">
-      <div class="side-title">Kateqoriyalar</div>
-      <div class="filter-list" id="catList">
-        <button class="filter-item active" data-cat="all" type="button">Hamısı <span>30</span></button>
-        <button class="filter-item" data-cat="smartfon" type="button">Smartfonlar <span id="c-smartfon"></span></button>
-        <button class="filter-item" data-cat="audio" type="button">Audio <span id="c-audio"></span></button>
-        <button class="filter-item" data-cat="aksesuar" type="button">Aksesuarlar <span id="c-aksesuar"></span></button>
+      <div class="side-title">Əsas kateqoriyalar</div>
+      <div class="filter-list" id="groupList">
+        <button class="filter-item active" data-group="all" type="button">Hamısı</button>
+        <button class="filter-item" data-group="elektronika" type="button">Elektronika</button>
+        <button class="filter-item" data-group="neqliyyat" type="button">Nəqliyyat</button>
+        <button class="filter-item" data-group="ev" type="button">Ev və Bağ</button>
+        <button class="filter-item" data-group="xidmet" type="button">Xidmətlər</button>
       </div>
 
       <div class="side-title">Markalar</div>
@@ -325,50 +306,30 @@
     <main>
       <div class="main-bar">
         <div>
-          <strong id="countLabel">30 elan</strong>
+          <strong id="countLabel">12 kateqoriya</strong>
           <span id="filterLabel" style="color:var(--muted);font-size:12px;margin-left:8px;"></span>
         </div>
-
-        <div class="chips">
-          <select id="sort" class="btn" aria-label="Sıralama">
-            <option value="default">Yeni elanlar</option>
-            <option value="price-asc">Əvvəlcə ucuz</option>
-            <option value="price-desc">Əvvəlcə baha</option>
-            <option value="az">A → Z</option>
-          </select>
-        </div>
+        <select id="sort" class="btn" aria-label="Sıralama">
+          <option value="default">Standart sıra</option>
+          <option value="az">A → Z</option>
+          <option value="subs">Çeşid sayına görə</option>
+        </select>
       </div>
 
-      <div id="grid" class="grid"></div>
+      <div id="catGrid" class="cat-grid"></div>
     </main>
   </div>
 
-  <dialog id="detailModal">
-    <div class="modal-h">
-      <h3 id="dTitle" style="margin:0;color:var(--gold-2);"></h3>
-      <button id="dClose" class="btn" type="button">Bağla</button>
-    </div>
-    <p id="dMeta" style="color:var(--muted);font-size:12px;"></p>
-    <p id="dSpec" style="line-height:1.5;"></p>
-    <div class="modal-f">
-      <strong id="dPrice" style="font-size:18px;color:var(--gold-2);"></strong>
-      <button id="dAdd" class="btn btn-gold" type="button">Səbətə at</button>
-    </div>
-  </dialog>
-
   <dialog id="cartModal">
     <div class="modal-h">
-      <h3 style="margin:0;color:var(--gold-2);">Səbət</h3>
+      <h3 style="margin:0;color:var(--gold-2);">Seçilmiş çeşidlər / Səbət</h3>
       <button id="cClose" class="btn" type="button">Bağla</button>
     </div>
     <div id="cartItems" class="cart-list"></div>
-    <input id="cartNote" class="note" type="text" placeholder="Çatdırılma ünvanı və ya qeyd..." />
-    <div class="modal-f" style="border-top:1px solid var(--line);padding-top:10px;">
-      <span>Cəmi: <strong id="cartSum" style="color:var(--gold-2);">0 AZN</strong></span>
-    </div>
-    <div class="modal-f" style="margin-top:12px;">
+    <input id="cartNote" class="note" type="text" placeholder="Şəhər, büdcə və ya əlavə qeyd..." />
+    <div class="modal-f">
       <button id="cartCopy" class="btn btn-gold" type="button">Kopyala</button>
-      <a id="cartWa" class="btn" href="#" target="_blank" rel="noopener">WhatsApp sifariş</a>
+      <a id="cartWa" class="btn" href="#" target="_blank" rel="noopener">WhatsApp sorğu</a>
       <button id="cartClear" class="btn" type="button">Təmizlə</button>
     </div>
   </dialog>
@@ -376,73 +337,43 @@
   <script>
     (function () {
       const WA = "994508848188";
-      const CART_KEY = "altap_cart_v2";
-      const THEME_KEY = "altap_market_theme_v1";
+      const CART_KEY = "altap_cat_cart_v1";
+      const THEME_KEY = "altap_cat_theme_v1";
 
-      const PRODUCTS = [
-        { id: "s-a35", cat: "smartfon", brand: "Samsung", title: "Galaxy A35 5G", price: 569, desc: "128 GB, 120 Hz AMOLED, 5G", spec: "Super AMOLED 120 Hz, 50 MP kamera, IP67, 5000 mAh." },
-        { id: "s-a54", cat: "smartfon", brand: "Samsung", title: "Galaxy A54 5G", price: 649, desc: "128 GB, 120 Hz AMOLED, IP67", spec: "120 Hz AMOLED, OIS kamera, suya davamlı korpus." },
-        { id: "s-a55", cat: "smartfon", brand: "Samsung", title: "Galaxy A55 5G", price: 779, desc: "256 GB, metal çərçivə, 120 Hz", spec: "Alüminium çərçivə, 50 MP kamera, IP67 qoruma." },
-        { id: "s-s24", cat: "smartfon", brand: "Samsung", title: "Galaxy S24", price: 1399, desc: "256 GB, kompakt flaqman, AI", spec: "120 Hz LTPO ekran, Galaxy AI, simsiz şarj." },
-        { id: "s-s24u", cat: "smartfon", brand: "Samsung", title: "Galaxy S24 Ultra", price: 2199, desc: "512 GB, S Pen, 200 MP", spec: "Titan korpus, S Pen, 200 MP əsas kamera." },
-        { id: "s-b2p", cat: "audio", brand: "Samsung", title: "Galaxy Buds2 Pro", price: 279, desc: "Hi-Fi TWS, ANC, IPX7", spec: "24-bit Hi-Fi Audio, ağıllı səsboğucu." },
-        { id: "s-45w", cat: "aksesuar", brand: "Samsung", title: "Super Fast Charger 45W", price: 75, desc: "USB-C sürətli adapter", spec: "PD 3.0 PPS dəstəyi, 45W çıxış." },
-
-        { id: "a-13", cat: "smartfon", brand: "Apple", title: "iPhone 13", price: 1129, desc: "128 GB, OLED, A15 Bionic", spec: "Super Retina XDR, ikili 12 MP kamera." },
-        { id: "a-15", cat: "smartfon", brand: "Apple", title: "iPhone 15", price: 1499, desc: "128 GB, Dynamic Island, USB-C", spec: "48 MP əsas kamera, USB-C, Dynamic Island." },
-        { id: "a-16", cat: "smartfon", brand: "Apple", title: "iPhone 16", price: 1749, desc: "128 GB, A18, Camera Control", spec: "A18 çip, Camera Control, uzun batareya." },
-        { id: "a-16pm", cat: "smartfon", brand: "Apple", title: "iPhone 16 Pro Max", price: 2599, desc: "256 GB, titan, 5x optik zum", spec: "6.9 düym ekran, 5x optik zum, 4K120 video." },
-        { id: "a-app2", cat: "audio", brand: "Apple", title: "AirPods Pro 2 (USB-C)", price: 449, desc: "Adaptiv ANC, MagSafe", spec: "H2 çip, Adaptiv Audio, Find My." },
-        { id: "a-magsafe", cat: "aksesuar", brand: "Apple", title: "MagSafe Adapter 20W", price: 69, desc: "Orijinal tip USB-C blok", spec: "20W sürətli şarj, qoruma sistemi." },
-        { id: "a-tag", cat: "aksesuar", brand: "Apple", title: "AirTag (1-pack)", price: 79, desc: "Find My izləmə nişanı", spec: "Dəqiq axtarış, IP67 qoruma." },
-
-        { id: "x-13c", cat: "smartfon", brand: "Xiaomi", title: "Redmi 13C", price: 279, desc: "128 GB, 90 Hz, 5000 mAh", spec: "50 MP kamera, 90 Hz ekran, 5000 mAh." },
-        { id: "x-14t", cat: "smartfon", brand: "Xiaomi", title: "Redmi Note 14 Pro", price: 529, desc: "256 GB, AMOLED, sürətli şarj", spec: "120 Hz ekran, yüksək performans." },
-        { id: "x-14", cat: "smartfon", brand: "Xiaomi", title: "Xiaomi 14", price: 1449, desc: "512 GB, Leica optika", spec: "Leica linzalar, LTPO ekran, 90W şarj." },
-        { id: "x-buds5", cat: "audio", brand: "Xiaomi", title: "Redmi Buds 5 Pro", price: 139, desc: "ANC, 38 saat işləmə", spec: "Çift sürücü, 52 dB ANC." },
-        { id: "x-pb", cat: "aksesuar", brand: "Xiaomi", title: "Power Bank 20000mAh 33W", price: 85, desc: "33W iki yönlü şarj", spec: "Eyni vaxtda 3 cihaz bağlantısı." },
-        { id: "x-67w", cat: "aksesuar", brand: "Xiaomi", title: "HyperCharge Adapter 67W", price: 65, desc: "67W sürətli enerji bloku", spec: "Qoruma çipi, sürətli doldurma." },
-
-        { id: "sn-xm5", cat: "audio", brand: "Sony", title: "WH-1000XM5", price: 599, desc: "ANC qulaqlıq, 30 saat", spec: "8 mikrofonlu ANC, LDAC, rahat yastıqlar." },
-        { id: "sn-wf5", cat: "audio", brand: "Sony", title: "WF-1000XM5", price: 469, desc: "TWS ANC, HD səs", spec: "V2 prosessor, aydın zəng mikrofonları." },
-        { id: "sn-ch720", cat: "audio", brand: "Sony", title: "WH-CH720N", price: 219, desc: "Yüngül ANC, 35 saat", spec: "192 qram, uzun batareya ömrü." },
-
-        { id: "h-x9b", cat: "smartfon", brand: "Honor", title: "Honor X9b", price: 599, desc: "256 GB, 5800 mAh, 108 MP", spec: "Zərbəyə davamlı AMOLED, 35W şarj." },
-        { id: "h-200", cat: "smartfon", brand: "Honor", title: "Honor 200", price: 949, desc: "512 GB, 100W şarj", spec: "Portret kamera sistemi, 100W SuperCharge." },
-        { id: "h-ear", cat: "audio", brand: "Honor", title: "Honor Choice Earbuds X5", price: 79, desc: "TWS, 35 saat işləmə", spec: "IP54 qoruma, aydın zəng." },
-        { id: "h-66w", cat: "aksesuar", brand: "Honor", title: "SuperCharge Adapter 66W", price: 59, desc: "USB-C 66W blok", spec: "Çoxqatlı qoruma, sürətli şarj." },
-
-        { id: "j-tune520", cat: "audio", brand: "JBL", title: "Tune 520BT", price: 119, desc: "Pure Bass, 57 saat", spec: "Bluetooth 5.3, multipoint bağlantı." },
-        { id: "j-go4", cat: "audio", brand: "JBL", title: "Go 4", price: 109, desc: "Portativ, IP67", spec: "Kompakt dinamik, toz və suya davamlı." },
-        { id: "j-flip6", cat: "audio", brand: "JBL", title: "Flip 6", price: 259, desc: "Güclü dinamik, IP67", spec: "PartyBoost, USB-C şarj, 12 saat." }
+      const CATEGORIES = [
+        { id: "smartfon", group: "elektronika", title: "Smartfonlar", brands: ["Apple", "Samsung", "Xiaomi", "Honor"], subs: ["Android", "iOS", "5G", "Flaqman", "Büdcə", "İki SIM", "Planşet"] },
+        { id: "audio", group: "elektronika", title: "Audio və Səs", brands: ["Sony", "JBL", "Apple", "Samsung"], subs: ["TWS", "ANC", "Studiya", "Dinamik", "Soundbar", "Mikrofon"] },
+        { id: "aksesuar", group: "elektronika", title: "Şarj və Aksesuar", brands: ["Apple", "Samsung", "Xiaomi", "Honor"], subs: ["Adapter", "Power Bank", "MagSafe", "Kabel", "İzləmə", "Qoruyucu"] },
+        { id: "noutbuk", group: "elektronika", title: "Kompüter və Ofis", brands: ["Apple", "Samsung", "Xiaomi"], subs: ["Noutbuk", "Monitor", "SSD", "Klaviatura", "Siçan", "Printer"] },
+        { id: "tv", group: "elektronika", title: "TV və Konsol", brands: ["Sony", "Samsung", "Xiaomi"], subs: ["4K TV", "OLED", "Konsol", "Gamepad", "VR", "Proyektor"] },
+        { id: "saat", group: "elektronika", title: "Ağıllı Saatlar", brands: ["Apple", "Samsung", "Xiaomi", "Honor"], subs: ["GPS", "Fitness", "AMOLED", "Kəmər", "E-SIM"] },
+        { id: "avto", group: "neqliyyat", title: "Avto Elektronika", brands: ["Xiaomi", "JBL", "Samsung"], subs: ["Videoregistrator", "Kompressor", "FM", "Naviqator", "Şarj"] },
+        { id: "moto", group: "neqliyyat", title: "Skuter və Mobillik", brands: ["Xiaomi", "Honor"], subs: ["Elektroskuter", "Velosiped", "Dəbilqə", "Batareya"] },
+        { id: "ev-tex", group: "ev", title: "Məişət Texnikası", brands: ["Samsung", "Xiaomi"], subs: ["Tozsoran", "Robot tozsoran", "Hava təmizləyici", "Ütü"] },
+        { id: "smart-home", group: "ev", title: "Ağıllı Ev", brands: ["Xiaomi", "Samsung", "Apple"], subs: ["Kamera", "Sensor", "Rozetka", "İşıqlandırma", "Hub"] },
+        { id: "servis", group: "xidmet", title: "Təmir və Servis", brands: ["Apple", "Samsung", "Xiaomi", "Sony"], subs: ["Ekran", "Batareya", "Diaqnostika", "Proqram", "Təmizlik"] },
+        { id: "topdan", group: "xidmet", title: "Korporativ və Topdan", brands: ["Apple", "Samsung", "Xiaomi", "Honor", "JBL"], subs: ["Ofis paketi", "Çatdırılma", "Zəmanət", "Müqavilə"] }
       ];
 
-      const catNames = { smartfon: "Smartfon", audio: "Audio", aksesuar: "Aksesuar" };
-      const grid = document.getElementById("grid");
+      const grid = document.getElementById("catGrid");
       const qEl = document.getElementById("q");
       const cityEl = document.getElementById("city");
       const sortEl = document.getElementById("sort");
       const countLabel = document.getElementById("countLabel");
       const filterLabel = document.getElementById("filterLabel");
-      const catBtns = Array.from(document.querySelectorAll("#catList .filter-item"));
+      const groupBtns = Array.from(document.querySelectorAll("#groupList .filter-item"));
       const brandBtns = Array.from(document.querySelectorAll("#brandList .filter-item"));
       const themeBtn = document.getElementById("themeBtn");
       const resetBtn = document.getElementById("resetBtn");
 
-      const dModal = document.getElementById("detailModal");
       const cModal = document.getElementById("cartModal");
       const cartItems = document.getElementById("cartItems");
       const cartCount = document.getElementById("cartCount");
-      const cartSum = document.getElementById("cartSum");
       const cartNote = document.getElementById("cartNote");
       const cartWa = document.getElementById("cartWa");
 
-      let cat = "all", brand = "all", activeDetail = null;
+      let group = "all", brand = "all";
       let cart = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
-
-      document.getElementById("c-smartfon").textContent = PRODUCTS.filter(p => p.cat === "smartfon").length;
-      document.getElementById("c-audio").textContent = PRODUCTS.filter(p => p.cat === "audio").length;
-      document.getElementById("c-aksesuar").textContent = PRODUCTS.filter(p => p.cat === "aksesuar").length;
 
       function applyTheme(light) {
         document.body.classList.toggle("light", light);
@@ -453,12 +384,10 @@
       function buildOrder() {
         const list = Object.values(cart);
         if (!list.length) return "";
-        const total = list.reduce((s, i) => s + i.qty * i.price, 0);
         const note = (cartNote.value || "").trim();
         return [
-          `Sifariş (altap.az • ${cityEl.value}):`,
-          ...list.map(i => `- ${i.brand} ${i.title} x${i.qty} (${i.qty * i.price} AZN)`),
-          `Cəmi: ${total} AZN`,
+          `Sorğu (altap.az • ${cityEl.value}):`,
+          ...list.map(i => `- ${i.title} x${i.qty}`),
           note ? `Qeyd: ${note}` : ""
         ].filter(Boolean).join("\n");
       }
@@ -468,33 +397,28 @@
         renderCart();
       }
 
-      function addCart(id) {
-        const p = PRODUCTS.find(x => x.id === id);
-        if (!p) return;
-        if (!cart[id]) cart[id] = { id: p.id, brand: p.brand, title: p.title, price: p.price, qty: 0 };
-        cart[id].qty += 1;
+      function toggleItem(key, title) {
+        if (cart[key]) delete cart[key];
+        else cart[key] = { key, title, qty: 1 };
         saveCart();
+        render();
       }
 
       function renderCart() {
         const list = Object.values(cart);
         cartCount.textContent = list.reduce((s, i) => s + i.qty, 0);
-        const sum = list.reduce((s, i) => s + i.qty * i.price, 0);
-        cartSum.textContent = `${sum} AZN`;
-
         if (!list.length) {
-          cartItems.innerHTML = "<p style='color:var(--muted)'>Səbət boşdur.</p>";
+          cartItems.innerHTML = "<p style='color:var(--muted)'>Heç bir çeşid seçilməyib.</p>";
           cartWa.href = `https://wa.me/${WA}`;
           return;
         }
-
         cartItems.innerHTML = list.map(i => `
           <div class="cart-row">
-            <div><strong>${i.brand} ${i.title}</strong><div style="font-size:12px;color:var(--muted)">${i.price} AZN</div></div>
+            <strong>${i.title}</strong>
             <div class="qty">
-              <button class="btn" type="button" data-dec="${i.id}">-</button>
+              <button class="btn" type="button" data-dec="${i.key}">-</button>
               <span>${i.qty}</span>
-              <button class="btn" type="button" data-inc="${i.id}">+</button>
+              <button class="btn" type="button" data-inc="${i.key}">+</button>
             </div>
           </div>
         `).join("");
@@ -503,45 +427,47 @@
 
       function render() {
         const q = (qEl.value || "").trim().toLowerCase();
-        const rows = PRODUCTS.filter(p =>
-          (cat === "all" || p.cat === cat) &&
-          (brand === "all" || p.brand === brand) &&
-          (!q || `${p.brand} ${p.title} ${p.desc} ${p.spec}`.toLowerCase().includes(q))
+        const rows = CATEGORIES.filter(c =>
+          (group === "all" || c.group === group) &&
+          (brand === "all" || c.brands.includes(brand)) &&
+          (!q || `${c.title} ${c.group} ${c.brands.join(" ")} ${c.subs.join(" ")}`.toLowerCase().includes(q))
         );
 
         rows.sort((a, b) => {
-          if (sortEl.value === "price-asc") return a.price - b.price;
-          if (sortEl.value === "price-desc") return b.price - a.price;
-          if (sortEl.value === "az") return `${a.brand} ${a.title}`.localeCompare(`${b.brand} ${b.title}`, "az");
+          if (sortEl.value === "az") return a.title.localeCompare(b.title, "az");
+          if (sortEl.value === "subs") return b.subs.length - a.subs.length;
           return 0;
         });
 
-        countLabel.textContent = `${rows.length} elan`;
-        filterLabel.textContent = `${cat === "all" ? "Hamısı" : catNames[cat]} • ${brand === "all" ? "Bütün markalar" : brand} • ${cityEl.value}`;
+        countLabel.textContent = `${rows.length} kateqoriya`;
+        filterLabel.textContent = `${group === "all" ? "Hamısı" : group} • ${brand === "all" ? "Bütün markalar" : brand} • ${cityEl.value}`;
 
-        grid.innerHTML = rows.length ? rows.map(p => `
-          <article class="ad-card" data-id="${p.id}">
-            <div class="ad-thumb">
-              <div class="ad-badges"><span>${p.brand}</span><span>${catNames[p.cat]}</span></div>
-              <div class="ad-price">${p.price} AZN</div>
+        grid.innerHTML = rows.length ? rows.map(c => `
+          <article class="cat-card">
+            <div class="cat-head">
+              <h3>${c.title}</h3>
+              <span>${c.subs.length} çeşid</span>
             </div>
-            <div class="ad-body">
-              <h3 class="ad-title">${p.title}</h3>
-              <p class="ad-desc">${p.desc}</p>
-              <div class="ad-meta">Stokda • ${cityEl.value}</div>
-              <div class="ad-actions">
-                <button class="btn detailBtn" type="button">Detal</button>
-                <button class="btn btn-gold addBtn" type="button">Səbətə</button>
-              </div>
+            <div class="brands-line">Markalar: ${c.brands.join(", ")}</div>
+            <div class="sub-list">
+              ${c.subs.map(s => {
+                const key = `${c.id}:${s}`;
+                const sel = !!cart[key];
+                return `<button class="sub-btn ${sel ? "selected" : ""}" type="button" data-key="${key}" data-title="${c.title} — ${s}">${s}</button>`;
+              }).join("")}
+            </div>
+            <div class="cat-foot">
+              <span style="font-size:12px;color:var(--muted)">${cityEl.value}</span>
+              <button class="btn btn-gold addAllBtn" type="button" data-id="${c.id}">Hamısını seç</button>
             </div>
           </article>
-        `).join("") : `<p style="color:var(--muted)">Uyğun elan tapılmadı.</p>`;
+        `).join("") : `<p style="color:var(--muted)">Uyğun kateqoriya tapılmadı.</p>`;
       }
 
-      catBtns.forEach(b => b.addEventListener("click", () => {
-        catBtns.forEach(x => x.classList.remove("active"));
+      groupBtns.forEach(b => b.addEventListener("click", () => {
+        groupBtns.forEach(x => x.classList.remove("active"));
         b.classList.add("active");
-        cat = b.dataset.cat;
+        group = b.dataset.group;
         render();
       }));
 
@@ -558,30 +484,27 @@
       themeBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("light")));
 
       resetBtn.addEventListener("click", () => {
-        cat = "all"; brand = "all"; qEl.value = ""; sortEl.value = "default";
-        catBtns.forEach(x => x.classList.toggle("active", x.dataset.cat === "all"));
+        group = "all"; brand = "all"; qEl.value = ""; sortEl.value = "default";
+        groupBtns.forEach(x => x.classList.toggle("active", x.dataset.group === "all"));
         brandBtns.forEach(x => x.classList.toggle("active", x.dataset.brand === "all"));
         render();
       });
 
       grid.addEventListener("click", e => {
-        const card = e.target.closest(".ad-card");
-        if (!card) return;
-        const p = PRODUCTS.find(x => x.id === card.dataset.id);
-        if (!p) return;
-        if (e.target.closest(".addBtn")) addCart(p.id);
-        if (e.target.closest(".detailBtn")) {
-          activeDetail = p;
-          document.getElementById("dTitle").textContent = p.title;
-          document.getElementById("dMeta").textContent = `${p.brand} • ${catNames[p.cat]} • ${cityEl.value}`;
-          document.getElementById("dSpec").textContent = p.spec;
-          document.getElementById("dPrice").textContent = `${p.price} AZN`;
-          dModal.showModal();
+        const sub = e.target.closest(".sub-btn");
+        if (sub) { toggleItem(sub.dataset.key, sub.dataset.title); return; }
+        const allBtn = e.target.closest(".addAllBtn");
+        if (allBtn) {
+          const c = CATEGORIES.find(x => x.id === allBtn.dataset.id);
+          if (!c) return;
+          c.subs.forEach(s => {
+            const key = `${c.id}:${s}`;
+            if (!cart[key]) cart[key] = { key, title: `${c.title} — ${s}`, qty: 1 };
+          });
+          saveCart();
+          render();
         }
       });
-
-      document.getElementById("dAdd").addEventListener("click", () => { if (activeDetail) addCart(activeDetail.id); dModal.close(); });
-      document.getElementById("dClose").addEventListener("click", () => dModal.close());
 
       document.getElementById("cartOpen").addEventListener("click", () => { renderCart(); cModal.showModal(); });
       document.getElementById("cClose").addEventListener("click", () => cModal.close());
@@ -593,7 +516,7 @@
         if (dec && cart[dec]) { cart[dec].qty -= 1; if (cart[dec].qty <= 0) delete cart[dec]; saveCart(); }
       });
 
-      document.getElementById("cartClear").addEventListener("click", () => { cart = {}; saveCart(); });
+      document.getElementById("cartClear").addEventListener("click", () => { cart = {}; saveCart(); render(); });
       document.getElementById("cartCopy").addEventListener("click", async () => {
         const t = buildOrder();
         if (!t) return;
