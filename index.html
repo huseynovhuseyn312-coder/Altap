@@ -25,7 +25,7 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       font-size: 13.5px;
       line-height: 1.38;
-      padding-bottom: 78px;
+      padding-bottom: 84px;
     }
 
     header {
@@ -141,13 +141,76 @@
       display: flex; justify-content: space-between; align-items: center; font-size: 10.8px; color: var(--muted); gap: 4px;
     }
     .card-actions-mini { display: flex; align-items: center; gap: 6px; }
-    .mini-link { background: transparent; border: none; color: var(--muted); font-size: 10.5px; cursor: pointer; }
+    .mini-link { background: transparent; border: none; color: var(--muted); font-size: 11px; cursor: pointer; }
     .mini-link.active, .mini-link:hover { color: var(--gold); }
     .fav-btn { background: transparent; border: none; color: var(--gold); font-size: 15px; cursor: pointer; }
 
-    .similar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
-    .similar-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px; cursor: pointer; }
-    .similar-card img { width: 100%; height: 68px; object-fit: cover; border-radius: 5px; margin-bottom: 4px; }
+    /* Tam ekran elan səhifəsi (Lalafo / Turbo.az üslubu) */
+    .listing-page {
+      display: none;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px 104px;
+    }
+    .listing-page.open { display: block; }
+    .page-topbar {
+      position: sticky; top: 0; z-index: 35;
+      background: rgba(11, 11, 13, 0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 14px;
+      margin: -10px -14px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .page-hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .hero-gallery {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .hero-main {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      background: var(--panel-2);
+    }
+    .page-info {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .page-price { font-size: 24px; font-weight: 900; color: var(--gold); margin: 4px 0 8px; }
+    .seller-card {
+      margin-top: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .sticky-contact-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: rgba(11, 11, 13, 0.98);
+      border-top: 1px solid var(--gold);
+      padding: 8px 12px;
+      display: none;
+      gap: 8px;
+      justify-content: center;
+    }
+    .sticky-contact-bar.open { display: flex; }
+    .sticky-contact-bar .btn { flex: 1; max-width: 240px; padding: 10px 12px; font-size: 13.5px; }
+
+    .similar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .similar-card { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 7px; cursor: pointer; }
+    .similar-card img { width: 100%; height: 92px; object-fit: cover; border-radius: 6px; margin-bottom: 5px; }
 
     .compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 7px; text-align: left; vertical-align: top; }
@@ -166,8 +229,8 @@
     .m-btn.active { color: var(--gold); background: var(--gold-soft); }
     .m-btn.m-gold { background: var(--gold); color: #0b0b0d; font-weight: 800; }
 
-    .gallery-thumbs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
-    .gallery-thumbs img { width: 68px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid transparent; cursor: pointer; flex-shrink: 0; }
+    .gallery-thumbs { display: flex; gap: 6px; overflow-x: auto; padding: 8px; }
+    .gallery-thumbs img { width: 72px; height: 54px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
     .gallery-thumbs img.active { border-color: var(--gold); }
 
     .upload-preview { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
@@ -191,7 +254,7 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .form-full { grid-column: 1 / -1; }
     .specs-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
-    .specs-table td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .specs-table td { padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); }
     .specs-table td:first-child { color: var(--muted); width: 42%; }
     .modal-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
 
@@ -206,6 +269,7 @@
       .nav { grid-template-columns: auto 1fr; }
       .nav-actions { display: none; }
       .mobile-nav { display: grid; }
+      .page-hero { grid-template-columns: 1fr; }
       .filter-row { grid-template-columns: repeat(3, 1fr); }
       .dynamic-filters { grid-template-columns: repeat(2, 1fr); }
     }
@@ -218,9 +282,9 @@
   </style>
 </head>
 <body>
-  <header>
+  <header id="mainHeader">
     <div class="nav">
-      <a class="logo" href="#top" onclick="resetView()">Altap</a>
+      <a class="logo" href="#top" onclick="closeListingPage(true)">Altap</a>
       <div class="search-box" id="searchBox">
         <div class="search-input-wrap">
           <input id="qInput" type="search" autocomplete="off"
@@ -243,7 +307,7 @@
     </div>
   </header>
 
-  <main class="wrap" id="top">
+  <main class="wrap" id="mainFeed">
     <section class="filters mobile-collapsed" id="filtersPanel">
       <div class="filter-row">
         <select id="catSelect" onchange="onCategoryChange()"></select>
@@ -284,21 +348,23 @@
     <div class="grid" id="listingsGrid"></div>
   </main>
 
-  <nav class="mobile-nav">
+  <!-- Lalafo / Turbo.az üslubunda tam ekran elan səhifəsi -->
+  <section class="listing-page" id="listingPage" aria-label="Elan səhifəsi">
+    <div id="listingPageContent"></div>
+  </section>
+
+  <div class="sticky-contact-bar" id="stickyContactBar"></div>
+
+  <nav class="mobile-nav" id="mobileNav">
     <button type="button" class="m-btn active" id="mAll" onclick="setView('all')"><span>🏠</span><span>Elanlar</span></button>
     <button type="button" class="m-btn" id="mFilter" onclick="toggleMobileFilters()"><span>🎛️</span><span>Filtrlər</span></button>
     <button type="button" class="m-btn m-gold" onclick="openPostModal()"><span>+</span><span>Elan ver</span></button>
     <button type="button" class="m-btn" id="mFav" onclick="setView('fav')"><span>★</span><span>Seçilmiş (<span id="favCountMobile">0</span>)</span></button>
   </nav>
 
-  <div class="modal-backdrop" id="detailModal" onclick="closeOnBackdrop(event, 'detailModal')">
-    <div class="modal" id="detailContent"></div>
-  </div>
-
   <div class="modal-backdrop" id="compareModal" onclick="closeOnBackdrop(event, 'compareModal')">
     <div class="modal" id="compareContent"></div>
   </div>
-
   <div class="modal-backdrop" id="reportsModal" onclick="closeOnBackdrop(event, 'reportsModal')">
     <div class="modal" id="reportsContent"></div>
   </div>
@@ -395,7 +461,7 @@
       "İş elanları": [{ key: "schedule", label: "İş rejimi", type: "select", options: ["Tam ştat", "Sərbəst", "Uzaqdan"] }]
     };
     const SPEC_LABELS = { brand: "Marka", model: "Model", fuel: "Yanacaq", gearbox: "Sürətlər qutusu", year: "İl", dealType: "Növ", rooms: "Otaq", deed: "Çıxarış", deviceType: "Cihaz", memory: "Yaddaş", condition: "Vəziyyət", movement: "Mexanizm", schedule: "İş rejimi" };
-    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="#1b1b21"/><text x="50%" y="50%" fill="#d4af37" font-family="sans-serif" font-size="28" text-anchor="middle" dominant-baseline="middle">Altap</text></svg>`);
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#1b1b21"/><text x="50%" y="50%" fill="#d4af37" font-family="sans-serif" font-size="34" text-anchor="middle" dominant-baseline="middle">Altap</text></svg>`);
     const DEFAULT_LISTINGS = [
       { id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", city: "Bakı", priceMode: "fixed", price: 168000, oldPrice: 175000, vip: true, urgent: false, credit: true, views: 32, seller: "Altap Salon", date: "Bu gün", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə.", specs: { brand: "Porsche", model: "Cayenne", fuel: "Benzin", gearbox: "Avtomat", year: 2023 } },
       { id: 2, title: "Ağ Şəhərdə 4 otaqlı mənzil", cat: "Əmlak", city: "Bakı", priceMode: "fixed", price: 490000, oldPrice: 0, vip: true, urgent: true, credit: true, views: 27, seller: "Əmlak Mərkəzi", date: "Dünən", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Çıxarışlı, tam təmirli.", specs: { dealType: "Satış", rooms: "4", deed: "Bəli" } },
@@ -403,8 +469,8 @@
       { id: 4, title: "Rolex Datejust 41 Gold", cat: "Saat & Lüks", city: "Bakı", priceMode: "negotiable", price: 34500, oldPrice: 0, vip: true, urgent: false, credit: false, views: 18, seller: "Lüks Saat", date: "3 gün əvvəl", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Qutu və sənədləri tamdır.", specs: { movement: "Avtomat", condition: "Yeni" } }
     ];
 
-    const STORAGE_KEY = "altap_listings_v13", FAV_KEY = "altap_favs_v13", RECENT_KEY = "altap_recent_v13", COMPARE_KEY = "altap_compare_v13", REPORTS_KEY = "altap_reports_v13", HISTORY_KEY = "altap_history_v13";
-    let activeCat = "", activeView = "all", activeSellerPhone = "", specFilterValues = {}, uploadedImgs = [], historyTimer = null;
+    const STORAGE_KEY = "altap_listings_v14", FAV_KEY = "altap_favs_v14", RECENT_KEY = "altap_recent_v14", COMPARE_KEY = "altap_compare_v14", REPORTS_KEY = "altap_reports_v14", HISTORY_KEY = "altap_history_v14";
+    let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
 
     function showToast(msg) {
       const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
@@ -459,7 +525,9 @@
     function getFavs() { return safeRead(FAV_KEY, []); }
     function toggleFav(id, ev) {
       if (ev) ev.stopPropagation();
-      const s = new Set(getFavs()); s.has(id) ? s.delete(id) : s.add(id); safeWrite(FAV_KEY, [...s]); updateCounters(); render();
+      const s = new Set(getFavs()); s.has(id) ? s.delete(id) : s.add(id); safeWrite(FAV_KEY, [...s]); updateCounters();
+      if (currentPageId === id) openListingPage(id, false);
+      render();
     }
     function getRecent() { return safeRead(RECENT_KEY, []); }
     function pushRecent(id) { safeWrite(RECENT_KEY, [id, ...getRecent().filter(x => x !== id)].slice(0, 12)); updateCounters(); }
@@ -486,13 +554,9 @@
       const val = `${Number(item.price || 0).toLocaleString("az-AZ")} AZN`;
       return item.priceMode === "negotiable" ? `${val} • Razılaşma` : val;
     }
-
     function togglePriceInput() {
-      const mode = document.getElementById("pPriceMode").value;
-      const inp = document.getElementById("pPrice");
-      inp.required = mode === "fixed";
-      inp.disabled = mode === "barter";
-      if (mode === "barter") inp.value = 0;
+      const mode = document.getElementById("pPriceMode").value, inp = document.getElementById("pPrice");
+      inp.required = mode === "fixed"; inp.disabled = mode === "barter"; if (mode === "barter") inp.value = 0;
     }
 
     function exportJson() {
@@ -524,7 +588,7 @@
       let html = "";
       if (h.length) html += `<div class="drop-group-title">Son axtarışlar</div><div class="chip-row">${h.map(x => `<button type="button" class="mini-chip" onclick="applyQuery('${x.replace(/'/g,"")}')">${x}</button>`).join("")}</div>`;
       if (!q) html += `<div class="drop-group-title">Populyar</div><div class="chip-row">${POPULAR_QUERIES.map(p => `<button type="button" class="mini-chip" onclick="applyQuery('${p}')">${p}</button>`).join("")}</div>`;
-      else if (matches.length) html += matches.map(({ item, score }) => `<button type="button" class="drop-item" onclick="closeSearchDropdown();openDetail(${item.id});"><span>${item.title}</span><span class="muted">${score} xal • ${formatPrice(item)}</span></button>`).join("");
+      else if (matches.length) html += matches.map(({ item, score }) => `<button type="button" class="drop-item" onclick="closeSearchDropdown();openListingPage(${item.id});"><span>${item.title}</span><span class="muted">${score} xal • ${formatPrice(item)}</span></button>`).join("");
       else html += `<div class="muted" style="padding:6px 8px;">Uyğun elan tapılmadı.</div>`;
       drop.innerHTML = html;
     }
@@ -614,13 +678,13 @@
     }
 
     function setView(v) {
+      closeListingPage(false);
       activeView = v;
       document.getElementById("listTitle").textContent = v === "fav" ? "Seçilmiş elanlar" : v === "recent" ? "Son baxılanlar" : "Elanlar";
       document.getElementById("mAll").classList.toggle("active", v === "all");
       document.getElementById("mFav").classList.toggle("active", v === "fav");
       render();
     }
-    function resetView() { activeView = "all"; activeSellerPhone = ""; clearFilters(); }
     function clearFilters() {
       activeCat = ""; activeSellerPhone = ""; specFilterValues = {};
       ["qInput","catSelect","citySelect","minPrice","maxPrice"].forEach(id => document.getElementById(id).value = "");
@@ -683,7 +747,7 @@
         const specsArr = Object.values(item.specs || {}).filter(Boolean).slice(0, 2);
         const hasDiscount = item.priceMode === "fixed" && item.oldPrice > item.price;
         return `
-          <article class="card" onclick="openDetail(${item.id})">
+          <article class="card" onclick="openListingPage(${item.id})">
             <div class="thumb-wrap">
               <img src="${imgs[0]}" alt="${item.title}" onerror="this.src='${FALLBACK_IMG}'" />
               <div class="badges">
@@ -709,43 +773,100 @@
       }).join("");
     }
 
-    function openDetail(id) {
+    function openListingPage(id, countView = true) {
       const list = getListings(), idx = list.findIndex(x => x.id === id); if (idx === -1) return;
-      list[idx].views = (list[idx].views || 0) + 1; saveListings(list); pushRecent(id); render();
+      if (countView) { list[idx].views = (list[idx].views || 0) + 1; saveListings(list); pushRecent(id); }
+      currentPageId = id;
       const item = list[idx], imgs = Array.isArray(item.imgs) && item.imgs.length ? item.imgs : [FALLBACK_IMG];
       const phone = String(item.phone || "").replace(/\D/g, "");
+      const isFav = getFavs().includes(item.id);
       const specRows = Object.entries(item.specs || {}).filter(([,v])=>v!=="").map(([k,v])=>`<tr><td>${SPEC_LABELS[k]||k}</td><td>${v}</td></tr>`).join("");
       const similar = list.filter(x => x.id !== item.id && x.cat === item.cat).slice(0, 3);
       const waOffer = encodeURIComponent(`Salam, "${item.title}" elanı ilə maraqlanıram. Son qiymət nədir?`);
       const waBarter = encodeURIComponent(`Salam, "${item.title}" elanı üçün barter mümkündürmü?`);
 
-      document.getElementById("detailContent").innerHTML = `
-        <div class="modal-head"><h3>${item.title}</h3><button class="btn" onclick="closeModal('detailModal')">Bağla</button></div>
-        <div class="thumb-wrap" style="border-radius:10px;margin-bottom:8px;"><img id="mainGalleryImg" src="${imgs[0]}" onerror="this.src='${FALLBACK_IMG}'" /></div>
-        ${imgs.length > 1 ? `<div class="gallery-thumbs">${imgs.map((u,i)=>`<img src="${u}" class="${i===0?"active":""}" onclick="switchImg(this,'${u}')" onerror="this.src='${FALLBACK_IMG}'" />`).join("")}</div>` : ""}
-        <div class="price">${formatPrice(item)}</div>
-        <p class="muted" style="margin:4px 0 8px;">
-          ${item.cat} • ${item.city} • <button type="button" class="mini-link active" onclick="filterBySeller('${item.phone||""}')">${item.seller||"Satıcı"} (digər elanları)</button> • 👁 ${item.views||0}
-        </p>
-        ${specRows ? `<table class="specs-table">${specRows}</table>` : ""}
-        <p style="margin-bottom:10px;">${item.desc || "Əlavə məlumat yoxdur."}</p>
-        <div class="modal-actions">
-          <a class="btn btn-gold" href="tel:+${phone}">Zəng et</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">Son qiymət (WA)</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waBarter}">Barter (WA)</a>
-          <button class="btn" onclick="shareListing(${item.id})">Paylaş</button>
-          <button class="btn" onclick="reportListing(${item.id})">Şikayət</button>
-          <button class="btn" onclick="openEditModal(${item.id})">Redaktə</button>
-          <button class="btn btn-danger" onclick="deleteListing(${item.id})">Sil</button>
+      document.getElementById("mainHeader").style.display = "none";
+      document.getElementById("mainFeed").style.display = "none";
+      document.getElementById("mobileNav").style.display = "none";
+
+      document.getElementById("listingPageContent").innerHTML = `
+        <div class="page-topbar">
+          <button class="btn" onclick="closeListingPage(true)">← Elanlara qayıt</button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" onclick="toggleFav(${item.id})">${isFav ? "★ Seçilmişdə" : "☆ Seçilmiş"}</button>
+            <button class="btn" onclick="shareListing(${item.id})">Paylaş</button>
+          </div>
         </div>
-        ${similar.length ? `<div style="margin-top:14px;"><div class="muted">Oxşar elanlar</div><div class="similar-grid">${similar.map(s=>`<div class="similar-card" onclick="openDetail(${s.id})"><img src="${(s.imgs&&s.imgs[0])||FALLBACK_IMG}" /><div class="title">${s.title}</div><div class="price" style="font-size:12px;">${formatPrice(s)}</div></div>`).join("")}</div></div>` : ""}`;
-      document.getElementById("detailModal").classList.add("open");
+
+        <div class="page-hero">
+          <div class="hero-gallery">
+            <img id="mainGalleryImg" class="hero-main" src="${imgs[0]}" alt="${item.title}" onerror="this.src='${FALLBACK_IMG}'" />
+            ${imgs.length > 1 ? `<div class="gallery-thumbs">${imgs.map((u,i)=>`<img src="${u}" class="${i===0?"active":""}" onclick="switchImg(this,'${u}')" onerror="this.src='${FALLBACK_IMG}'" />`).join("")}</div>` : ""}
+          </div>
+
+          <div class="page-info">
+            <div class="page-price">${formatPrice(item)}</div>
+            <h1 style="font-size:19px;margin-bottom:6px;">${item.title}</h1>
+            <p class="muted">${item.cat} • ${item.city} • ${item.date} • 👁 ${item.views||0} baxış${item.credit?" • Kredit/Barter":""}</p>
+
+            ${specRows ? `<table class="specs-table">${specRows}</table>` : ""}
+            <p style="margin-top:8px;white-space:pre-line;">${item.desc || "Əlavə məlumat yoxdur."}</p>
+
+            <div class="seller-card">
+              <div>
+                <strong>${item.seller || "Satıcı"}</strong>
+                <div class="muted">+${phone}</div>
+              </div>
+              <button class="btn" onclick="filterBySeller('${item.phone||""}')">Digər elanları</button>
+            </div>
+
+            <div class="modal-actions">
+              <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">Son qiymət (WA)</a>
+              <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waBarter}">Barter (WA)</a>
+              <button class="btn" onclick="reportListing(${item.id})">Şikayət</button>
+              <button class="btn" onclick="openEditModal(${item.id})">Redaktə</button>
+              <button class="btn btn-danger" onclick="deleteListing(${item.id})">Sil</button>
+            </div>
+          </div>
+        </div>
+
+        ${similar.length ? `<div style="margin-top:18px;"><h3 style="color:var(--gold);font-size:15px;">Oxşar elanlar</h3><div class="similar-grid">${similar.map(s=>`<div class="similar-card" onclick="openListingPage(${s.id})"><img src="${(s.imgs&&s.imgs[0])||FALLBACK_IMG}" /><div class="title">${s.title}</div><div class="price" style="font-size:13px;">${formatPrice(s)}</div></div>`).join("")}</div></div>` : ""}
+      `;
+
+      const bar = document.getElementById("stickyContactBar");
+      bar.innerHTML = `
+        <a class="btn btn-gold" href="tel:+${phone}">📞 Zəng et</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">💬 WhatsApp</a>
+      `;
+      bar.classList.add("open");
+      document.getElementById("listingPage").classList.add("open");
+      if (location.hash !== `#elan-${id}`) history.pushState({ listingId: id }, "", `#elan-${id}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      render();
     }
 
-    function filterBySeller(phone) { activeSellerPhone = phone; closeModal("detailModal"); setView("all"); }
+    function closeListingPage(updateHistory = true) {
+      currentPageId = null;
+      document.getElementById("listingPage").classList.remove("open");
+      document.getElementById("stickyContactBar").classList.remove("open");
+      document.getElementById("mainHeader").style.display = "";
+      document.getElementById("mainFeed").style.display = "";
+      document.getElementById("mobileNav").style.display = "";
+      if (updateHistory && location.hash.startsWith("#elan-")) {
+        history.pushState(null, "", location.pathname + location.search);
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      const m = location.hash.match(/^#elan-(\d+)$/);
+      if (m) openListingPage(Number(m[1]), false);
+      else closeListingPage(false);
+    });
+
+    function filterBySeller(phone) { activeSellerPhone = phone; activeView = "all"; closeListingPage(true); render(); }
     function shareListing(id) {
       const url = `${location.origin}${location.pathname}#elan-${id}`;
-      location.hash = `elan-${id}`; navigator.clipboard?.writeText(url).catch(() => {}); showToast("Link kopyalandı");
+      navigator.clipboard?.writeText(url).catch(() => {}); showToast("Elan linki kopyalandı");
     }
     function reportListing(id) {
       const reason = prompt("Şikayət səbəbi:"); if (!reason) return;
@@ -775,7 +896,10 @@
       document.getElementById("reportsModal").classList.add("open");
     }
     function clearReports() { safeWrite(REPORTS_KEY, []); updateCounters(); openReportsModal(); }
-    function deleteListing(id) { if (!confirm("Elanı silmək istəyirsiniz?")) return; saveListings(getListings().filter(x => x.id !== id)); closeModal("detailModal"); render(); showToast("Elan silindi"); }
+    function deleteListing(id) {
+      if (!confirm("Elanı silmək istəyirsiniz?")) return;
+      saveListings(getListings().filter(x => x.id !== id)); closeListingPage(true); render(); showToast("Elan silindi");
+    }
     function switchImg(thumb, url) { document.getElementById("mainGalleryImg").src = url; document.querySelectorAll(".gallery-thumbs img").forEach(e=>e.classList.remove("active")); thumb.classList.add("active"); }
 
     function compressImage(file, maxSize = 900, quality = 0.72) {
@@ -802,7 +926,7 @@
       uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
-      const item = getListings().find(x => x.id === id); if (!item) return; closeModal("detailModal");
+      const item = getListings().find(x => x.id === id); if (!item) return;
       document.getElementById("editId").value = String(item.id); document.getElementById("postModalTitle").textContent = "Elanı redaktə et"; document.getElementById("postSubmitBtn").textContent = "Yadda saxla";
       document.getElementById("pCat").value = item.cat; document.getElementById("pCity").value = item.city; document.getElementById("pTitle").value = item.title;
       document.getElementById("pPriceMode").value = item.priceMode || "fixed"; togglePriceInput();
@@ -831,15 +955,18 @@
         imgs, desc: document.getElementById("pDesc").value.trim(), vip: document.getElementById("pVip").checked,
         urgent: document.getElementById("pUrgent").checked, credit: document.getElementById("pCredit").checked, specs
       };
+      let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
-      else list.unshift({ id: Date.now(), views: 0, date: "İndi", ...payload });
-      saveListings(list); uploadedImgs = []; renderPreview(); closeModal("postModal"); setView("all"); showToast("Yadda saxlandı");
+      else { savedId = Date.now(); list.unshift({ id: savedId, views: 0, date: "İndi", ...payload }); }
+      saveListings(list); uploadedImgs = []; renderPreview(); closeModal("postModal"); showToast("Yadda saxlandı");
+      if (currentPageId === savedId) openListingPage(savedId, false);
+      else setView("all");
     }
 
     try {
       initSelects(); updateCounters(); render();
       const m = location.hash.match(/^#elan-(\d+)$/);
-      if (m) openDetail(Number(m[1]));
+      if (m) openListingPage(Number(m[1]), false);
     } catch (e) {
       document.getElementById("listingsGrid").innerHTML = `<p class="muted">Səhifə bərpa edildi: ${e.message}</p>`;
     }
