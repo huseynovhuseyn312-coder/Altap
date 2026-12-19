@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Altap.az — Kataloq, Markalar və Səbət</title>
-  <meta name="description" content="Altap.az kataloqu: kateqoriya və marka filtrləri, axtarış, sıralama, səbət və sifariş siyahısı." />
+  <meta name="description" content="Altap.az kataloqu: 30 model, kateqoriya və marka filtrləri, büdcə/stok çeşidləri, sevimlilər, səbət və WhatsApp sifarişi." />
   <link rel="canonical" href="https://altap.az/" />
   <meta property="og:title" content="Altap.az" />
   <meta property="og:description" content="Marka və kateqoriya üzrə seçin, səbətə əlavə edin, siyahını kopyalayın və ya WhatsApp-a göndərin." />
@@ -26,6 +26,8 @@
       --accent-text: #ffffff;
       --badge-bg: #eef2ff;
       --badge-text: #1e293b;
+      --ok: #15803d;
+      --warn: #b45309;
     }
 
     body.dark {
@@ -40,6 +42,8 @@
       --accent-text: #0f172a;
       --badge-bg: #1e293b;
       --badge-text: #e2e8f0;
+      --ok: #4ade80;
+      --warn: #fbbf24;
     }
 
     * { box-sizing: border-box; }
@@ -52,9 +56,9 @@
     }
 
     .altap-wrap {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 24px auto;
-      padding: 0 16px 40px;
+      padding: 0 16px 44px;
     }
 
     .altap-header {
@@ -63,24 +67,15 @@
       gap: 12px;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding: 16px 18px;
       background: var(--surface);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
     }
 
-    .altap-brand h1 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-    }
-
-    .altap-brand p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .altap-brand h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .altap-brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
     .altap-top, .altap-toolbar {
       display: flex;
@@ -116,13 +111,9 @@
       border-color: var(--accent);
     }
 
-    .altap-chip {
-      padding: 6px 12px;
-      font-size: 13px;
-      border-radius: 999px;
-    }
+    .altap-chip { padding: 6px 12px; font-size: 13px; border-radius: 999px; }
 
-    .altap-controls input, .altap-controls select {
+    .altap-controls input, .altap-controls select, .altap-select-sm {
       padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -130,6 +121,8 @@
       background: var(--surface);
       color: var(--text);
     }
+
+    .altap-select-sm { padding: 6px 8px; font-size: 12px; border-radius: 8px; }
 
     .altap-stats {
       font-size: 13px;
@@ -143,7 +136,7 @@
 
     .altap-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
       gap: 14px;
     }
 
@@ -157,48 +150,28 @@
       gap: 8px;
     }
 
-    .altap-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .altap-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .altap-badge { background: var(--badge-bg); color: var(--badge-text); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .altap-stock-ok { color: var(--ok); font-weight: 600; font-size: 12px; }
+    .altap-stock-low { color: var(--warn); font-weight: 600; font-size: 12px; }
 
-    .altap-badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
+    .altap-card h3 { margin: 0; font-size: 17px; }
+    .altap-card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
 
-    .altap-card h3 {
-      margin: 0;
-      font-size: 17px;
-    }
-
-    .altap-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      flex: 1;
-    }
+    .altap-variants { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
 
     .altap-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
       padding-top: 10px;
       border-top: 1px solid var(--border-soft);
     }
 
-    .altap-card-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .altap-card-actions { display: flex; gap: 6px; align-items: center; }
+    .altap-fav.is-fav { border-color: #ef4444; color: #ef4444; font-weight: 700; }
 
     .altap-empty {
       grid-column: 1 / -1;
@@ -214,14 +187,12 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      width: min(490px, 92vw);
+      width: min(510px, 92vw);
       background: var(--surface);
       color: var(--text);
     }
 
-    dialog::backdrop {
-      background: rgba(2, 6, 23, 0.6);
-    }
+    dialog::backdrop { background: rgba(2, 6, 23, 0.6); }
 
     .altap-modal-head, .altap-cart-total, .altap-cart-actions {
       display: flex;
@@ -236,7 +207,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 290px;
+      max-height: 300px;
       overflow: auto;
     }
 
@@ -251,18 +222,8 @@
       padding: 10px 12px;
     }
 
-    .altap-qty {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .altap-cart-total {
-      border-top: 1px solid var(--border-soft);
-      padding-top: 12px;
-      margin-bottom: 12px;
-      font-size: 16px;
-    }
+    .altap-qty { display: flex; align-items: center; gap: 6px; }
+    .altap-cart-total { border-top: 1px solid var(--border-soft); padding-top: 12px; margin-bottom: 12px; font-size: 16px; }
 
     .altap-note {
       width: 100%;
@@ -274,6 +235,25 @@
       font-size: 13px;
       margin-bottom: 12px;
     }
+
+    .altap-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .altap-toast.show { opacity: 1; transform: translateY(0); }
 
     .altap-footer {
       margin-top: 28px;
@@ -293,14 +273,13 @@
     <header class="altap-header">
       <div class="altap-brand">
         <h1>altap.az</h1>
-        <p>Kateqoriya, marka, axtarış, səbət və sifariş siyahısı</p>
+        <p>30 model • Kateqoriya, marka, büdcə/stok filtri, sevimlilər və səbət</p>
       </div>
       <div class="altap-header-actions">
         <button id="altap-theme-toggle" class="altap-ghost" type="button">Tünd rejim</button>
-        <button id="altap-reset" class="altap-ghost" type="button">Filtrləri sıfırla</button>
-        <button id="altap-cart-open" class="altap-cart-btn" type="button">
-          Səbət (<span id="altap-cart-count">0</span>)
-        </button>
+        <button id="altap-fav-filter" class="altap-ghost" type="button">Sevimlilər (<span id="altap-fav-count">0</span>)</button>
+        <button id="altap-reset" class="altap-ghost" type="button">Sıfırla</button>
+        <button id="altap-cart-open" class="altap-cart-btn" type="button">Səbət (<span id="altap-cart-count">0</span>)</button>
       </div>
     </header>
 
@@ -311,6 +290,14 @@
         <button class="altap-btn" data-cat="audio" type="button">Audio</button>
         <button class="altap-btn" data-cat="aksesuar" type="button">Aksesuarlar</button>
       </div>
+
+      <div class="altap-cats" aria-label="Sürətli çeşidlər">
+        <button class="altap-chip is-active" data-budget="all" type="button">Bütün qiymətlər</button>
+        <button class="altap-chip" data-budget="under500" type="button">500 AZN-ə qədər</button>
+        <button class="altap-chip" data-budget="500-1500" type="button">500–1500 AZN</button>
+        <button class="altap-chip" data-budget="over1500" type="button">1500+ AZN</button>
+        <button class="altap-chip" id="altap-stock-only" type="button">Yalnız stokda</button>
+      </div>
     </div>
 
     <div class="altap-toolbar">
@@ -320,10 +307,12 @@
         <button class="altap-chip" data-brand="Apple" type="button">Apple</button>
         <button class="altap-chip" data-brand="Xiaomi" type="button">Xiaomi</button>
         <button class="altap-chip" data-brand="Sony" type="button">Sony</button>
+        <button class="altap-chip" data-brand="Honor" type="button">Honor</button>
+        <button class="altap-chip" data-brand="JBL" type="button">JBL</button>
       </div>
 
       <div class="altap-controls">
-        <input id="altap-search" type="search" placeholder="Model və ya marka axtar..." aria-label="Axtar" />
+        <input id="altap-search" type="search" placeholder="Model, marka və ya xüsusiyyət axtar..." aria-label="Axtar" />
         <select id="altap-sort" aria-label="Çeşidlə">
           <option value="default">Sıralama: Standart</option>
           <option value="price-asc">Qiymət: Ucuzdan bahaya</option>
@@ -334,89 +323,11 @@
     </div>
 
     <div class="altap-stats">
-      <span id="altap-result-count">6 məhsul göstərilir</span>
+      <span id="altap-result-count">30 məhsul göstərilir</span>
       <span id="altap-active-filter">Filtr: Hamısı / Bütün markalar</span>
     </div>
 
-    <div id="altap-grid" class="altap-grid">
-      <article class="altap-card" data-id="s-a54" data-cat="smartfon" data-brand="Samsung" data-title="Galaxy A54 5G" data-price="649" data-spec="128 GB, 120 Hz AMOLED ekran, suya davamlı korpus, 5000 mAh batareya.">
-        <div class="altap-meta"><span class="altap-badge">Samsung</span><span>Smartfon</span></div>
-        <h3>Galaxy A54 5G</h3>
-        <p>128 GB, 120 Hz AMOLED ekran, suya davamlı korpus.</p>
-        <div class="altap-foot">
-          <strong>649 AZN</strong>
-          <div class="altap-card-actions">
-            <button class="altap-ghost altap-detail" type="button">Detal</button>
-            <button class="altap-add" type="button">Səbətə at</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="altap-card" data-id="a-15" data-cat="smartfon" data-brand="Apple" data-title="iPhone 15" data-price="1499" data-spec="128 GB, Dynamic Island, 48 MP əsas kamera, USB-C.">
-        <div class="altap-meta"><span class="altap-badge">Apple</span><span>Smartfon</span></div>
-        <h3>iPhone 15</h3>
-        <p>128 GB, Dynamic Island, 48 MP əsas kamera.</p>
-        <div class="altap-foot">
-          <strong>1499 AZN</strong>
-          <div class="altap-card-actions">
-            <button class="altap-ghost altap-detail" type="button">Detal</button>
-            <button class="altap-add" type="button">Səbətə at</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="altap-card" data-id="x-14t" data-cat="smartfon" data-brand="Xiaomi" data-title="Redmi Note 14 Pro" data-price="529" data-spec="256 GB, sürətli şarj, gündəlik performans modeli.">
-        <div class="altap-meta"><span class="altap-badge">Xiaomi</span><span>Smartfon</span></div>
-        <h3>Redmi Note 14 Pro</h3>
-        <p>256 GB, sürətli şarj, gündəlik performans modeli.</p>
-        <div class="altap-foot">
-          <strong>529 AZN</strong>
-          <div class="altap-card-actions">
-            <button class="altap-ghost altap-detail" type="button">Detal</button>
-            <button class="altap-add" type="button">Səbətə at</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="altap-card" data-id="sn-xm5" data-cat="audio" data-brand="Sony" data-title="WH-1000XM5" data-price="599" data-spec="Aktiv səsboğucu (ANC) naqilsiz qulaqlıq, 30 saat batareya.">
-        <div class="altap-meta"><span class="altap-badge">Sony</span><span>Audio</span></div>
-        <h3>WH-1000XM5</h3>
-        <p>Aktiv səsboğucu (ANC) naqilsiz qulaqlıq, 30 saat batareya.</p>
-        <div class="altap-foot">
-          <strong>599 AZN</strong>
-          <div class="altap-card-actions">
-            <button class="altap-ghost altap-detail" type="button">Detal</button>
-            <button class="altap-add" type="button">Səbətə at</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="altap-card" data-id="s-b2p" data-cat="audio" data-brand="Samsung" data-title="Galaxy Buds2 Pro" data-price="279" data-spec="Hi-Fi səs, kompakt qutu, avtomatik cihaz keçidi.">
-        <div class="altap-meta"><span class="altap-badge">Samsung</span><span>Audio</span></div>
-        <h3>Galaxy Buds2 Pro</h3>
-        <p>Hi-Fi səs, kompakt qutu, avtomatik cihaz keçidi.</p>
-        <div class="altap-foot">
-          <strong>279 AZN</strong>
-          <div class="altap-card-actions">
-            <button class="altap-ghost altap-detail" type="button">Detal</button>
-            <button class="altap-add" type="button">Səbətə at</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="altap-card" data-id="a-magsafe" data-cat="aksesuar" data-brand="Apple" data-title="MagSafe Adapter 20W" data-price="69" data-spec="Sürətli enerji bloku, qoruma sistemli USB-C çıxış.">
-        <div class="altap-meta"><span class="altap-badge">Apple</span><span>Aksesuar</span></div>
-        <h3>MagSafe Adapter 20W</h3>
-        <p>Sürətli enerji bloku, qoruma sistemli orijinal tip.</p>
-        <div class="altap-foot">
-          <strong>69 AZN</strong>
-          <div class="altap-card-actions">
-            <button class="altap-ghost altap-detail" type="button">Detal</button>
-            <button class="altap-add" type="button">Səbətə at</button>
-          </div>
-        </div>
-      </article>
-    </div>
+    <div id="altap-grid" class="altap-grid"></div>
 
     <dialog id="altap-detail-modal" class="altap-modal">
       <div class="altap-modal-head">
@@ -455,20 +366,65 @@
     </footer>
   </section>
 
+  <div id="altap-toast" class="altap-toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
-      const CART_KEY = "altap_cart_v2";
+      const CART_KEY = "altap_cart_v3";
+      const FAV_KEY = "altap_fav_v1";
       const THEME_KEY = "altap_theme_v1";
       const WHATSAPP_PHONE = "994508848188";
 
+      const PRODUCTS = [
+        { id: "s-a35", cat: "smartfon", brand: "Samsung", title: "Galaxy A35 5G", price: 569, stock: true, variants: ["Qara 128GB", "Mavi 128GB", "Bənövşəyi 256GB"], desc: "128 GB, 120 Hz AMOLED, gündəlik 5G model.", spec: "Super AMOLED 120 Hz, 50 MP kamera, IP67 qoruma, 5000 mAh batareya." },
+        { id: "s-a54", cat: "smartfon", brand: "Samsung", title: "Galaxy A54 5G", price: 649, stock: true, variants: ["Qara 128GB", "Ağ 128GB", "Yaşıl 256GB"], desc: "128 GB, 120 Hz AMOLED ekran, suya davamlı korpus.", spec: "120 Hz AMOLED, OIS kamera, IP67, sürətli şarj dəstəyi." },
+        { id: "s-a55", cat: "smartfon", brand: "Samsung", title: "Galaxy A55 5G", price: 779, stock: true, variants: ["Tünd göy 256GB", "Buz mavisi 256GB"], desc: "256 GB, metal çərçivə, Super AMOLED 120 Hz ekran.", spec: "Alüminium çərçivə, 50 MP kamera, Knox Vault təhlükəsizlik." },
+        { id: "s-s24", cat: "smartfon", brand: "Samsung", title: "Galaxy S24", price: 1399, stock: true, variants: ["Onyx 256GB", "Sarı 256GB", "Bənövşəyi 256GB"], desc: "256 GB, kompakt flaqman, AI kamera və ekran.", spec: "120 Hz LTPO ekran, Galaxy AI, simsiz və tərs şarj." },
+        { id: "s-s24u", cat: "smartfon", brand: "Samsung", title: "Galaxy S24 Ultra", price: 2199, stock: false, variants: ["Titan boz 512GB", "Titan qara 512GB"], desc: "512 GB, S Pen, titan korpus, 200 MP kamera.", spec: "Daxili S Pen, 200 MP əsas kamera, anti-reflektiv ekran." },
+        { id: "s-b2p", cat: "audio", brand: "Samsung", title: "Galaxy Buds2 Pro", price: 279, stock: true, variants: ["Grafit", "Ağ", "Bənövşəyi"], desc: "Hi-Fi səs, kompakt qutu, avtomatik cihaz keçidi.", spec: "24-bit Hi-Fi Audio, ağıllı ANC, IPX7 qoruma." },
+        { id: "s-45w", cat: "aksesuar", brand: "Samsung", title: "Super Fast Charger 45W", price: 75, stock: true, variants: ["Qara (Kabelsiz)", "Ağ (Kabelsiz)"], desc: "USB-C sürətli adapter, 45W çıxış gücü.", spec: "PD 3.0 PPS dəstəyi, Galaxy S və Tab seriyası üçün." },
+
+        { id: "a-13", cat: "smartfon", brand: "Apple", title: "iPhone 13", price: 1129, stock: true, variants: ["Midnight 128GB", "Starlight 128GB", "Blue 128GB"], desc: "128 GB, OLED ekran, stabil gündəlik model.", spec: "A15 Bionic, Super Retina XDR, ikili 12 MP kamera." },
+        { id: "a-15", cat: "smartfon", brand: "Apple", title: "iPhone 15", price: 1499, stock: true, variants: ["Black 128GB", "Blue 128GB", "Pink 256GB"], desc: "128 GB, Dynamic Island, 48 MP əsas kamera.", spec: "Dynamic Island, USB-C, 48 MP Main kamera." },
+        { id: "a-16", cat: "smartfon", brand: "Apple", title: "iPhone 16", price: 1749, stock: true, variants: ["Ultramarine 128GB", "Black 256GB", "Teal 128GB"], desc: "128 GB, Camera Control düyməsi, A18 çip.", spec: "A18 çip, Camera Control, Action düyməsi." },
+        { id: "a-16pm", cat: "smartfon", brand: "Apple", title: "iPhone 16 Pro Max", price: 2599, stock: false, variants: ["Natural Titanium 256GB", "Desert Titanium 512GB"], desc: "256 GB, titan gövdə, 5x optik zum.", spec: "6.9 düym ekran, Grade 5 titan, 4K120 Dolby Vision." },
+        { id: "a-app2", cat: "audio", brand: "Apple", title: "AirPods Pro 2 (USB-C)", price: 449, stock: true, variants: ["White USB-C"], desc: "Adaptiv səsboğucu, MagSafe qutu, USB-C.", spec: "H2 çip, Adaptiv Audio, MagSafe və Find My." },
+        { id: "a-magsafe", cat: "aksesuar", brand: "Apple", title: "MagSafe Adapter 20W", price: 69, stock: true, variants: ["White 20W"], desc: "Sürətli enerji bloku, qoruma sistemli orijinal tip.", spec: "USB-C 20W sürətli şarj, iPhone və iPad uyğunluğu." },
+        { id: "a-tag", cat: "aksesuar", brand: "Apple", title: "AirTag (1-pack)", price: 79, stock: true, variants: ["Silver 1-pack"], desc: "Açar, çanta və baqaj üçün izləmə nişanı.", spec: "Precision Finding, IP67, dəyişdirilə bilən batareya." },
+
+        { id: "x-13c", cat: "smartfon", brand: "Xiaomi", title: "Redmi 13C", price: 279, stock: true, variants: ["Midnight Black 128GB", "Clover Green 256GB"], desc: "128 GB, büdcə dostu gündəlik smartfon.", spec: "90 Hz ekran, 50 MP kamera, 5000 mAh batareya." },
+        { id: "x-14t", cat: "smartfon", brand: "Xiaomi", title: "Redmi Note 14 Pro", price: 529, stock: true, variants: ["Midnight Black 256GB", "Lavender 256GB"], desc: "256 GB, sürətli şarj, gündəlik performans modeli.", spec: "AMOLED 120 Hz, sürətli şarj, geniş yaddaş." },
+        { id: "x-14", cat: "smartfon", brand: "Xiaomi", title: "Xiaomi 14", price: 1449, stock: true, variants: ["Black 512GB", "Jade Green 512GB"], desc: "512 GB, Leica optika, yığcam flaqman.", spec: "Leica Summilux linzalar, LTPO ekran, 90W şarj." },
+        { id: "x-buds5", cat: "audio", brand: "Xiaomi", title: "Redmi Buds 5 Pro", price: 139, stock: true, variants: ["Obsidian Black", "Glacier White"], desc: "ANC dəstəyi, təmiz səs, münasib qiymət.", spec: "Koaksial sürücülər, 52 dB ANC, 38 saat işləmə." },
+        { id: "x-pb", cat: "aksesuar", brand: "Xiaomi", title: "Power Bank 20000mAh 33W", price: 85, stock: true, variants: ["Qara 20000mAh"], desc: "Səfərlər üçün yüksək tutumlu enerji bankı.", spec: "33W iki yönlü şarj, eyni vaxtda 3 cihaz." },
+        { id: "x-67w", cat: "aksesuar", brand: "Xiaomi", title: "HyperCharge Adapter 67W", price: 65, stock: true, variants: ["Ağ 67W"], desc: "Sürətli enerji bloku, 67W çıxış.", spec: "USB-A çıxış, 67W sürətli doldurma." },
+
+        { id: "sn-xm5", cat: "audio", brand: "Sony", title: "WH-1000XM5", price: 599, stock: true, variants: ["Black", "Silver"], desc: "Aktiv səsboğucu (ANC) naqilsiz qulaqlıq, 30 saat batareya.", spec: "8 mikrofonlu ANC, LDAC, 30 saat işləmə." },
+        { id: "sn-wf5", cat: "audio", brand: "Sony", title: "WF-1000XM5", price: 469, stock: true, variants: ["Black", "Silver"], desc: "Yığcam TWS qulaqlıq, yüksək səsboğma.", spec: "V2 prosessor, Hi-Res Wireless, IPX4." },
+        { id: "sn-ch720", cat: "audio", brand: "Sony", title: "WH-CH720N", price: 219, stock: true, variants: ["Black", "Blue", "White"], desc: "Yüngül ANC qulaqlıq, uzun batareya.", spec: "192 qram çəki, 35 saata qədər işləmə." },
+
+        { id: "h-x9b", cat: "smartfon", brand: "Honor", title: "Honor X9b", price: 599, stock: true, variants: ["Sunrise Orange 256GB", "Midnight Black 256GB"], desc: "256 GB, möhkəm ekran, 5800 mAh batareya.", spec: "Ultra-Bounce ekran, 108 MP kamera, 35W şarj." },
+        { id: "h-200", cat: "smartfon", brand: "Honor", title: "Honor 200", price: 949, stock: true, variants: ["Emerald Green 512GB", "Black 512GB"], desc: "512 GB, portret kamera, 100W şarj.", spec: "Harcourt portret rejimi, 100W SuperCharge." },
+        { id: "h-ear", cat: "audio", brand: "Honor", title: "Honor Choice Earbuds X5", price: 79, stock: true, variants: ["White"], desc: "TWS qulaqlıq, rahat oturuş.", spec: "35 saat ümumi batareya, IP54 qoruma." },
+        { id: "h-66w", cat: "aksesuar", brand: "Honor", title: "SuperCharge Adapter 66W", price: 59, stock: true, variants: ["White 66W"], desc: "Sürətli enerji bloku, 66W dəstək.", spec: "USB-C 66W sürətli doldurma." },
+
+        { id: "j-tune520", cat: "audio", brand: "JBL", title: "Tune 520BT", price: 119, stock: true, variants: ["Black", "Blue", "Purple"], desc: "Pure Bass, 57 saat işləmə müddəti.", spec: "JBL Pure Bass, Bluetooth 5.3, multipoint." },
+        { id: "j-go4", cat: "audio", brand: "JBL", title: "Go 4", price: 109, stock: true, variants: ["Black", "Squad", "Red"], desc: "Cib ölçülü dinamik, IP67 qoruma.", spec: "IP67 toz/su müdafiəsi, 7 saat batareya." },
+        { id: "j-flip6", cat: "audio", brand: "JBL", title: "Flip 6", price: 259, stock: true, variants: ["Black", "Blue", "Grey"], desc: "Güclü portativ səs, səfər və ev üçün.", spec: "2-yollu dinamik sistemi, IP67, 12 saat." }
+      ];
+
       const grid = document.getElementById("altap-grid");
-      const cards = Array.from(grid.querySelectorAll(".altap-card"));
       const catBtns = Array.from(document.querySelectorAll(".altap-btn[data-cat]"));
       const brandBtns = Array.from(document.querySelectorAll(".altap-chip[data-brand]"));
+      const budgetBtns = Array.from(document.querySelectorAll(".altap-chip[data-budget]"));
+      const stockOnlyBtn = document.getElementById("altap-stock-only");
+      const favFilterBtn = document.getElementById("altap-fav-filter");
+      const favCountEl = document.getElementById("altap-fav-count");
       const search = document.getElementById("altap-search");
       const sort = document.getElementById("altap-sort");
       const resetBtn = document.getElementById("altap-reset");
       const themeToggle = document.getElementById("altap-theme-toggle");
+      const toastEl = document.getElementById("altap-toast");
 
       const resultCountEl = document.getElementById("altap-result-count");
       const activeFilterEl = document.getElementById("altap-active-filter");
@@ -494,8 +450,21 @@
 
       let activeCat = "all";
       let activeBrand = "all";
-      let currentDetailId = null;
+      let activeBudget = "all";
+      let stockOnly = false;
+      let favOnly = false;
+      let currentDetailProduct = null;
+
       let cart = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
+      let favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+      }
 
       function applyTheme(isDark) {
         document.body.classList.toggle("dark", isDark);
@@ -503,10 +472,15 @@
         localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
       }
 
+      function saveFavs() {
+        localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+        favCountEl.textContent = favs.length;
+      }
+
       function buildOrderText() {
         const entries = Object.values(cart);
         if (!entries.length) return "";
-        const lines = entries.map((i) => `- ${i.brand} ${i.title} x${i.qty} (${i.qty * i.price} AZN)`);
+        const lines = entries.map((i) => `- ${i.brand} ${i.title} (${i.variant}) x${i.qty} (${i.qty * i.price} AZN)`);
         const total = entries.reduce((s, i) => s + i.qty * i.price, 0);
         const note = (cartNote.value || "").trim();
         return [
@@ -522,20 +496,22 @@
         renderCart();
       }
 
-      function addToCartById(id) {
-        const card = cards.find((c) => c.dataset.id === id);
-        if (!card) return;
-        if (!cart[id]) {
-          cart[id] = {
-            id,
-            brand: card.dataset.brand,
-            title: card.dataset.title,
-            price: Number(card.dataset.price),
+      function addToCart(product, variant) {
+        const key = `${product.id}__${variant}`;
+        if (!cart[key]) {
+          cart[key] = {
+            key,
+            id: product.id,
+            brand: product.brand,
+            title: product.title,
+            variant,
+            price: product.price,
             qty: 0
           };
         }
-        cart[id].qty += 1;
+        cart[key].qty += 1;
         saveCart();
+        showToast(`${product.title} səbətə əlavə olundu`);
       }
 
       function renderCart() {
@@ -555,12 +531,12 @@
           <div class="altap-cart-row">
             <div>
               <strong>${item.brand} ${item.title}</strong>
-              <div style="font-size:12px;color:var(--muted);">${item.price} AZN</div>
+              <div style="font-size:12px;color:var(--muted);">${item.variant} • ${item.price} AZN</div>
             </div>
             <div class="altap-qty">
-              <button class="altap-btn" type="button" data-dec="${item.id}">-</button>
+              <button class="altap-btn" type="button" data-dec="${item.key}">-</button>
               <span>${item.qty}</span>
-              <button class="altap-btn" type="button" data-inc="${item.id}">+</button>
+              <button class="altap-btn" type="button" data-inc="${item.key}">+</button>
             </div>
           </div>
         `).join("");
@@ -568,55 +544,95 @@
         cartWa.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildOrderText())}`;
       }
 
-      function applyFilterAndSort() {
+      function matchBudget(price) {
+        if (activeBudget === "under500") return price <= 500;
+        if (activeBudget === "500-1500") return price > 500 && price <= 1500;
+        if (activeBudget === "over1500") return price > 1500;
+        return true;
+      }
+
+      function renderGrid() {
         const q = (search.value || "").trim().toLowerCase();
-        const sorted = [...cards].sort((a, b) => {
-          if (sort.value === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
-          if (sort.value === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
-          if (sort.value === "az") return `${a.dataset.brand} ${a.dataset.title}`.localeCompare(`${b.dataset.brand} ${b.dataset.title}`, "az");
+        const filtered = PRODUCTS.filter((p) => {
+          const okCat = activeCat === "all" || p.cat === activeCat;
+          const okBrand = activeBrand === "all" || p.brand === activeBrand;
+          const okBudget = matchBudget(p.price);
+          const okStock = !stockOnly || p.stock;
+          const okFav = !favOnly || favs.includes(p.id);
+          const hay = `${p.brand} ${p.title} ${p.cat} ${p.desc} ${p.spec} ${p.variants.join(" ")}`.toLowerCase();
+          const okText = !q || hay.includes(q);
+          return okCat && okBrand && okBudget && okStock && okFav && okText;
+        });
+
+        filtered.sort((a, b) => {
+          if (sort.value === "price-asc") return a.price - b.price;
+          if (sort.value === "price-desc") return b.price - a.price;
+          if (sort.value === "az") return `${a.brand} ${a.title}`.localeCompare(`${b.brand} ${b.title}`, "az");
           return 0;
         });
 
-        let visibleCount = 0;
-        const fragment = document.createDocumentFragment();
-
-        sorted.forEach((card) => {
-          const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
-          const matchBrand = activeBrand === "all" || card.dataset.brand === activeBrand;
-          const text = `${card.dataset.brand} ${card.dataset.title} ${card.dataset.spec} ${card.textContent}`.toLowerCase();
-          const matchText = !q || text.includes(q);
-          const show = matchCat && matchBrand && matchText;
-          card.style.display = show ? "flex" : "none";
-          if (show) visibleCount += 1;
-          fragment.appendChild(card);
-        });
-
-        grid.innerHTML = "";
-        grid.appendChild(fragment);
-
-        if (visibleCount === 0) {
-          const empty = document.createElement("div");
-          empty.className = "altap-empty";
-          empty.textContent = "Seçilmiş filtrə uyğun məhsul tapılmadı.";
-          grid.appendChild(empty);
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="altap-empty">Seçilmiş filtrə uyğun məhsul tapılmadı.</div>`;
+        } else {
+          grid.innerHTML = filtered.map((p) => {
+            const isFav = favs.includes(p.id);
+            const options = p.variants.map((v) => `<option value="${v}">${v}</option>`).join("");
+            return `
+              <article class="altap-card" data-id="${p.id}">
+                <div class="altap-meta">
+                  <span class="altap-badge">${p.brand}</span>
+                  <span class="${p.stock ? "altap-stock-ok" : "altap-stock-low"}">${p.stock ? "Stokda var" : "Sifarişlə"}</span>
+                </div>
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+                <div class="altap-variants">
+                  <select class="altap-select-sm altap-variant" aria-label="Variant seç">${options}</select>
+                </div>
+                <div class="altap-foot">
+                  <strong>${p.price} AZN</strong>
+                  <div class="altap-card-actions">
+                    <button class="altap-ghost altap-fav ${isFav ? "is-fav" : ""}" type="button" title="Sevimlilər">${isFav ? "♥" : "♡"}</button>
+                    <button class="altap-ghost altap-detail" type="button">Detal</button>
+                    <button class="altap-add" type="button">Səbətə at</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
         }
 
-        resultCountEl.textContent = `${visibleCount} məhsul göstərilir`;
+        resultCountEl.textContent = `${filtered.length} məhsul göstərilir`;
         const catLabel = catBtns.find((b) => b.dataset.cat === activeCat)?.textContent || activeCat;
         const brandLabel = brandBtns.find((b) => b.dataset.brand === activeBrand)?.textContent || activeBrand;
-        activeFilterEl.textContent = `Filtr: ${catLabel} / ${brandLabel}`;
+        const extras = [
+          stockOnly ? "Stokda" : "",
+          favOnly ? "Sevimlilər" : "",
+          activeBudget !== "all" ? activeBudget : ""
+        ].filter(Boolean);
+        activeFilterEl.textContent = `Filtr: ${catLabel} / ${brandLabel}${extras.length ? " • " + extras.join(", ") : ""}`;
       }
 
       themeToggle.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
 
-      resetBtn.addEventListener("click", () => {
-        activeCat = "all";
-        activeBrand = "all";
-        search.value = "";
-        sort.value = "default";
-        catBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.cat === "all"));
-        brandBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.brand === "all"));
-        applyFilterAndSort();
+      favFilterBtn.addEventListener("click", () => {
+        favOnly = !favOnly;
+        favFilterBtn.classList.toggle("is-active", favOnly);
+        renderGrid();
+      });
+
+      stockOnlyBtn.addEventListener("click", () => {
+        stockOnly = !stockOnly;
+        stockOnlyBtn.classList.toggle("is-active", stockOnly);
+        renderGrid();
+      });
+
+      budgetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          budgetBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          activeBudget = btn.dataset.budget;
+          renderGrid();
+        });
       });
 
       catBtns.forEach((btn) => {
@@ -624,7 +640,7 @@
           catBtns.forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
           activeCat = btn.dataset.cat;
-          applyFilterAndSort();
+          renderGrid();
         });
       });
 
@@ -633,34 +649,64 @@
           brandBtns.forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
           activeBrand = btn.dataset.brand;
-          applyFilterAndSort();
+          renderGrid();
         });
       });
 
-      search.addEventListener("input", applyFilterAndSort);
-      sort.addEventListener("change", applyFilterAndSort);
+      resetBtn.addEventListener("click", () => {
+        activeCat = "all";
+        activeBrand = "all";
+        activeBudget = "all";
+        stockOnly = false;
+        favOnly = false;
+        search.value = "";
+        sort.value = "default";
+        catBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.cat === "all"));
+        brandBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.brand === "all"));
+        budgetBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.budget === "all"));
+        stockOnlyBtn.classList.remove("is-active");
+        favFilterBtn.classList.remove("is-active");
+        renderGrid();
+      });
+
+      search.addEventListener("input", renderGrid);
+      sort.addEventListener("change", renderGrid);
 
       grid.addEventListener("click", (e) => {
         const card = e.target.closest(".altap-card");
         if (!card) return;
+        const product = PRODUCTS.find((p) => p.id === card.dataset.id);
+        if (!product) return;
+
+        if (e.target.closest(".altap-fav")) {
+          if (favs.includes(product.id)) {
+            favs = favs.filter((id) => id !== product.id);
+          } else {
+            favs.push(product.id);
+          }
+          saveFavs();
+          renderGrid();
+          return;
+        }
 
         if (e.target.closest(".altap-add")) {
-          addToCartById(card.dataset.id);
+          const variant = card.querySelector(".altap-variant")?.value || product.variants[0];
+          addToCart(product, variant);
           return;
         }
 
         if (e.target.closest(".altap-detail")) {
-          currentDetailId = card.dataset.id;
-          detailTitle.textContent = card.dataset.title;
-          detailMeta.textContent = `${card.dataset.brand} • ${card.dataset.cat}`;
-          detailSpec.textContent = card.dataset.spec;
-          detailPrice.textContent = `${card.dataset.price} AZN`;
+          currentDetailProduct = product;
+          detailTitle.textContent = product.title;
+          detailMeta.textContent = `${product.brand} • ${product.cat} • ${product.variants.join(" / ")}`;
+          detailSpec.textContent = product.spec;
+          detailPrice.textContent = `${product.price} AZN`;
           detailModal.showModal();
         }
       });
 
       detailAdd.addEventListener("click", () => {
-        if (currentDetailId) addToCartById(currentDetailId);
+        if (currentDetailProduct) addToCart(currentDetailProduct, currentDetailProduct.variants[0]);
         detailModal.close();
       });
       detailClose.addEventListener("click", () => detailModal.close());
@@ -699,8 +745,7 @@
         if (!text) return;
         try {
           await navigator.clipboard.writeText(text);
-          cartCopy.textContent = "Kopyalandı";
-          setTimeout(() => (cartCopy.textContent = "Siyahını kopyala"), 1500);
+          showToast("Siyahı kopyalandı");
         } catch (_) {}
       });
 
@@ -711,7 +756,8 @@
       }
 
       applyTheme(localStorage.getItem(THEME_KEY) === "1");
-      applyFilterAndSort();
+      saveFavs();
+      renderGrid();
       renderCart();
     })();
   </script>
