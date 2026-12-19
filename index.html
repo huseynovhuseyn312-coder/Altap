@@ -25,215 +25,87 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       font-size: 13.5px;
       line-height: 1.38;
-      padding-bottom: 76px;
+      padding-bottom: 78px;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       background: rgba(11, 11, 13, 0.97);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 8px 14px;
-      display: grid;
-      grid-template-columns: auto minmax(220px, 1fr) auto;
-      align-items: center;
-      gap: 10px;
+      max-width: 1420px; margin: 0 auto; padding: 8px 14px;
+      display: grid; grid-template-columns: auto minmax(220px, 1fr) auto;
+      align-items: center; gap: 10px;
     }
-    .logo {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold);
-      text-decoration: none;
-      white-space: nowrap;
-    }
+    .logo { font-size: 20px; font-weight: 800; color: var(--gold); text-decoration: none; white-space: nowrap; }
     .nav-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     button, .btn, select, input, textarea { font: inherit; border-radius: 9px; }
     .btn {
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-      font-size: 12.5px;
+      padding: 6px 10px; border: 1px solid var(--border); background: var(--panel);
+      color: var(--text); cursor: pointer; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap; font-size: 12.2px;
     }
     .btn:hover { border-color: var(--gold); }
     .btn-gold { background: var(--gold); color: #0b0b0d; border-color: var(--gold); }
     .btn-danger { background: rgba(217, 83, 79, 0.16); color: #ff8b87; border-color: rgba(217, 83, 79, 0.55); }
 
-    .wrap { max-width: 1400px; margin: 0 auto; padding: 10px 14px 28px; }
+    .wrap { max-width: 1420px; margin: 0 auto; padding: 10px 14px 28px; }
 
     .search-box { position: relative; width: 100%; }
     .search-input-wrap {
-      display: flex;
-      align-items: center;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 6px 2px 14px;
+      display: flex; align-items: center; background: var(--panel-2);
+      border: 1px solid var(--border); border-radius: 999px; padding: 2px 6px 2px 14px;
     }
     .search-input-wrap:focus-within { border-color: var(--gold); }
     .search-input-wrap input {
-      border: none;
-      background: transparent;
-      padding: 7px 8px;
-      border-radius: 999px;
-      outline: none;
-      width: 100%;
-      color: var(--text);
+      border: none; background: transparent; padding: 7px 8px;
+      border-radius: 999px; outline: none; width: 100%; color: var(--text);
     }
-    .search-clear {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px 8px;
-      font-size: 14px;
-    }
+    .search-clear { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 4px 8px; font-size: 14px; }
     .search-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
-      background: var(--panel-2);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 8px;
-      z-index: 45;
-      display: none;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: var(--panel-2); border: 1px solid var(--gold); border-radius: 12px;
+      padding: 8px; z-index: 45; display: none; box-shadow: 0 14px 32px rgba(0,0,0,0.65);
     }
     .search-dropdown.open { display: block; }
-    .drop-group-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 4px 6px 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .drop-group-title { font-size: 11px; text-transform: uppercase; color: var(--muted); margin: 4px 6px 6px; }
     .drop-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 7px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+      width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+      padding: 7px 8px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; font-size: 13px;
     }
     .drop-item:hover { background: var(--gold-soft); color: var(--gold); }
     .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
     .mini-chip {
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 12px;
-      cursor: pointer;
+      padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); font-size: 12px; cursor: pointer;
     }
-    .mini-chip:hover { border-color: var(--gold); color: var(--gold); }
+    .mini-chip:hover, .mini-chip.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
 
-    .filters {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
-    .filter-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr) auto;
-      gap: 7px;
-      align-items: center;
-    }
-    .dynamic-filters {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
+    .filters { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+    .filter-row { display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 7px; align-items: center; }
+    .dynamic-filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
     .dynamic-filters.empty { display: none; }
-    .filter-extra {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
+    .filter-extra { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }
 
-    input, select, textarea {
-      width: 100%;
-      padding: 7px 9px;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,0.12);
-    }
+    input, select, textarea { width: 100%; padding: 7px 9px; background: var(--panel-2); color: var(--text); border: 1px solid rgba(255,255,255,0.12); }
     select:disabled { opacity: 0.55; cursor: not-allowed; }
-    .check-inline {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--muted);
-      font-size: 12.5px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
+    .check-inline { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12.5px; white-space: nowrap; cursor: pointer; }
     .check-inline input { width: auto; }
 
+    .quick-cities { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
     .active-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
     .active-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      font-size: 11.5px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold); font-size: 11.5px; cursor: pointer;
     }
 
-    .cats {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 5px;
-      margin-bottom: 8px;
-      scrollbar-width: thin;
-    }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; margin-bottom: 8px; scrollbar-width: thin; }
     .cat-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      white-space: nowrap;
-      cursor: pointer;
-      font-size: 12.5px;
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); white-space: nowrap; cursor: pointer; font-size: 12.5px;
     }
     .cat-pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
 
@@ -243,13 +115,8 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; }
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
     }
     .card:hover { border-color: var(--gold); }
     .thumb-wrap { position: relative; aspect-ratio: 4 / 3; background: var(--panel-2); overflow: hidden; }
@@ -261,8 +128,7 @@
     .badge-discount { background: var(--ok); color: #0b0b0d; }
     .badge-count {
       position: absolute; right: 6px; bottom: 6px;
-      background: rgba(11,11,13,0.84); color: var(--text);
-      font-size: 10px; padding: 2px 5px; border-radius: 4px;
+      background: rgba(11,11,13,0.84); color: var(--text); font-size: 10px; padding: 2px 5px; border-radius: 4px;
     }
     .card-body { padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
     .price-row { display: flex; align-items: baseline; gap: 6px; }
@@ -272,9 +138,20 @@
     .specs-line { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meta {
       margin-top: auto; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06);
-      display: flex; justify-content: space-between; align-items: center; font-size: 10.8px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; font-size: 10.8px; color: var(--muted); gap: 4px;
     }
+    .card-actions-mini { display: flex; align-items: center; gap: 6px; }
+    .mini-link { background: transparent; border: none; color: var(--muted); font-size: 10.5px; cursor: pointer; }
+    .mini-link.active, .mini-link:hover { color: var(--gold); }
     .fav-btn { background: transparent; border: none; color: var(--gold); font-size: 15px; cursor: pointer; }
+
+    .similar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+    .similar-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px; cursor: pointer; }
+    .similar-card img { width: 100%; height: 68px; object-fit: cover; border-radius: 5px; margin-bottom: 4px; }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 7px; text-align: left; vertical-align: top; }
+    .compare-table th { color: var(--gold); background: var(--panel-2); }
 
     .mobile-nav {
       display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -307,7 +184,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
       background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; padding: 16px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
@@ -335,7 +212,7 @@
     @media (max-width: 640px) {
       .nav { grid-template-columns: 1fr; gap: 6px; }
       .filters.mobile-collapsed { display: none; }
-      .filter-row, .dynamic-filters, .form-grid { grid-template-columns: 1fr; }
+      .filter-row, .dynamic-filters, .form-grid, .similar-grid { grid-template-columns: 1fr; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
     }
   </style>
@@ -356,8 +233,11 @@
       <div class="nav-actions">
         <button class="btn" onclick="setView('all')">Elanlar</button>
         <button class="btn" onclick="setView('fav')">Seçilmiş (<span id="favCount">0</span>)</button>
-        <button class="btn" onclick="exportJson()">JSON İxrac</button>
-        <label class="btn" style="cursor:pointer;">JSON İdxal <input type="file" accept="application/json" style="display:none;" onchange="importJson(event)" /></label>
+        <button class="btn" onclick="setView('recent')">Baxılanlar (<span id="recentCount">0</span>)</button>
+        <button class="btn" onclick="openCompareModal()">Müqayisə (<span id="cmpCount">0</span>)</button>
+        <button class="btn" onclick="openReportsModal()">Şikayətlər (<span id="repCount">0</span>)</button>
+        <button class="btn" onclick="exportJson()">JSON</button>
+        <label class="btn" style="cursor:pointer;">İdxal <input type="file" accept="application/json" style="display:none;" onchange="importJson(event)" /></label>
         <button class="btn btn-gold" onclick="openPostModal()">+ Elan ver</button>
       </div>
     </div>
@@ -394,6 +274,7 @@
       </div>
     </section>
 
+    <div class="quick-cities" id="quickCities"></div>
     <div class="cats" id="catBar"></div>
 
     <div class="bar-info">
@@ -414,6 +295,14 @@
     <div class="modal" id="detailContent"></div>
   </div>
 
+  <div class="modal-backdrop" id="compareModal" onclick="closeOnBackdrop(event, 'compareModal')">
+    <div class="modal" id="compareContent"></div>
+  </div>
+
+  <div class="modal-backdrop" id="reportsModal" onclick="closeOnBackdrop(event, 'reportsModal')">
+    <div class="modal" id="reportsContent"></div>
+  </div>
+
   <div class="modal-backdrop" id="postModal" onclick="closeOnBackdrop(event, 'postModal')">
     <div class="modal">
       <div class="modal-head">
@@ -425,7 +314,14 @@
         <div><label class="muted">Kateqoriya</label><select id="pCat" onchange="renderPostSpecs()"></select></div>
         <div><label class="muted">Bölgə / Şəhər</label><select id="pCity"></select></div>
         <div class="form-full"><label class="muted">Başlıq (opsional)</label><input id="pTitle" placeholder="Məs: M-Paket, ideal vəziyyətdə" /></div>
-        <div><label class="muted">Qiymət (AZN)</label><input id="pPrice" type="number" required min="1" placeholder="25000" /></div>
+        <div><label class="muted">Qiymət rejimi</label>
+          <select id="pPriceMode" onchange="togglePriceInput()">
+            <option value="fixed">Rəqəmli (AZN)</option>
+            <option value="negotiable">Razılaşma yolu ilə</option>
+            <option value="barter">Barter / Pulsuz</option>
+          </select>
+        </div>
+        <div><label class="muted">Qiymət (AZN)</label><input id="pPrice" type="number" min="0" placeholder="25000" /></div>
         <div><label class="muted">Köhnə qiymət (endirim üçün)</label><input id="pOldPrice" type="number" min="0" placeholder="Opsional" /></div>
         <div><label class="muted">Telefon / WhatsApp</label><input id="pPhone" required value="994508848188" /></div>
         <div><label class="muted">Satıcı adı</label><input id="pSeller" placeholder="Məs: Hüseyn" /></div>
@@ -454,7 +350,7 @@
       "Tikinti və təmir", "İş elanları", "Xidmətlər", "Geyim",
       "Uşaq aləmi", "Heyvanlar", "İdman və hobbi"
     ];
-
+    const QUICK_CITIES = ["Bakı", "Biləsuvar", "Sumqayıt", "Gəncə", "Lənkəran", "Şəki"];
     const CAR_MODELS = {
       "Mercedes-Benz": ["C-Class", "E-Class", "S-Class", "GLE", "GLS", "G-Class"],
       "BMW": ["3 Series", "5 Series", "7 Series", "X5", "X6", "X7"],
@@ -468,18 +364,9 @@
       "Changan": ["Uni-V", "Uni-K", "CS55 Plus", "CS75 Plus"]
     };
     const CAR_BRANDS = Object.keys(CAR_MODELS);
-
-    const SYNONYMS = {
-      mersedes: "mercedes-benz", mercedes: "mercedes-benz", ayfon: "iphone",
-      porse: "porsche", porshe: "porsche", bmv: "bmw", ev: "menzil", villa: "menzil"
-    };
+    const SYNONYMS = { mersedes: "mercedes-benz", mercedes: "mercedes-benz", ayfon: "iphone", porse: "porsche", porshe: "porsche", bmv: "bmw", ev: "menzil", villa: "menzil" };
     const POPULAR_QUERIES = ["Porsche Cayenne", "iPhone 16", "Rolex", "4 otaqlı mənzil"];
-
-    const REGIONS = [
-      "Bakı", "Abşeron", "Biləsuvar", "Gəncə", "Sumqayıt", "Lənkəran", "Şəki",
-      "Quba", "Qəbələ", "Şamaxı", "Mingəçevir", "Naxçıvan", "Salyan", "Şirvan"
-    ];
-
+    const REGIONS = ["Bakı", "Abşeron", "Biləsuvar", "Gəncə", "Sumqayıt", "Lənkəran", "Şəki", "Quba", "Qəbələ", "Şamaxı", "Mingəçevir", "Naxçıvan", "Salyan", "Şirvan"];
     const CATEGORY_FILTERS = {
       "Avtomobil": [
         { key: "brand", label: "Marka", type: "select", options: CAR_BRANDS },
@@ -503,258 +390,182 @@
         { key: "movement", label: "Mexanizm", type: "select", options: ["Avtomat", "Kvars", "Smart"] },
         { key: "condition", label: "Vəziyyət", type: "select", options: ["Yeni", "İdeal"] }
       ],
-      "Məişət texnikası": [
-        { key: "condition", label: "Vəziyyət", type: "select", options: ["Yeni", "İşlənmiş"] }
-      ],
-      "Mebel": [
-        { key: "condition", label: "Vəziyyət", type: "select", options: ["Yeni", "İşlənmiş"] }
-      ],
-      "İş elanları": [
-        { key: "schedule", label: "İş rejimi", type: "select", options: ["Tam ştat", "Sərbəst", "Uzaqdan"] }
-      ]
+      "Məişət texnikası": [{ key: "condition", label: "Vəziyyət", type: "select", options: ["Yeni", "İşlənmiş"] }],
+      "Mebel": [{ key: "condition", label: "Vəziyyət", type: "select", options: ["Yeni", "İşlənmiş"] }],
+      "İş elanları": [{ key: "schedule", label: "İş rejimi", type: "select", options: ["Tam ştat", "Sərbəst", "Uzaqdan"] }]
     };
-
-    const SPEC_LABELS = {
-      brand: "Marka", model: "Model", fuel: "Yanacaq", gearbox: "Sürətlər qutusu",
-      year: "İl", dealType: "Növ", rooms: "Otaq", deed: "Çıxarış", deviceType: "Cihaz",
-      memory: "Yaddaş", condition: "Vəziyyət", movement: "Mexanizm", schedule: "İş rejimi"
-    };
-
-    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="#1b1b21"/><text x="50%" y="50%" fill="#d4af37" font-family="sans-serif" font-size="28" text-anchor="middle" dominant-baseline="middle">Altap</text></svg>`
-    );
-
+    const SPEC_LABELS = { brand: "Marka", model: "Model", fuel: "Yanacaq", gearbox: "Sürətlər qutusu", year: "İl", dealType: "Növ", rooms: "Otaq", deed: "Çıxarış", deviceType: "Cihaz", memory: "Yaddaş", condition: "Vəziyyət", movement: "Mexanizm", schedule: "İş rejimi" };
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect width="100%" height="100%" fill="#1b1b21"/><text x="50%" y="50%" fill="#d4af37" font-family="sans-serif" font-size="28" text-anchor="middle" dominant-baseline="middle">Altap</text></svg>`);
     const DEFAULT_LISTINGS = [
-      {
-        id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", city: "Bakı",
-        price: 168000, oldPrice: 175000, vip: true, urgent: false, credit: true, views: 32,
-        seller: "Altap Salon", date: "Bu gün", phone: "994508848188", imgs: [FALLBACK_IMG],
-        desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə.",
-        specs: { brand: "Porsche", model: "Cayenne", fuel: "Benzin", gearbox: "Avtomat", year: 2023 }
-      },
-      {
-        id: 2, title: "Ağ Şəhərdə 4 otaqlı mənzil", cat: "Əmlak", city: "Bakı",
-        price: 490000, oldPrice: 0, vip: true, urgent: true, credit: true, views: 27,
-        seller: "Əmlak Mərkəzi", date: "Dünən", phone: "994508848188", imgs: [FALLBACK_IMG],
-        desc: "Çıxarışlı, tam təmirli.", specs: { dealType: "Satış", rooms: "4", deed: "Bəli" }
-      },
-      {
-        id: 3, title: "iPhone 16 Pro Max 512GB", cat: "Elektronika", city: "Biləsuvar",
-        price: 2750, oldPrice: 2950, vip: false, urgent: true, credit: true, views: 14,
-        seller: "Tech Store", date: "2 gün əvvəl", phone: "994508848188", imgs: [FALLBACK_IMG],
-        desc: "Bağlı qutu, zəmanətli.", specs: { deviceType: "Telefon", memory: "512 GB", condition: "Yeni" }
-      },
-      {
-        id: 4, title: "Rolex Datejust 41 Gold", cat: "Saat & Lüks", city: "Bakı",
-        price: 34500, oldPrice: 0, vip: true, urgent: false, credit: false, views: 18,
-        seller: "Lüks Saat", date: "3 gün əvvəl", phone: "994508848188", imgs: [FALLBACK_IMG],
-        desc: "Qutu və sənədləri tamdır.", specs: { movement: "Avtomat", condition: "Yeni" }
-      }
+      { id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", city: "Bakı", priceMode: "fixed", price: 168000, oldPrice: 175000, vip: true, urgent: false, credit: true, views: 32, seller: "Altap Salon", date: "Bu gün", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə.", specs: { brand: "Porsche", model: "Cayenne", fuel: "Benzin", gearbox: "Avtomat", year: 2023 } },
+      { id: 2, title: "Ağ Şəhərdə 4 otaqlı mənzil", cat: "Əmlak", city: "Bakı", priceMode: "fixed", price: 490000, oldPrice: 0, vip: true, urgent: true, credit: true, views: 27, seller: "Əmlak Mərkəzi", date: "Dünən", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Çıxarışlı, tam təmirli.", specs: { dealType: "Satış", rooms: "4", deed: "Bəli" } },
+      { id: 3, title: "iPhone 16 Pro Max 512GB", cat: "Elektronika", city: "Biləsuvar", priceMode: "fixed", price: 2750, oldPrice: 2950, vip: false, urgent: true, credit: true, views: 14, seller: "Tech Store", date: "2 gün əvvəl", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Bağlı qutu, zəmanətli.", specs: { deviceType: "Telefon", memory: "512 GB", condition: "Yeni" } },
+      { id: 4, title: "Rolex Datejust 41 Gold", cat: "Saat & Lüks", city: "Bakı", priceMode: "negotiable", price: 34500, oldPrice: 0, vip: true, urgent: false, credit: false, views: 18, seller: "Lüks Saat", date: "3 gün əvvəl", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Qutu və sənədləri tamdır.", specs: { movement: "Avtomat", condition: "Yeni" } }
     ];
 
-    const STORAGE_KEY = "altap_listings_v12";
-    const FAV_KEY = "altap_favs_v12";
-    const REPORTS_KEY = "altap_reports_v12";
-    const HISTORY_KEY = "altap_history_v12";
-
-    let activeCat = "", activeView = "all", specFilterValues = {}, uploadedImgs = [], historyTimer = null;
+    const STORAGE_KEY = "altap_listings_v13", FAV_KEY = "altap_favs_v13", RECENT_KEY = "altap_recent_v13", COMPARE_KEY = "altap_compare_v13", REPORTS_KEY = "altap_reports_v13", HISTORY_KEY = "altap_history_v13";
+    let activeCat = "", activeView = "all", activeSellerPhone = "", specFilterValues = {}, uploadedImgs = [], historyTimer = null;
 
     function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
     }
-
-    function safeRead(key, fallback) {
-      try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fallback; }
-      catch { return fallback; }
-    }
-    function safeWrite(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-    }
-
-    function normalizeText(s) {
-      return String(s || "").toLowerCase()
-        .replace(/ə/g,"e").replace(/ı/g,"i").replace(/ö/g,"o")
-        .replace(/ü/g,"u").replace(/ş/g,"s").replace(/ç/g,"c").replace(/ğ/g,"g").trim();
-    }
+    function safeRead(key, fb) { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fb; } catch { return fb; } }
+    function safeWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+    function normalizeText(s) { return String(s || "").toLowerCase().replace(/ə/g,"e").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ç/g,"c").replace(/ğ/g,"g").trim(); }
     function levenshtein(a, b) {
-      const m = a.length, n = b.length;
-      if (!m) return n; if (!n) return m;
+      const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
       const dp = Array.from({ length: m + 1 }, () => new Array(n + 1));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
-        dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
-      }
+      for (let i = 0; i <= m; i++) dp[i][0] = i; for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
       return dp[m][n];
     }
     function parseQuery(q) {
       const rawTokens = normalizeText(q).split(/\s+/).filter(Boolean);
-      const groups = rawTokens.map(t => {
-        const set = new Set([t]);
-        if (SYNONYMS[t]) set.add(normalizeText(SYNONYMS[t]));
-        return [...set];
-      });
-      return { rawTokens, groups };
+      return { rawTokens, groups: rawTokens.map(t => SYNONYMS[t] ? [t, normalizeText(SYNONYMS[t])] : [t]) };
     }
     function scoreListing(item, parsed) {
-      const { rawTokens, groups } = parsed;
-      if (!groups.length) return item.vip ? 10 : 1;
+      const { rawTokens, groups } = parsed; if (!groups.length) return item.vip ? 10 : 1;
       const specs = item.specs || {};
       const titleN = normalizeText(item.title), specN = normalizeText(Object.values(specs).join(" "));
-      const metaN = normalizeText(`${item.cat} ${item.city} ${item.desc || ""}`);
+      const metaN = normalizeText(`${item.cat} ${item.city} ${item.seller || ""} ${item.desc || ""}`);
       const words = `${titleN} ${specN} ${metaN}`.split(/[^a-z0-9-]+/).filter(Boolean);
       let score = 0;
       for (let i = 0; i < groups.length; i++) {
-        const raw = rawTokens[i], variants = groups[i];
-        let best = 0;
+        const raw = rawTokens[i], variants = groups[i]; let best = 0;
         for (const v of variants) {
           if (titleN.includes(v)) best = Math.max(best, v === raw ? 100 : 85);
           else if (specN.includes(v)) best = Math.max(best, 75);
           else if (metaN.includes(v)) best = Math.max(best, 55);
         }
         if (!best && raw.length >= 4) {
-          const lim = raw.length <= 6 ? 1 : 2;
-          let minD = Infinity;
-          for (const w of words) {
-            if (Math.abs(w.length - raw.length) <= lim) minD = Math.min(minD, levenshtein(raw, w));
-          }
+          const lim = raw.length <= 6 ? 1 : 2; let minD = Infinity;
+          for (const w of words) if (Math.abs(w.length - raw.length) <= lim) minD = Math.min(minD, levenshtein(raw, w));
           if (minD <= lim) best = Math.max(25, 50 - minD * 15);
         }
-        if (!best) return -1;
-        score += best;
+        if (!best) return -1; score += best;
       }
-      if (item.vip) score += 12;
-      if (item.urgent) score += 5;
-      return score;
+      if (item.vip) score += 12; if (item.urgent) score += 5; return score;
     }
 
-    function getListings() {
-      const d = safeRead(STORAGE_KEY, null);
-      return Array.isArray(d) && d.length ? d : DEFAULT_LISTINGS;
-    }
+    function getListings() { const d = safeRead(STORAGE_KEY, null); return Array.isArray(d) && d.length ? d : DEFAULT_LISTINGS; }
     function saveListings(list) { safeWrite(STORAGE_KEY, list); }
     function resetDemoData() {
       if (!confirm("Demo bazanı bərpa etmək istəyirsiniz?")) return;
-      saveListings(DEFAULT_LISTINGS);
-      safeWrite(FAV_KEY, []);
-      updateFavCount();
-      render();
-      showToast("Demo baza bərpa edildi");
+      saveListings(DEFAULT_LISTINGS); safeWrite(FAV_KEY, []); safeWrite(RECENT_KEY, []); safeWrite(COMPARE_KEY, []);
+      updateCounters(); render(); showToast("Demo baza bərpa edildi");
     }
 
     function getFavs() { return safeRead(FAV_KEY, []); }
     function toggleFav(id, ev) {
       if (ev) ev.stopPropagation();
-      const set = new Set(getFavs());
-      set.has(id) ? set.delete(id) : set.add(id);
-      safeWrite(FAV_KEY, [...set]);
-      updateFavCount();
-      render();
+      const s = new Set(getFavs()); s.has(id) ? s.delete(id) : s.add(id); safeWrite(FAV_KEY, [...s]); updateCounters(); render();
     }
-    function updateFavCount() {
-      const c = getFavs().length;
-      document.getElementById("favCount").textContent = c;
-      document.getElementById("favCountMobile").textContent = c;
+    function getRecent() { return safeRead(RECENT_KEY, []); }
+    function pushRecent(id) { safeWrite(RECENT_KEY, [id, ...getRecent().filter(x => x !== id)].slice(0, 12)); updateCounters(); }
+    function getCompare() { return safeRead(COMPARE_KEY, []); }
+    function toggleCompare(id, ev) {
+      if (ev) ev.stopPropagation();
+      const arr = getCompare(); const i = arr.indexOf(id);
+      if (i !== -1) arr.splice(i, 1);
+      else { if (arr.length >= 3) { showToast("Maksimum 3 elan müqayisə edilir"); return; } arr.push(id); }
+      safeWrite(COMPARE_KEY, arr); updateCounters(); render();
+    }
+    function getReports() { return safeRead(REPORTS_KEY, []); }
+    function updateCounters() {
+      const f = getFavs().length;
+      document.getElementById("favCount").textContent = f;
+      document.getElementById("favCountMobile").textContent = f;
+      document.getElementById("recentCount").textContent = getRecent().length;
+      document.getElementById("cmpCount").textContent = getCompare().length;
+      document.getElementById("repCount").textContent = getReports().length;
+    }
+
+    function formatPrice(item) {
+      if (item.priceMode === "barter") return "Barter / Pulsuz";
+      const val = `${Number(item.price || 0).toLocaleString("az-AZ")} AZN`;
+      return item.priceMode === "negotiable" ? `${val} • Razılaşma` : val;
+    }
+
+    function togglePriceInput() {
+      const mode = document.getElementById("pPriceMode").value;
+      const inp = document.getElementById("pPrice");
+      inp.required = mode === "fixed";
+      inp.disabled = mode === "barter";
+      if (mode === "barter") inp.value = 0;
     }
 
     function exportJson() {
       const blob = new Blob([JSON.stringify(getListings(), null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "altap-elanlar.json";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "altap-elanlar.json"; a.click();
       showToast("JSON ixrac edildi");
     }
     function importJson(ev) {
-      const f = ev.target.files?.[0];
-      if (!f) return;
+      const f = ev.target.files?.[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
-        try {
-          const data = JSON.parse(r.result);
-          if (!Array.isArray(data) || !data.length) throw new Error();
-          saveListings(data);
-          render();
-          showToast("JSON idxal edildi");
-        } catch { showToast("Yanlış JSON faylı"); }
+        try { const d = JSON.parse(r.result); if (!Array.isArray(d) || !d.length) throw new Error(); saveListings(d); render(); showToast("JSON idxal edildi"); }
+        catch { showToast("Yanlış JSON faylı"); }
       };
-      r.readAsText(f);
-      ev.target.value = "";
+      r.readAsText(f); ev.target.value = "";
     }
 
     function getHistory() { return safeRead(HISTORY_KEY, []); }
-    function saveHistory(q) {
-      const clean = q.trim();
-      if (clean.length < 2) return;
-      safeWrite(HISTORY_KEY, [clean, ...getHistory().filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 6));
-    }
+    function saveHistory(q) { const c = q.trim(); if (c.length < 2) return; safeWrite(HISTORY_KEY, [c, ...getHistory().filter(x => x.toLowerCase() !== c.toLowerCase())].slice(0, 6)); }
     function clearSearchInput() { document.getElementById("qInput").value = ""; render(); }
     function openSearchDropdown() { renderSearchDropdown(); document.getElementById("searchDropdown").classList.add("open"); }
     function closeSearchDropdown() { document.getElementById("searchDropdown").classList.remove("open"); }
-    function onSearchInput() {
-      openSearchDropdown(); render();
-      clearTimeout(historyTimer);
-      historyTimer = setTimeout(() => saveHistory(document.getElementById("qInput").value), 800);
-    }
+    function onSearchInput() { openSearchDropdown(); render(); clearTimeout(historyTimer); historyTimer = setTimeout(() => saveHistory(document.getElementById("qInput").value), 800); }
     function applyQuery(q) { document.getElementById("qInput").value = q; saveHistory(q); closeSearchDropdown(); render(); }
-
     function renderSearchDropdown() {
-      const q = document.getElementById("qInput").value.trim();
-      const drop = document.getElementById("searchDropdown");
-      const h = getHistory();
-      const parsed = parseQuery(q);
-      const matches = q
-        ? getListings().map(item => ({ item, score: scoreListing(item, parsed) })).filter(x => x.score >= 0).sort((a,b) => b.score - a.score).slice(0, 5)
-        : [];
+      const q = document.getElementById("qInput").value.trim(), drop = document.getElementById("searchDropdown");
+      const h = getHistory(), parsed = parseQuery(q);
+      const matches = q ? getListings().map(item => ({ item, score: scoreListing(item, parsed) })).filter(x => x.score >= 0).sort((a,b)=>b.score-a.score).slice(0,5) : [];
       let html = "";
-      if (h.length) html += `<div class="drop-group-title"><span>Son axtarışlar</span></div><div class="chip-row">${h.map(x => `<button type="button" class="mini-chip" onclick="applyQuery('${x.replace(/'/g,"")}')">${x}</button>`).join("")}</div>`;
-      if (!q) html += `<div class="drop-group-title"><span>Populyar</span></div><div class="chip-row">${POPULAR_QUERIES.map(p => `<button type="button" class="mini-chip" onclick="applyQuery('${p}')">${p}</button>`).join("")}</div>`;
-      else if (matches.length) html += matches.map(({ item, score }) => `<button type="button" class="drop-item" onclick="closeSearchDropdown();openDetail(${item.id});"><span>${item.title}</span><span class="muted">${score} xal • ${Number(item.price).toLocaleString("az-AZ")} AZN</span></button>`).join("");
+      if (h.length) html += `<div class="drop-group-title">Son axtarışlar</div><div class="chip-row">${h.map(x => `<button type="button" class="mini-chip" onclick="applyQuery('${x.replace(/'/g,"")}')">${x}</button>`).join("")}</div>`;
+      if (!q) html += `<div class="drop-group-title">Populyar</div><div class="chip-row">${POPULAR_QUERIES.map(p => `<button type="button" class="mini-chip" onclick="applyQuery('${p}')">${p}</button>`).join("")}</div>`;
+      else if (matches.length) html += matches.map(({ item, score }) => `<button type="button" class="drop-item" onclick="closeSearchDropdown();openDetail(${item.id});"><span>${item.title}</span><span class="muted">${score} xal • ${formatPrice(item)}</span></button>`).join("");
       else html += `<div class="muted" style="padding:6px 8px;">Uyğun elan tapılmadı.</div>`;
       drop.innerHTML = html;
     }
-
-    document.addEventListener("click", (ev) => {
-      if (!document.getElementById("searchBox").contains(ev.target)) closeSearchDropdown();
-    });
+    document.addEventListener("click", (ev) => { if (!document.getElementById("searchBox").contains(ev.target)) closeSearchDropdown(); });
 
     function toggleMobileFilters() {
-      const panel = document.getElementById("filtersPanel");
-      panel.classList.toggle("mobile-collapsed");
-      document.getElementById("mFilter").classList.toggle("active", !panel.classList.contains("mobile-collapsed"));
+      const p = document.getElementById("filtersPanel"); p.classList.toggle("mobile-collapsed");
+      document.getElementById("mFilter").classList.toggle("active", !p.classList.contains("mobile-collapsed"));
     }
-
     function initSelects() {
       document.getElementById("catSelect").innerHTML = `<option value="">Bütün kateqoriyalar</option>` + CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
       document.getElementById("pCat").innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
       const cityOpts = REGIONS.map(r => `<option value="${r}">${r}</option>`).join("");
       document.getElementById("citySelect").innerHTML = `<option value="">Bütün bölgələr</option>` + cityOpts;
       document.getElementById("pCity").innerHTML = cityOpts;
+      document.getElementById("quickCities").innerHTML =
+        `<span class="muted">Sürətli bölgə:</span>` +
+        `<button type="button" class="mini-chip active" data-qc="" onclick="selectQuickCity('')">Hamısı</button>` +
+        QUICK_CITIES.map(c => `<button type="button" class="mini-chip" data-qc="${c}" onclick="selectQuickCity('${c}')">${c}</button>`).join("");
       document.getElementById("catBar").innerHTML =
         `<button class="cat-pill active" data-cat="" onclick="selectCat('')">Hamısı</button>` +
         CATEGORIES.map(c => `<button class="cat-pill" data-cat="${c}" onclick="selectCat('${c}')">${c}</button>`).join("");
-      renderDynamicFilters();
-      renderPostSpecs();
+      renderDynamicFilters(); renderPostSpecs();
     }
-
+    function selectQuickCity(city) {
+      document.getElementById("citySelect").value = city;
+      document.querySelectorAll("#quickCities .mini-chip").forEach(b => b.classList.toggle("active", b.dataset.qc === city));
+      render();
+    }
     function onCategoryChange() { activeCat = document.getElementById("catSelect").value; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
     function selectCat(cat) { activeCat = cat; document.getElementById("catSelect").value = cat; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
     function highlightCatBar() { document.querySelectorAll(".cat-pill").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat)); }
 
     function renderDynamicFilters() {
-      const wrap = document.getElementById("dynamicFilters");
-      const fields = CATEGORY_FILTERS[activeCat] || [];
+      const wrap = document.getElementById("dynamicFilters"), fields = CATEGORY_FILTERS[activeCat] || [];
       if (!fields.length) { wrap.innerHTML = ""; wrap.classList.add("empty"); return; }
       wrap.classList.remove("empty");
       wrap.innerHTML = fields.map(f => {
         const val = specFilterValues[f.key] || "";
         if (f.type === "model") {
-          const brand = specFilterValues.brand || "";
-          const models = CAR_MODELS[brand] || [];
+          const brand = specFilterValues.brand || "", models = CAR_MODELS[brand] || [];
           return `<select ${brand ? "" : "disabled"} onchange="onSpecFilterChange('${f.key}', this.value)"><option value="">${brand ? "Bütün modellər" : "Əvvəl marka seçin"}</option>${models.map(m => `<option value="${m}" ${val===m?"selected":""}>${m}</option>`).join("")}</select>`;
         }
         if (f.type === "select") return `<select onchange="onSpecFilterChange('${f.key}', this.value)"><option value="">${f.label}: Hamısı</option>${f.options.map(o => `<option value="${o}" ${val===o?"selected":""}>${o}</option>`).join("")}</select>`;
@@ -764,13 +575,12 @@
     function onSpecFilterChange(k, v) { specFilterValues[k] = v; if (k === "brand") specFilterValues.model = ""; renderDynamicFilters(); render(); }
 
     function renderActiveChips() {
-      const chips = [];
-      const q = document.getElementById("qInput").value.trim();
-      const city = document.getElementById("citySelect").value;
+      const chips = [], q = document.getElementById("qInput").value.trim(), city = document.getElementById("citySelect").value;
       const minP = document.getElementById("minPrice").value, maxP = document.getElementById("maxPrice").value;
       if (q) chips.push({ label: `Axtarış: ${q}`, clear: () => { document.getElementById("qInput").value = ""; } });
       if (activeCat) chips.push({ label: activeCat, clear: () => { activeCat = ""; document.getElementById("catSelect").value = ""; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); } });
       if (city) chips.push({ label: city, clear: () => { document.getElementById("citySelect").value = ""; } });
+      if (activeSellerPhone) chips.push({ label: `Satıcı: ${activeSellerPhone}`, clear: () => { activeSellerPhone = ""; } });
       if (minP || maxP) chips.push({ label: `${minP||0} - ${maxP||"∞"} AZN`, clear: () => { document.getElementById("minPrice").value = ""; document.getElementById("maxPrice").value = ""; } });
       const wrap = document.getElementById("activeFilters");
       wrap.innerHTML = chips.map((c,i) => `<button type="button" class="active-chip" data-i="${i}">${c.label} ×</button>`).join("");
@@ -778,21 +588,16 @@
     }
 
     function renderPostSpecs(existing = {}) {
-      const cat = document.getElementById("pCat").value;
-      const wrap = document.getElementById("postSpecsWrap");
-      const fields = CATEGORY_FILTERS[cat] || [];
+      const cat = document.getElementById("pCat").value, wrap = document.getElementById("postSpecsWrap"), fields = CATEGORY_FILTERS[cat] || [];
       const seen = new Set(), list = [];
       for (const f of fields) {
-        if (f.isMinFor || f.isMaxFor) {
-          const base = f.isMinFor || f.isMaxFor;
-          if (!seen.has(base)) { seen.add(base); list.push({ key: base, label: SPEC_LABELS[base] || base, type: "number" }); }
-        } else list.push(f);
+        if (f.isMinFor || f.isMaxFor) { const base = f.isMinFor || f.isMaxFor; if (!seen.has(base)) { seen.add(base); list.push({ key: base, label: SPEC_LABELS[base] || base, type: "number" }); } }
+        else list.push(f);
       }
       wrap.innerHTML = list.map(f => {
         const val = existing[f.key] ?? "";
         if (f.type === "model") {
-          const brand = existing.brand || "";
-          const models = CAR_MODELS[brand] || [];
+          const brand = existing.brand || "", models = CAR_MODELS[brand] || [];
           return `<div><label class="muted">${f.label}</label><select id="ps_model" data-spec="model" ${brand?"":"disabled"}><option value="">Model seçin</option>${models.map(m=>`<option value="${m}" ${val===m?"selected":""}>${m}</option>`).join("")}</select></div>`;
         }
         if (f.type === "select") {
@@ -805,26 +610,24 @@
     function syncPostModel(brand) {
       const el = document.getElementById("ps_model"); if (!el) return;
       const models = CAR_MODELS[brand] || [];
-      el.innerHTML = `<option value="">Model seçin</option>` + models.map(m => `<option value="${m}">${m}</option>`).join("");
-      el.disabled = !brand;
+      el.innerHTML = `<option value="">Model seçin</option>` + models.map(m => `<option value="${m}">${m}</option>`).join(""); el.disabled = !brand;
     }
 
     function setView(v) {
       activeView = v;
-      document.getElementById("listTitle").textContent = v === "fav" ? "Seçilmiş elanlar" : "Elanlar";
+      document.getElementById("listTitle").textContent = v === "fav" ? "Seçilmiş elanlar" : v === "recent" ? "Son baxılanlar" : "Elanlar";
       document.getElementById("mAll").classList.toggle("active", v === "all");
       document.getElementById("mFav").classList.toggle("active", v === "fav");
       render();
     }
-    function resetView() { activeView = "all"; clearFilters(); }
+    function resetView() { activeView = "all"; activeSellerPhone = ""; clearFilters(); }
     function clearFilters() {
-      activeCat = ""; specFilterValues = {};
+      activeCat = ""; activeSellerPhone = ""; specFilterValues = {};
       ["qInput","catSelect","citySelect","minPrice","maxPrice"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("sortSelect").value = "relevance";
       ["onlyVip","onlyUrgent","onlyDiscount","onlyCredit","onlyPhoto"].forEach(id => document.getElementById(id).checked = false);
-      highlightCatBar(); renderDynamicFilters(); render();
+      selectQuickCity(""); highlightCatBar(); renderDynamicFilters(); render();
     }
-
     function matchesDynamicSpecs(item) {
       const specs = item.specs || {};
       for (const f of (CATEGORY_FILTERS[activeCat] || [])) {
@@ -838,24 +641,20 @@
 
     function render() {
       renderActiveChips();
-      const q = document.getElementById("qInput").value.trim();
-      const parsed = parseQuery(q);
-      const city = document.getElementById("citySelect").value;
-      const minP = Number(document.getElementById("minPrice").value || 0);
-      const maxP = Number(document.getElementById("maxPrice").value || Infinity);
-      const onlyVip = document.getElementById("onlyVip").checked;
-      const onlyUrgent = document.getElementById("onlyUrgent").checked;
-      const onlyDiscount = document.getElementById("onlyDiscount").checked;
-      const onlyCredit = document.getElementById("onlyCredit").checked;
-      const onlyPhoto = document.getElementById("onlyPhoto").checked;
+      const q = document.getElementById("qInput").value.trim(), parsed = parseQuery(q), city = document.getElementById("citySelect").value;
+      const minP = Number(document.getElementById("minPrice").value || 0), maxP = Number(document.getElementById("maxPrice").value || Infinity);
+      const onlyVip = document.getElementById("onlyVip").checked, onlyUrgent = document.getElementById("onlyUrgent").checked;
+      const onlyDiscount = document.getElementById("onlyDiscount").checked, onlyCredit = document.getElementById("onlyCredit").checked, onlyPhoto = document.getElementById("onlyPhoto").checked;
       const sort = document.getElementById("sortSelect").value;
-      const favs = new Set(getFavs());
+      const favs = new Set(getFavs()), recent = getRecent(), cmp = new Set(getCompare());
+      const all = getListings();
 
       const scored = [];
-      for (const item of getListings()) {
-        const specs = item.specs || {};
+      for (const item of all) {
         const imgs = Array.isArray(item.imgs) ? item.imgs : [];
         if (activeView === "fav" && !favs.has(item.id)) continue;
+        if (activeView === "recent" && !recent.includes(item.id)) continue;
+        if (activeSellerPhone && String(item.phone || "") !== activeSellerPhone) continue;
         if (activeCat && item.cat !== activeCat) continue;
         if (city && item.city !== city) continue;
         if (onlyVip && !item.vip) continue;
@@ -863,28 +662,26 @@
         if (onlyDiscount && !(item.oldPrice > item.price)) continue;
         if (onlyCredit && !item.credit) continue;
         if (onlyPhoto && !imgs.length) continue;
-        if (item.price < minP || item.price > maxP) continue;
+        if (item.priceMode === "fixed" && (item.price < minP || item.price > maxP)) continue;
         if (activeCat && !matchesDynamicSpecs(item)) continue;
-        const score = scoreListing(item, parsed);
-        if (score < 0) continue;
+        const score = scoreListing(item, parsed); if (score < 0) continue;
         scored.push({ item, score });
       }
-
-      if (sort === "relevance") scored.sort((a,b) => b.score - a.score || b.item.id - a.item.id);
-      if (sort === "vip") scored.sort((a,b) => Number(b.item.vip) - Number(a.item.vip) || b.score - a.score);
-      if (sort === "new") scored.sort((a,b) => b.item.id - a.item.id);
-      if (sort === "views") scored.sort((a,b) => (b.item.views||0) - (a.item.views||0));
-      if (sort === "priceAsc") scored.sort((a,b) => a.item.price - b.item.price);
-      if (sort === "priceDesc") scored.sort((a,b) => b.item.price - a.item.price);
+      if (activeView === "recent") scored.sort((a,b) => recent.indexOf(a.item.id) - recent.indexOf(b.item.id));
+      else if (sort === "relevance") scored.sort((a,b) => b.score - a.score || b.item.id - a.item.id);
+      else if (sort === "vip") scored.sort((a,b) => Number(b.item.vip) - Number(a.item.vip) || b.score - a.score);
+      else if (sort === "new") scored.sort((a,b) => b.item.id - a.item.id);
+      else if (sort === "views") scored.sort((a,b) => (b.item.views||0) - (a.item.views||0));
+      else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - b.item.price);
+      else if (sort === "priceDesc") scored.sort((a,b) => b.item.price - a.item.price);
 
       document.getElementById("resultCount").textContent = `${scored.length} elan`;
       const grid = document.getElementById("listingsGrid");
       if (!scored.length) { grid.innerHTML = `<p class="muted">Uyğun elan tapılmadı.</p>`; return; }
-
       grid.innerHTML = scored.map(({ item }) => {
         const imgs = Array.isArray(item.imgs) && item.imgs.length ? item.imgs : [FALLBACK_IMG];
         const specsArr = Object.values(item.specs || {}).filter(Boolean).slice(0, 2);
-        const hasDiscount = item.oldPrice > item.price;
+        const hasDiscount = item.priceMode === "fixed" && item.oldPrice > item.price;
         return `
           <article class="card" onclick="openDetail(${item.id})">
             <div class="thumb-wrap">
@@ -897,171 +694,152 @@
               ${imgs.length > 1 ? `<span class="badge-count">${imgs.length}</span>` : ""}
             </div>
             <div class="card-body">
-              <div class="price-row">
-                <span class="price">${Number(item.price).toLocaleString("az-AZ")} AZN</span>
-                ${hasDiscount ? `<span class="old-price">${Number(item.oldPrice).toLocaleString("az-AZ")}</span>` : ""}
-              </div>
+              <div class="price-row"><span class="price">${formatPrice(item)}</span>${hasDiscount ? `<span class="old-price">${Number(item.oldPrice).toLocaleString("az-AZ")}</span>` : ""}</div>
               <div class="title">${item.title}</div>
               <div class="specs-line">${specsArr.length ? specsArr.join(" • ") : item.cat}</div>
-              <div class="meta"><span>${item.city} • 👁 ${item.views||0}</span><button class="fav-btn" onclick="toggleFav(${item.id}, event)">${favs.has(item.id)?"★":"☆"}</button></div>
+              <div class="meta">
+                <span>${item.city} • 👁 ${item.views||0}</span>
+                <div class="card-actions-mini">
+                  <button type="button" class="mini-link ${cmp.has(item.id)?"active":""}" onclick="toggleCompare(${item.id}, event)">Müq</button>
+                  <button type="button" class="fav-btn" onclick="toggleFav(${item.id}, event)">${favs.has(item.id)?"★":"☆"}</button>
+                </div>
+              </div>
             </div>
           </article>`;
       }).join("");
     }
 
     function openDetail(id) {
-      const list = getListings();
-      const idx = list.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      list[idx].views = (list[idx].views || 0) + 1;
-      saveListings(list);
-      render();
-      const item = list[idx];
-      const imgs = Array.isArray(item.imgs) && item.imgs.length ? item.imgs : [FALLBACK_IMG];
+      const list = getListings(), idx = list.findIndex(x => x.id === id); if (idx === -1) return;
+      list[idx].views = (list[idx].views || 0) + 1; saveListings(list); pushRecent(id); render();
+      const item = list[idx], imgs = Array.isArray(item.imgs) && item.imgs.length ? item.imgs : [FALLBACK_IMG];
       const phone = String(item.phone || "").replace(/\D/g, "");
       const specRows = Object.entries(item.specs || {}).filter(([,v])=>v!=="").map(([k,v])=>`<tr><td>${SPEC_LABELS[k]||k}</td><td>${v}</td></tr>`).join("");
+      const similar = list.filter(x => x.id !== item.id && x.cat === item.cat).slice(0, 3);
+      const waOffer = encodeURIComponent(`Salam, "${item.title}" elanı ilə maraqlanıram. Son qiymət nədir?`);
+      const waBarter = encodeURIComponent(`Salam, "${item.title}" elanı üçün barter mümkündürmü?`);
+
       document.getElementById("detailContent").innerHTML = `
         <div class="modal-head"><h3>${item.title}</h3><button class="btn" onclick="closeModal('detailModal')">Bağla</button></div>
         <div class="thumb-wrap" style="border-radius:10px;margin-bottom:8px;"><img id="mainGalleryImg" src="${imgs[0]}" onerror="this.src='${FALLBACK_IMG}'" /></div>
         ${imgs.length > 1 ? `<div class="gallery-thumbs">${imgs.map((u,i)=>`<img src="${u}" class="${i===0?"active":""}" onclick="switchImg(this,'${u}')" onerror="this.src='${FALLBACK_IMG}'" />`).join("")}</div>` : ""}
-        <div class="price">${Number(item.price).toLocaleString("az-AZ")} AZN</div>
-        <p class="muted" style="margin:4px 0 8px;">${item.cat} • ${item.city} • ${item.seller||"Satıcı"} • 👁 ${item.views||0} baxış${item.credit?" • Kredit/Barter":""}</p>
+        <div class="price">${formatPrice(item)}</div>
+        <p class="muted" style="margin:4px 0 8px;">
+          ${item.cat} • ${item.city} • <button type="button" class="mini-link active" onclick="filterBySeller('${item.phone||""}')">${item.seller||"Satıcı"} (digər elanları)</button> • 👁 ${item.views||0}
+        </p>
         ${specRows ? `<table class="specs-table">${specRows}</table>` : ""}
         <p style="margin-bottom:10px;">${item.desc || "Əlavə məlumat yoxdur."}</p>
         <div class="modal-actions">
           <a class="btn btn-gold" href="tel:+${phone}">Zəng et</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}">WhatsApp</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">Son qiymət (WA)</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waBarter}">Barter (WA)</a>
           <button class="btn" onclick="shareListing(${item.id})">Paylaş</button>
-          <button class="btn" onclick="reportListing(${item.id})">Şikayət et</button>
+          <button class="btn" onclick="reportListing(${item.id})">Şikayət</button>
           <button class="btn" onclick="openEditModal(${item.id})">Redaktə</button>
           <button class="btn btn-danger" onclick="deleteListing(${item.id})">Sil</button>
-        </div>`;
+        </div>
+        ${similar.length ? `<div style="margin-top:14px;"><div class="muted">Oxşar elanlar</div><div class="similar-grid">${similar.map(s=>`<div class="similar-card" onclick="openDetail(${s.id})"><img src="${(s.imgs&&s.imgs[0])||FALLBACK_IMG}" /><div class="title">${s.title}</div><div class="price" style="font-size:12px;">${formatPrice(s)}</div></div>`).join("")}</div></div>` : ""}`;
       document.getElementById("detailModal").classList.add("open");
     }
 
+    function filterBySeller(phone) { activeSellerPhone = phone; closeModal("detailModal"); setView("all"); }
     function shareListing(id) {
       const url = `${location.origin}${location.pathname}#elan-${id}`;
-      navigator.clipboard?.writeText(url).catch(() => {});
-      showToast("Link kopyalandı");
+      location.hash = `elan-${id}`; navigator.clipboard?.writeText(url).catch(() => {}); showToast("Link kopyalandı");
     }
     function reportListing(id) {
-      const reason = prompt("Şikayət səbəbi (məs: yanlış qiymət, saxta elan):");
-      if (!reason) return;
-      const reps = safeRead(REPORTS_KEY, []);
-      reps.push({ id, reason, date: new Date().toISOString() });
-      safeWrite(REPORTS_KEY, reps);
-      showToast("Şikayət qeydə alındı");
+      const reason = prompt("Şikayət səbəbi:"); if (!reason) return;
+      const reps = getReports(); reps.push({ id, reason, date: new Date().toLocaleString("az-AZ") });
+      safeWrite(REPORTS_KEY, reps); updateCounters(); showToast("Şikayət qeydə alındı");
     }
-    function deleteListing(id) {
-      if (!confirm("Elanı silmək istəyirsiniz?")) return;
-      saveListings(getListings().filter(x => x.id !== id));
-      closeModal("detailModal"); render(); showToast("Elan silindi");
+    function openCompareModal() {
+      const ids = getCompare(), items = getListings().filter(x => ids.includes(x.id));
+      if (!items.length) { showToast("Müqayisə üçün kartlarda 'Müq' seçin"); return; }
+      const keys = [...new Set(items.flatMap(x => Object.keys(x.specs || {})))];
+      document.getElementById("compareContent").innerHTML = `
+        <div class="modal-head"><h3>Müqayisə (${items.length})</h3><button class="btn" onclick="closeModal('compareModal')">Bağla</button></div>
+        <div style="overflow-x:auto;"><table class="compare-table">
+          <tr><th>Parametr</th>${items.map(i=>`<th>${i.title}</th>`).join("")}</tr>
+          <tr><td>Qiymət</td>${items.map(i=>`<td>${formatPrice(i)}</td>`).join("")}</tr>
+          <tr><td>Bölgə</td>${items.map(i=>`<td>${i.city}</td>`).join("")}</tr>
+          <tr><td>Baxış</td>${items.map(i=>`<td>${i.views||0}</td>`).join("")}</tr>
+          ${keys.map(k=>`<tr><td>${SPEC_LABELS[k]||k}</td>${items.map(i=>`<td>${(i.specs&&i.specs[k])||"-"}</td>`).join("")}</tr>`).join("")}
+        </table></div>`;
+      document.getElementById("compareModal").classList.add("open");
     }
-    function switchImg(thumb, url) {
-      document.getElementById("mainGalleryImg").src = url;
-      document.querySelectorAll(".gallery-thumbs img").forEach(e => e.classList.remove("active"));
-      thumb.classList.add("active");
+    function openReportsModal() {
+      const reps = getReports(), map = Object.fromEntries(getListings().map(x => [x.id, x.title]));
+      document.getElementById("reportsContent").innerHTML = `
+        <div class="modal-head"><h3>Şikayətlər (${reps.length})</h3><div style="display:flex;gap:6px;"><button class="btn btn-danger" onclick="clearReports()">Təmizlə</button><button class="btn" onclick="closeModal('reportsModal')">Bağla</button></div></div>
+        ${reps.length ? reps.map(r => `<div style="padding:8px;border-bottom:1px solid var(--border);"><strong>${map[r.id]||"Elan #"+r.id}</strong> — ${r.reason}<div class="muted">${r.date}</div></div>`).join("") : `<p class="muted">Şikayət yoxdur.</p>`}`;
+      document.getElementById("reportsModal").classList.add("open");
     }
+    function clearReports() { safeWrite(REPORTS_KEY, []); updateCounters(); openReportsModal(); }
+    function deleteListing(id) { if (!confirm("Elanı silmək istəyirsiniz?")) return; saveListings(getListings().filter(x => x.id !== id)); closeModal("detailModal"); render(); showToast("Elan silindi"); }
+    function switchImg(thumb, url) { document.getElementById("mainGalleryImg").src = url; document.querySelectorAll(".gallery-thumbs img").forEach(e=>e.classList.remove("active")); thumb.classList.add("active"); }
 
     function compressImage(file, maxSize = 900, quality = 0.72) {
       return new Promise((res) => {
-        const fr = new FileReader();
-        fr.onload = () => {
-          const img = new Image();
-          img.onload = () => {
+        const fr = new FileReader(); fr.onload = () => {
+          const img = new Image(); img.onload = () => {
             const s = Math.min(1, maxSize / Math.max(img.width, img.height));
-            const c = document.createElement("canvas");
-            c.width = Math.max(1, Math.round(img.width * s));
-            c.height = Math.max(1, Math.round(img.height * s));
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            res(c.toDataURL("image/jpeg", quality));
-          };
-          img.src = fr.result;
-        };
-        fr.readAsDataURL(file);
+            const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.width*s)); c.height = Math.max(1, Math.round(img.height*s));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", quality));
+          }; img.src = fr.result;
+        }; fr.readAsDataURL(file);
       });
     }
     async function handleFileUpload(ev) {
-      for (const f of [...(ev.target.files || [])].slice(0, 8)) {
-        if (f.type.startsWith("image/")) uploadedImgs.push(await compressImage(f));
-      }
+      for (const f of [...(ev.target.files || [])].slice(0, 8)) if (f.type.startsWith("image/")) uploadedImgs.push(await compressImage(f));
       renderPreview(); ev.target.value = "";
     }
     function renderPreview() {
-      document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) =>
-        `<div class="preview-item"><img src="${src}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`
-      ).join("");
+      document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) => `<div class="preview-item"><img src="${src}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`).join("");
     }
-
     function openPostModal() {
-      document.getElementById("editId").value = "";
-      document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir";
-      document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
-      document.querySelector("#postModal form").reset();
-      document.getElementById("pPhone").value = "994508848188";
-      uploadedImgs = []; renderPreview(); renderPostSpecs();
-      document.getElementById("postModal").classList.add("open");
+      document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir"; document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
+      document.querySelector("#postModal form").reset(); document.getElementById("pPhone").value = "994508848188"; document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
+      uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
-      const item = getListings().find(x => x.id === id); if (!item) return;
-      closeModal("detailModal");
-      document.getElementById("editId").value = String(item.id);
-      document.getElementById("postModalTitle").textContent = "Elanı redaktə et";
-      document.getElementById("postSubmitBtn").textContent = "Yadda saxla";
-      document.getElementById("pCat").value = item.cat; document.getElementById("pCity").value = item.city;
-      document.getElementById("pTitle").value = item.title; document.getElementById("pPrice").value = item.price;
-      document.getElementById("pOldPrice").value = item.oldPrice || ""; document.getElementById("pPhone").value = item.phone || "";
-      document.getElementById("pSeller").value = item.seller || ""; document.getElementById("pDesc").value = item.desc || "";
-      document.getElementById("pVip").checked = !!item.vip; document.getElementById("pUrgent").checked = !!item.urgent;
-      document.getElementById("pCredit").checked = !!item.credit;
-      const imgs = item.imgs || [];
-      uploadedImgs = imgs.filter(u => String(u).startsWith("data:image/"));
+      const item = getListings().find(x => x.id === id); if (!item) return; closeModal("detailModal");
+      document.getElementById("editId").value = String(item.id); document.getElementById("postModalTitle").textContent = "Elanı redaktə et"; document.getElementById("postSubmitBtn").textContent = "Yadda saxla";
+      document.getElementById("pCat").value = item.cat; document.getElementById("pCity").value = item.city; document.getElementById("pTitle").value = item.title;
+      document.getElementById("pPriceMode").value = item.priceMode || "fixed"; togglePriceInput();
+      document.getElementById("pPrice").value = item.price || 0; document.getElementById("pOldPrice").value = item.oldPrice || "";
+      document.getElementById("pPhone").value = item.phone || ""; document.getElementById("pSeller").value = item.seller || ""; document.getElementById("pDesc").value = item.desc || "";
+      document.getElementById("pVip").checked = !!item.vip; document.getElementById("pUrgent").checked = !!item.urgent; document.getElementById("pCredit").checked = !!item.credit;
+      const imgs = item.imgs || []; uploadedImgs = imgs.filter(u => String(u).startsWith("data:image/"));
       document.getElementById("pImgs").value = imgs.filter(u => !String(u).startsWith("data:image/")).join(", ");
-      renderPreview(); renderPostSpecs(item.specs || {});
-      document.getElementById("postModal").classList.add("open");
+      renderPreview(); renderPostSpecs(item.specs || {}); document.getElementById("postModal").classList.add("open");
     }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function closeOnBackdrop(ev, id) { if (ev.target.id === id) closeModal(id); }
 
     function saveListing(ev) {
       ev.preventDefault();
-      const editId = Number(document.getElementById("editId").value || 0);
-      const cat = document.getElementById("pCat").value;
-      const specs = {};
-      document.querySelectorAll("#postSpecsWrap [data-spec]").forEach(el => {
-        if (el.value !== "") specs[el.dataset.spec] = el.type === "number" ? Number(el.value) : el.value;
-      });
-      const urlImgs = document.getElementById("pImgs").value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
-      const imgs = [...uploadedImgs, ...urlImgs];
+      const editId = Number(document.getElementById("editId").value || 0), cat = document.getElementById("pCat").value, specs = {};
+      document.querySelectorAll("#postSpecsWrap [data-spec]").forEach(el => { if (el.value !== "") specs[el.dataset.spec] = el.type === "number" ? Number(el.value) : el.value; });
+      const urlImgs = document.getElementById("pImgs").value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean), imgs = [...uploadedImgs, ...urlImgs];
       if (!imgs.length) imgs.push(FALLBACK_IMG);
       const title = document.getElementById("pTitle").value.trim() || [specs.brand, specs.model, specs.deviceType].filter(Boolean).join(" ") || cat;
       const list = getListings();
       const payload = {
-        title, cat, city: document.getElementById("pCity").value,
-        price: Number(document.getElementById("pPrice").value),
-        oldPrice: Number(document.getElementById("pOldPrice").value || 0),
-        phone: document.getElementById("pPhone").value.trim(),
-        seller: document.getElementById("pSeller").value.trim() || "Satıcı",
-        imgs, desc: document.getElementById("pDesc").value.trim(),
-        vip: document.getElementById("pVip").checked,
-        urgent: document.getElementById("pUrgent").checked,
-        credit: document.getElementById("pCredit").checked,
-        specs
+        title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value,
+        price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0),
+        phone: document.getElementById("pPhone").value.trim(), seller: document.getElementById("pSeller").value.trim() || "Satıcı",
+        imgs, desc: document.getElementById("pDesc").value.trim(), vip: document.getElementById("pVip").checked,
+        urgent: document.getElementById("pUrgent").checked, credit: document.getElementById("pCredit").checked, specs
       };
-      if (editId) {
-        const i = list.findIndex(x => x.id === editId);
-        if (i !== -1) list[i] = { ...list[i], ...payload };
-      } else {
-        list.unshift({ id: Date.now(), views: 0, date: "İndi", ...payload });
-      }
-      saveListings(list);
-      uploadedImgs = []; renderPreview(); closeModal("postModal"); setView("all"); showToast("Yadda saxlandı");
+      if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
+      else list.unshift({ id: Date.now(), views: 0, date: "İndi", ...payload });
+      saveListings(list); uploadedImgs = []; renderPreview(); closeModal("postModal"); setView("all"); showToast("Yadda saxlandı");
     }
 
     try {
-      initSelects();
-      updateFavCount();
-      render();
+      initSelects(); updateCounters(); render();
+      const m = location.hash.match(/^#elan-(\d+)$/);
+      if (m) openDetail(Number(m[1]));
     } catch (e) {
       document.getElementById("listingsGrid").innerHTML = `<p class="muted">Səhifə bərpa edildi: ${e.message}</p>`;
     }
