@@ -10,11 +10,26 @@
   <meta property="og:description" content="Marka və kateqoriya üzrə seçin, səbətə əlavə edin, siyahını kopyalayın və ya WhatsApp-a göndərin." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://altap.az/" />
-  <meta name="theme-color" content="#111827" />
+  <meta name="theme-color" content="#09090b" />
   <link rel="manifest" href="/manifest.webmanifest" />
 
   <style>
     :root {
+      --bg: #09090b;
+      --surface: #121110;
+      --surface-2: #1c1915;
+      --text: #f5f1e6;
+      --muted: #b5a688;
+      --border: #3a301d;
+      --border-soft: #262015;
+      --gold: #d4af37;
+      --gold-bright: #f0d06b;
+      --gold-text: #09090b;
+      --badge-bg: rgba(212, 175, 55, 0.14);
+      --badge-text: #f0d06b;
+    }
+
+    body.light {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-2: #f1f5f9;
@@ -22,30 +37,19 @@
       --muted: #475569;
       --border: #cbd5e1;
       --border-soft: #e2e8f0;
-      --accent: #111827;
-      --accent-text: #ffffff;
+      --gold: #111827;
+      --gold-bright: #1e293b;
+      --gold-text: #ffffff;
       --badge-bg: #eef2ff;
       --badge-text: #1e293b;
-    }
-
-    body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --border-soft: #1f2937;
-      --accent: #f8fafc;
-      --accent-text: #0f172a;
-      --badge-bg: #1e293b;
-      --badge-text: #e2e8f0;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.11), transparent 45%),
+        var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       transition: background 0.2s ease, color 0.2s ease;
@@ -64,13 +68,20 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
-      padding: 16px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
+      padding: 18px 20px;
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
       border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    .altap-brand h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .altap-brand h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      color: var(--gold-bright);
+    }
+
     .altap-brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
     .altap-top, .altap-toolbar {
@@ -99,12 +110,18 @@
       font-size: 14px;
       font-weight: 500;
       text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .altap-btn:hover, .altap-chip:hover, .altap-ghost:hover, .altap-add:hover {
+      border-color: var(--gold);
     }
 
     .altap-btn.is-active, .altap-chip.is-active, .altap-cart-btn {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--gold-text);
+      border-color: var(--gold-bright);
+      font-weight: 600;
     }
 
     .altap-chip { padding: 6px 12px; font-size: 13px; border-radius: 999px; }
@@ -138,16 +155,29 @@
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 16px;
-      background: var(--surface);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
       display: flex;
       flex-direction: column;
       gap: 8px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .altap-card:hover {
+      border-color: var(--border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
     }
 
     .altap-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
-    .altap-badge { background: var(--badge-bg); color: var(--badge-text); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .altap-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
 
-    .altap-card h3 { margin: 0; font-size: 17px; }
+    .altap-card h3 { margin: 0; font-size: 17px; color: var(--text); }
     .altap-card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
 
     .altap-foot {
@@ -160,6 +190,7 @@
       border-top: 1px solid var(--border-soft);
     }
 
+    .altap-foot strong { color: var(--gold-bright); font-size: 15px; }
     .altap-card-actions { display: flex; gap: 6px; }
 
     .altap-empty {
@@ -179,9 +210,10 @@
       width: min(490px, 92vw);
       background: var(--surface);
       color: var(--text);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    dialog::backdrop { background: rgba(2, 6, 23, 0.6); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
 
     .altap-modal-head, .altap-cart-total, .altap-cart-actions {
       display: flex;
@@ -213,13 +245,14 @@
 
     .altap-qty { display: flex; align-items: center; gap: 6px; }
     .altap-cart-total { border-top: 1px solid var(--border-soft); padding-top: 12px; margin-bottom: 12px; font-size: 16px; }
+    .altap-cart-total strong { color: var(--gold-bright); }
 
     .altap-note {
       width: 100%;
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       font-size: 13px;
       margin-bottom: 12px;
@@ -246,7 +279,7 @@
         <p>Kateqoriya, marka, axtarış, səbət və sifariş siyahısı</p>
       </div>
       <div class="altap-header-actions">
-        <button id="altap-theme-toggle" class="altap-ghost" type="button">Tünd rejim</button>
+        <button id="altap-theme-toggle" class="altap-ghost" type="button">İşıqlı rejim</button>
         <button id="altap-reset" class="altap-ghost" type="button">Filtrləri sıfırla</button>
         <button id="altap-cart-open" class="altap-cart-btn" type="button">
           Səbət (<span id="altap-cart-count">0</span>)
@@ -294,20 +327,20 @@
 
     <dialog id="altap-detail-modal" class="altap-modal">
       <div class="altap-modal-head">
-        <h3 id="altap-detail-title" style="margin:0;"></h3>
+        <h3 id="altap-detail-title" style="margin:0;color:var(--gold-bright);"></h3>
         <button id="altap-detail-close" class="altap-btn" type="button">Bağla</button>
       </div>
       <p id="altap-detail-meta" style="color:var(--muted);font-size:13px;margin:10px 0 6px;"></p>
       <p id="altap-detail-spec" style="margin:0 0 14px;line-height:1.5;"></p>
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="altap-detail-price" style="font-size:18px;"></strong>
+        <strong id="altap-detail-price" style="font-size:18px;color:var(--gold-bright);"></strong>
         <button id="altap-detail-add" class="altap-btn is-active" type="button">Səbətə at</button>
       </div>
     </dialog>
 
     <dialog id="altap-cart-modal" class="altap-modal">
       <div class="altap-modal-head">
-        <h3 style="margin:0;">Səbət</h3>
+        <h3 style="margin:0;color:var(--gold-bright);">Səbət</h3>
         <button id="altap-cart-close" class="altap-btn" type="button">Bağla</button>
       </div>
       <div id="altap-cart-items" class="altap-cart-items"></div>
@@ -332,7 +365,7 @@
   <script>
     (function () {
       const CART_KEY = "altap_cart_v2";
-      const THEME_KEY = "altap_theme_v1";
+      const THEME_KEY = "altap_theme_gold_v1";
       const WHATSAPP_PHONE = "994508848188";
 
       const PRODUCTS = [
@@ -410,10 +443,10 @@
       let currentDetailId = null;
       let cart = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
 
-      function applyTheme(isDark) {
-        document.body.classList.toggle("dark", isDark);
-        themeToggle.textContent = isDark ? "İşıqlı rejim" : "Tünd rejim";
-        localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
+      function applyTheme(isLight) {
+        document.body.classList.toggle("light", isLight);
+        themeToggle.textContent = isLight ? "Qara-qızılı rejim" : "İşıqlı rejim";
+        localStorage.setItem(THEME_KEY, isLight ? "1" : "0");
       }
 
       function buildOrderText() {
@@ -523,7 +556,7 @@
         activeFilterEl.textContent = `Filtr: ${catLabel} / ${brandLabel}`;
       }
 
-      themeToggle.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
+      themeToggle.addEventListener("click", () => applyTheme(!document.body.classList.contains("light")));
 
       resetBtn.addEventListener("click", () => {
         activeCat = "all";
