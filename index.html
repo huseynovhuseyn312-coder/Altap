@@ -74,7 +74,6 @@
     .btn-ok { background: rgba(38, 153, 97, 0.14); color: #197347; border-color: rgba(38, 153, 97, 0.45); }
     .btn-danger { background: rgba(217, 83, 79, 0.12); color: #b93632; border-color: rgba(217, 83, 79, 0.5); }
 
-    /* Yan Menyu (Drawer) */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 80;
       display: none; justify-content: flex-start;
@@ -133,7 +132,6 @@
 
     .wrap { max-width: 1420px; margin: 0 auto; padding: 10px 14px 28px; }
 
-    /* Tap.az üslublu axtarış bölməsi */
     .search-box { position: relative; width: 100%; max-width: 720px; justify-self: center; }
     .search-input-wrap {
       display: flex; align-items: center; background: #ffffff;
@@ -166,7 +164,6 @@
     }
     .mini-chip:hover, .mini-chip.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
 
-    /* Şəkilli kateqoriya kartları */
     .cat-cards-row {
       display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px;
       margin-bottom: 8px; scrollbar-width: thin;
@@ -254,7 +251,6 @@
     .mini-link.active, .mini-link:hover { color: var(--gold); }
     .fav-btn { background: transparent; border: none; color: var(--gold); font-size: 15px; cursor: pointer; }
 
-    /* Yeni elan kateqoriya seçimi modalı (sticky header + search) */
     .cat-pick-sticky {
       position: sticky; top: -16px; z-index: 5;
       background: var(--panel); padding-bottom: 10px;
@@ -276,7 +272,6 @@
     .cat-pick-title { font-size: 15px; font-weight: 600; color: var(--text); }
     .cat-pick-arrow { font-size: 20px; color: var(--muted); font-weight: 700; }
 
-    /* Mesajlar tabları */
     .msg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 12px; }
     .msg-tab {
       padding: 9px; border-radius: 10px; border: 1px solid var(--border);
@@ -288,7 +283,6 @@
       padding: 28px 16px; text-align: center; margin-bottom: 14px;
     }
 
-    /* Tam ekran elan səhifəsi */
     .listing-page { display: none; max-width: 1140px; margin: 0 auto; padding: 10px 14px 104px; }
     .listing-page.open { display: block; }
     .page-topbar {
@@ -351,7 +345,6 @@
     .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 7px; text-align: left; vertical-align: top; }
     .compare-table th { color: var(--gold); background: var(--panel-2); }
 
-    /* Aşağı 5 düyməli naviqasiya */
     .mobile-nav {
       display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
       background: rgba(255,255,255,0.99); border-top: 1px solid var(--border);
@@ -401,7 +394,6 @@
     .specs-table td:first-child { color: var(--muted); width: 42%; }
     .modal-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
 
-    /* Ödənişli VIP / Təcili paket kartları */
     .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0 12px; }
     .pkg-card {
       background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
@@ -485,7 +477,6 @@
     </div>
   </header>
 
-  <!-- Yan Menyu (Tap.az üslubunda) -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawerOnBackdrop(event)">
     <aside class="drawer" aria-label="Əsas menyu">
       <div class="drawer-head">
@@ -520,7 +511,6 @@
   </div>
 
   <main class="wrap" id="mainFeed">
-    <!-- Şəkilli kateqoriya kartları -->
     <div class="cat-cards-row" id="catCardsRow"></div>
 
     <section class="filters mobile-collapsed" id="filtersPanel">
@@ -549,6 +539,7 @@
         <label class="check-inline"><input id="onlyDiscount" type="checkbox" onchange="render()" /> Endirimli</label>
         <label class="check-inline"><input id="onlyCredit" type="checkbox" onchange="render()" /> Kredit / Barter</label>
         <label class="check-inline"><input id="onlyPhoto" type="checkbox" onchange="render()" /> Şəkilli</label>
+        <button type="button" class="btn" onclick="syncFromSupabase(true)">Bazadan yenilə</button>
         <button type="button" class="btn" onclick="resetDemoData()">Demo bazanı bərpa et</button>
       </div>
     </section>
@@ -575,7 +566,6 @@
 
   <div class="sticky-contact-bar" id="stickyContactBar"></div>
 
-  <!-- Aşağı 5 düyməli naviqasiya (yalançı (1) sayğac yoxdur) -->
   <nav class="mobile-nav" id="mobileNav">
     <button type="button" class="m-btn active" id="mAll" onclick="setView('all')"><span>🏠</span><span>ƏSAS</span></button>
     <button type="button" class="m-btn" id="mFav" onclick="setView('fav')"><span>🤍</span><span>SEÇİLMİŞ (<span id="favCountMobile">0</span>)</span></button>
@@ -584,7 +574,6 @@
     <button type="button" class="m-btn" id="mCabinet" onclick="openCabinetModal()"><span>👤</span><span>KABİNET</span></button>
   </nav>
 
-  <!-- Tap.az kimi Yeni elan kateqoriya seçimi modalı (sticky başlıq və axtarış) -->
   <div class="modal-backdrop" id="newCatModal" onclick="closeOnBackdrop(event, 'newCatModal')">
     <div class="modal" style="max-width:540px;">
       <div class="cat-pick-sticky">
@@ -598,7 +587,6 @@
     </div>
   </div>
 
-  <!-- Tap.az üslublu Mesajlar modalı -->
   <div class="modal-backdrop" id="messagesModal" onclick="closeOnBackdrop(event, 'messagesModal')">
     <div class="modal" style="max-width:680px;">
       <div class="modal-head">
@@ -684,7 +672,6 @@
       "Uşaq aləmi", "Heyvanlar", "İdman və hobbi"
     ];
 
-    /* Bütün 15 kateqoriyaya ayrı SVG ikonlar */
     function catSvg(cat) {
       const map = {
         "Avtomobil": `<svg width="46" height="34" viewBox="0 0 64 40" fill="none"><rect x="8" y="18" width="48" height="13" rx="5" fill="#e86a17"/><path d="M16 19L23 9H41L48 19H16Z" fill="#b88b1e"/><circle cx="19" cy="31" r="5" fill="#151518"/><circle cx="45" cy="31" r="5" fill="#151518"/></svg>`,
@@ -722,7 +709,6 @@
     const SYNONYMS = { mersedes: "mercedes-benz", mercedes: "mercedes-benz", ayfon: "iphone", porse: "porsche", porshe: "porsche", bmv: "bmw", ev: "menzil", villa: "menzil" };
     const POPULAR_QUERIES = ["Porsche Cayenne", "iPhone 16", "Rolex", "4 otaqlı mənzil"];
 
-    /* Azərbaycanın bütün şəhər və rayonları */
     const REGIONS = [
       "Bakı", "Gəncə", "Sumqayıt", "Mingəçevir", "Şirvan", "Naxçıvan", "Lənkəran", "Şəki", "Yevlax", "Xankəndi",
       "Abşeron", "Ağcabədi", "Ağdam", "Ağdaş", "Ağstafa", "Ağsu", "Astara", "Babək", "Balakən", "Bərdə",
@@ -764,10 +750,10 @@
     const SPEC_LABELS = { brand: "Marka", model: "Model", fuel: "Yanacaq", gearbox: "Sürətlər qutusu", year: "İl", dealType: "Növ", rooms: "Otaq", deed: "Çıxarış", deviceType: "Cihaz", memory: "Yaddaş", condition: "Vəziyyət", movement: "Mexanizm", schedule: "İş rejimi" };
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#f4f4f6"/><text x="50%" y="50%" fill="#b88b1e" font-family="sans-serif" font-size="34" text-anchor="middle" dominant-baseline="middle">Altap</text></svg>`);
     const DEFAULT_LISTINGS = [
-      { id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", city: "Bakı", priceMode: "fixed", price: 168000, oldPrice: 175000, vip: true, urgent: false, credit: true, views: 32, seller: "Altap Salon", date: "Bu gün", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə.", specs: { brand: "Porsche", model: "Cayenne", fuel: "Benzin", gearbox: "Avtomat", year: 2023 } },
-      { id: 2, title: "Ağ Şəhərdə 4 otaqlı mənzil", cat: "Əmlak", city: "Bakı", priceMode: "fixed", price: 490000, oldPrice: 0, vip: true, urgent: true, credit: true, views: 27, seller: "Əmlak Mərkəzi", date: "Dünən", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Çıxarışlı, tam təmirli.", specs: { dealType: "Satış", rooms: "4", deed: "Bəli" } },
-      { id: 3, title: "iPhone 16 Pro Max 512GB", cat: "Elektronika", city: "Biləsuvar", priceMode: "fixed", price: 2750, oldPrice: 2950, vip: false, urgent: true, credit: true, views: 14, seller: "Tech Store", date: "2 gün əvvəl", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Bağlı qutu, zəmanətli.", specs: { deviceType: "Telefon", memory: "512 GB", condition: "Yeni" } },
-      { id: 4, title: "Rolex Datejust 41 Gold", cat: "Saat & Lüks", city: "Bakı", priceMode: "negotiable", price: 34500, oldPrice: 0, vip: true, urgent: false, credit: false, views: 18, seller: "Lüks Saat", date: "3 gün əvvəl", phone: "994508848188", imgs: [FALLBACK_IMG], desc: "Qutu və sənədləri tamdır.", specs: { movement: "Avtomat", condition: "Yeni" } }
+      { id: 1, title: "Porsche Cayenne Coupe GTS", cat: "Avtomobil", city: "Bakı", priceMode: "fixed", price: 168000, oldPrice: 175000, vip: true, urgent: false, credit: true, views: 32, seller: "Altap Salon", date: "Bu gün", phone: "994508848188", ownerPhone: "+994508848188", imgs: [FALLBACK_IMG], desc: "Rəsmi servis tarixçəsi, ideal vəziyyətdə.", specs: { brand: "Porsche", model: "Cayenne", fuel: "Benzin", gearbox: "Avtomat", year: 2023 } },
+      { id: 2, title: "Ağ Şəhərdə 4 otaqlı mənzil", cat: "Əmlak", city: "Bakı", priceMode: "fixed", price: 490000, oldPrice: 0, vip: true, urgent: true, credit: true, views: 27, seller: "Əmlak Mərkəzi", date: "Dünən", phone: "994508848188", ownerPhone: "+994508848188", imgs: [FALLBACK_IMG], desc: "Çıxarışlı, tam təmirli.", specs: { dealType: "Satış", rooms: "4", deed: "Bəli" } },
+      { id: 3, title: "iPhone 16 Pro Max 512GB", cat: "Elektronika", city: "Biləsuvar", priceMode: "fixed", price: 2750, oldPrice: 2950, vip: false, urgent: true, credit: true, views: 14, seller: "Tech Store", date: "2 gün əvvəl", phone: "994508848188", ownerPhone: "+994508848188", imgs: [FALLBACK_IMG], desc: "Bağlı qutu, zəmanətli.", specs: { deviceType: "Telefon", memory: "512 GB", condition: "Yeni" } },
+      { id: 4, title: "Rolex Datejust 41 Gold", cat: "Saat & Lüks", city: "Bakı", priceMode: "negotiable", price: 34500, oldPrice: 0, vip: true, urgent: false, credit: false, views: 18, seller: "Lüks Saat", date: "3 gün əvvəl", phone: "994508848188", ownerPhone: "+994508848188", imgs: [FALLBACK_IMG], desc: "Qutu və sənədləri tamdır.", specs: { movement: "Avtomat", condition: "Yeni" } }
     ];
 
     const VIP_PACKAGES = [
@@ -793,7 +779,7 @@
       business: { title: "Altap Biznes", body: `<p><strong>Biznes</strong> paketi ilə rəsmi mağaza səhifəsi, limitsiz elan yerləşdirmə və aylıq VIP bonusları əldə edin.</p>` }
     };
 
-    const STORAGE_KEY = "altap_listings_v16", FAV_KEY = "altap_favs_v16", RECENT_KEY = "altap_recent_v16", COMPARE_KEY = "altap_compare_v16", REPORTS_KEY = "altap_reports_v16", HISTORY_KEY = "altap_history_v16", ORDERS_KEY = "altap_orders_v16", PAYCFG_KEY = "altap_paycfg_v16", USERS_KEY = "altap_users_v16", SESSION_KEY = "altap_session_v16", MESSAGES_KEY = "altap_messages_v16";
+    const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", USERS_KEY = "altap_users_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
     let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, adminUnlocked = false, currentLang = "az", activeMsgTab = "all";
 
@@ -801,10 +787,9 @@
     function safeWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
     function showToast(msg) {
       const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
-      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    /* Mobil nömrə əsaslı şəxsi kabinet (Supabase-ə hazır struktur) */
     function normalizePhone(p) {
       const d = String(p || "").replace(/\D/g, "");
       if (!d) return "";
@@ -818,33 +803,131 @@
     function getMessages() { return safeRead(MESSAGES_KEY, []); }
     function saveMessages(m) { safeWrite(MESSAGES_KEY, m); }
 
-    async function syncToSupabaseIfConfigured(table, row) {
-      const cfg = getPayCfg();
-      if (!cfg.sbUrl || !cfg.sbKey) return;
+    function canManageListing(item) {
+      if (adminUnlocked) return true;
+      const user = getSessionUser();
+      if (!user || !item.ownerPhone) return false;
+      return normalizePhone(item.ownerPhone) === normalizePhone(user.phone);
+    }
+
+    function getPayCfg() { return safeRead(PAYCFG_KEY, { ownerWa: "994508848188", m10Phone: "+994 50 884 81 88", cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn", pin: "2026", sbUrl: "", sbKey: "" }); }
+    function savePayCfg(cfg) { safeWrite(PAYCFG_KEY, cfg); }
+    function hasSupabase() { const c = getPayCfg(); return !!(c.sbUrl && c.sbKey); }
+    function sbHeaders() {
+      const c = getPayCfg();
+      return { "Content-Type": "application/json", "apikey": c.sbKey, "Authorization": `Bearer ${c.sbKey}`, "Prefer": "resolution=merge-duplicates" };
+    }
+
+    function mapDbRowToListing(r) {
+      return {
+        id: Number(r.id),
+        title: r.title,
+        cat: r.cat,
+        city: r.city,
+        priceMode: r.price_mode || "fixed",
+        price: Number(r.price || 0),
+        oldPrice: Number(r.old_price || 0),
+        vip: !!r.vip,
+        urgent: !!r.urgent,
+        credit: !!r.credit,
+        views: Number(r.views || 0),
+        seller: r.seller || "Satıcı",
+        date: r.date_label || "İndi",
+        phone: r.phone || "",
+        ownerPhone: r.owner_phone || r.phone || "",
+        imgs: Array.isArray(r.imgs) && r.imgs.length ? r.imgs : [FALLBACK_IMG],
+        desc: r.desc_text || "",
+        specs: r.specs && typeof r.specs === "object" ? r.specs : {}
+      };
+    }
+    function mapListingToDbRow(item) {
+      return {
+        id: item.id,
+        title: item.title,
+        cat: item.cat,
+        city: item.city,
+        price_mode: item.priceMode || "fixed",
+        price: Number(item.price || 0),
+        old_price: Number(item.oldPrice || 0),
+        vip: !!item.vip,
+        urgent: !!item.urgent,
+        credit: !!item.credit,
+        views: Number(item.views || 0),
+        seller: item.seller || "Satıcı",
+        date_label: item.date || "İndi",
+        phone: item.phone || "",
+        owner_phone: normalizePhone(item.ownerPhone || item.phone || ""),
+        imgs: item.imgs || [FALLBACK_IMG],
+        desc_text: item.desc || "",
+        specs: item.specs || {}
+      };
+    }
+
+    async function syncFromSupabase(notify = false) {
+      if (!hasSupabase()) { if (notify) showToast("Supabase qoşulmayıb (Admin paneldən əlavə edin)"); return; }
+      const c = getPayCfg();
       try {
-        await fetch(`${cfg.sbUrl.replace(/\/$/, "")}/rest/v1/${table}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": cfg.sbKey,
-            "Authorization": `Bearer ${cfg.sbKey}`,
-            "Prefer": "resolution=merge-duplicates"
-          },
-          body: JSON.stringify(row)
-        });
-      } catch {}
+        const res = await fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/listings?select=*&order=id.desc`, { headers: sbHeaders() });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length) {
+          saveListings(rows.map(mapDbRowToListing));
+          render();
+          if (notify) showToast(`Bazadan ${rows.length} elan yeniləndi`);
+        }
+      } catch (e) {
+        if (notify) showToast("Baza xətası: " + e.message);
+      }
+    }
+
+    async function upsertListingSupabase(item) {
+      if (!hasSupabase()) return;
+      const c = getPayCfg();
+      await fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/listings`, {
+        method: "POST",
+        headers: sbHeaders(),
+        body: JSON.stringify(mapListingToDbRow(item))
+      }).catch(() => {});
+    }
+
+    async function deleteListingSupabase(id) {
+      if (!hasSupabase()) return false;
+      const c = getPayCfg();
+      const res = await fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/listings?id=eq.${id}`, {
+        method: "DELETE",
+        headers: sbHeaders()
+      }).catch(() => null);
+      return !!(res && res.ok);
+    }
+
+    async function syncOrderSupabase(ord) {
+      if (!hasSupabase()) return;
+      const c = getPayCfg();
+      const row = {
+        id: ord.id,
+        listing_id: ord.listingId,
+        pkg_id: ord.pkgId,
+        pkg_title: ord.pkgTitle,
+        amount: ord.amount,
+        method_id: ord.methodId,
+        method_label: ord.methodLabel,
+        status: ord.status,
+        owner_phone: normalizePhone(getSessionUser()?.phone || ""),
+        date_label: ord.date
+      };
+      await fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/orders`, { method: "POST", headers: sbHeaders(), body: JSON.stringify(row) }).catch(() => {});
     }
 
     function openCabinetModal() {
       const user = getSessionUser();
       const allListings = getListings();
-      const myListings = user ? allListings.filter(x => normalizePhone(x.phone) === user.phone) : [];
+      const myListings = user ? allListings.filter(x => normalizePhone(x.ownerPhone || x.phone) === normalizePhone(user.phone)) : [];
       const paidTotal = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
 
       if (!user) {
         document.getElementById("cabinetContent").innerHTML = `
           <div class="modal-head"><h3>👤 Şəxsi Kabinet (Mobil Nömrə)</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
-          <p class="muted" style="margin-bottom:10px;">Şəxsi mobil nömrəniz (+994) və PIN kodunuzla kabinet yaradın və ya daxil olun. Elanlarınız və profiliniz ayrı saxlanılır.</p>
+          <p class="muted" style="margin-bottom:10px;">Elan vermək, redaktə etmək və silmək üçün şəxsi mobil nömrəniz (+994) və PIN ilə daxil olun.</p>
           <form onsubmit="loginWithPhone(event)" class="form-grid">
             <div><label class="muted">Ad / Soyad</label><input id="cabName" placeholder="Məs: Hüseyn" /></div>
             <div><label class="muted">Mobil nömrə (+994)</label><input id="cabPhone" required placeholder="+994 50 884 81 88" /></div>
@@ -881,30 +964,15 @@
       const name = document.getElementById("cabName").value.trim() || "İstifadəçi";
       if (phone.length < 13) { showToast("Düzgün +994 nömrə yazın"); return; }
       const users = getUsers();
-      if (users[phone] && users[phone].pin !== pin) {
-        showToast("Bu nömrə üçün PIN yanlışdır");
-        return;
-      }
+      if (users[phone] && users[phone].pin !== pin) { showToast("Bu nömrə üçün PIN yanlışdır"); return; }
       const profile = { phone, pin, name: users[phone]?.name || name, updatedAt: new Date().toISOString() };
-      users[phone] = profile;
-      saveUsers(users);
-      safeWrite(SESSION_KEY, profile);
-      syncToSupabaseIfConfigured("profiles", profile);
+      users[phone] = profile; saveUsers(users); safeWrite(SESSION_KEY, profile);
       showToast(`Kabinet açıldı: ${phone}`);
       openCabinetModal();
     }
-    function logoutCabinet() {
-      localStorage.removeItem(SESSION_KEY);
-      showToast("Kabinetdən çıxış edildi");
-      openCabinetModal();
-    }
+    function logoutCabinet() { localStorage.removeItem(SESSION_KEY); showToast("Kabinetdən çıxış edildi"); openCabinetModal(); }
 
-    /* Mesajlar (Tap.az üslubunda: Hamısı / Alış / Satış) */
-    function openMessagesModal() {
-      activeMsgTab = "all";
-      renderMessagesModal();
-      document.getElementById("messagesModal").classList.add("open");
-    }
+    function openMessagesModal() { activeMsgTab = "all"; renderMessagesModal(); document.getElementById("messagesModal").classList.add("open"); }
     function switchMsgTab(tab) {
       activeMsgTab = tab;
       document.querySelectorAll("#messagesModal .msg-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab));
@@ -914,27 +982,14 @@
       const msgs = getMessages().filter(m => activeMsgTab === "all" ? true : m.type === activeMsgTab);
       const body = document.getElementById("messagesBody");
       if (!msgs.length) {
-        body.innerHTML = `
-          <div class="empty-msg-box">
-            <h4 style="font-size:16px;margin-bottom:6px;">Sizin hələ ki mesajınız yoxdur</h4>
-            <p class="muted">Satıcı və alıcılarla birbaşa saytda ünsiyyətdə olun</p>
-          </div>
-        `;
+        body.innerHTML = `<div class="empty-msg-box"><h4 style="font-size:16px;margin-bottom:6px;">Sizin hələ ki mesajınız yoxdur</h4><p class="muted">Satıcı və alıcılarla birbaşa saytda ünsiyyətdə olun</p></div>`;
       } else {
-        body.innerHTML = msgs.map(m => `
-          <div class="order-row">
-            <div>
-              <strong>${m.title || "Elan"}</strong> <span class="muted">(${m.type === "sell" ? "Satış" : "Alış"})</span>
-              <div style="margin-top:3px;">${m.text}</div>
-              <div class="muted">${m.date}</div>
-            </div>
-          </div>
-        `).join("");
+        body.innerHTML = msgs.map(m => `<div class="order-row"><div><strong>${m.title || "Elan"}</strong> <span class="muted">(${m.type === "sell" ? "Satış" : "Alış"})</span><div style="margin-top:3px;">${m.text}</div><div class="muted">${m.date}</div></div></div>`).join("");
       }
     }
 
-    /* Yeni elan kateqoriya seçimi */
     function openNewListingPicker() {
+      if (!getSessionUser()) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
       document.getElementById("newCatSearch").value = "";
       renderNewCatPicker();
       document.getElementById("newCatModal").classList.add("open");
@@ -944,10 +999,7 @@
       const items = CATEGORIES.filter(c => normalizeText(c).includes(q));
       document.getElementById("newCatList").innerHTML = items.map(c => `
         <button type="button" class="cat-pick-item" onclick="pickCategoryForPost('${c.replace(/'/g, "")}')">
-          <span class="cat-pick-left">
-            <span class="cat-pick-thumb">${catSvg(c)}</span>
-            <span class="cat-pick-title">${c}</span>
-          </span>
+          <span class="cat-pick-left"><span class="cat-pick-thumb">${catSvg(c)}</span><span class="cat-pick-title">${c}</span></span>
           <span class="cat-pick-arrow">›</span>
         </button>
       `).join("") || `<p class="muted" style="padding:10px;">Uyğun kateqoriya tapılmadı.</p>`;
@@ -969,8 +1021,6 @@
       showToast(currentLang === "az" ? "Dil: Azərbaycan dili" : "Язык: Русский (в разработке)");
     }
 
-    function getPayCfg() { return safeRead(PAYCFG_KEY, { ownerWa: "994508848188", m10Phone: "+994 50 884 81 88", cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn", pin: "2026", sbUrl: "", sbKey: "" }); }
-    function savePayCfg(cfg) { safeWrite(PAYCFG_KEY, cfg); }
     function getOrders() { return safeRead(ORDERS_KEY, []); }
     function saveOrders(list) { safeWrite(ORDERS_KEY, list); updateCounters(); }
 
@@ -1174,8 +1224,7 @@
     }
 
     function setView(v) {
-      closeListingPage(false);
-      activeView = v;
+      closeListingPage(false); activeView = v;
       document.getElementById("listTitle").textContent = v === "fav" ? "Seçilmiş elanlar" : v === "recent" ? "Son baxılanlar" : "Elanlar";
       document.getElementById("mAll").classList.toggle("active", v === "all");
       document.getElementById("mFav").classList.toggle("active", v === "fav");
@@ -1278,6 +1327,7 @@
       currentImgIdx = 0;
       const phone = String(item.phone || "").replace(/\D/g, "");
       const isFav = getFavs().includes(item.id);
+      const isOwner = canManageListing(item);
       const specRows = Object.entries(item.specs || {}).filter(([,v])=>v!=="").map(([k,v])=>`<tr><td>${SPEC_LABELS[k]||k}</td><td>${v}</td></tr>`).join("");
       const similar = list.filter(x => x.id !== item.id && x.cat === item.cat).slice(0, 3);
       const sameCity = list.filter(x => x.id !== item.id && x.city === item.city).slice(0, 3);
@@ -1333,8 +1383,7 @@
               <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">Son qiymət (WA)</a>
               <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waBarter}">Barter (WA)</a>
               <button class="btn" onclick="reportListing(${item.id})">Şikayət</button>
-              <button class="btn" onclick="openEditModal(${item.id})">Redaktə</button>
-              <button class="btn btn-danger" onclick="deleteListing(${item.id})">Sil</button>
+              ${isOwner ? `<button class="btn" onclick="openEditModal(${item.id})">Redaktə</button><button class="btn btn-danger" onclick="deleteListing(${item.id})">Sil</button>` : `<span class="muted">Redaktə/Sil yalnız sahibinə açıqdır</span>`}
             </div>
           </div>
         </div>
@@ -1408,7 +1457,6 @@
     }
     function clearReports() { safeWrite(REPORTS_KEY, []); updateCounters(); openReportsModal(); }
 
-    /* Ödənişli VIP / Təcili Paket Sistemi */
     function openPayModal(listingId, preferredPkgId = null) {
       const listings = getListings();
       selectedOrderListingId = listingId || (listings[0] ? listings[0].id : null);
@@ -1460,16 +1508,16 @@
       const orders = getOrders();
       const ord = { id: "PAY-" + String(Date.now()).slice(-5), listingId: item.id, pkgId: pkg.id, pkgTitle: pkg.title, amount: pkg.price, methodId: method.id, methodLabel: method.label, status: "pending", date: new Date().toLocaleString("az-AZ") };
       orders.unshift(ord);
-      saveOrders(orders); syncToSupabaseIfConfigured("orders", ord); renderPayModal(); showToast("Sorğu yaradıldı — qəbzi WhatsApp-a göndərin");
+      saveOrders(orders); syncOrderSupabase(ord); renderPayModal(); showToast("Sorğu yaradıldı — qəbzi WhatsApp-a göndərin");
     }
     function approveOrder(orderId) {
       const cfg = getPayCfg();
       if (!adminUnlocked) { const pin = prompt("Admin PIN kodunu daxil edin (defolt: 2026):"); if (pin !== cfg.pin) { showToast("PIN yanlışdır"); return; } adminUnlocked = true; }
       const orders = getOrders(), ord = orders.find(o => o.id === orderId); if (!ord) return;
       const pkg = VIP_PACKAGES.find(p => p.id === ord.pkgId) || { grantVip: true, grantUrgent: false };
-      ord.status = "paid"; saveOrders(orders);
+      ord.status = "paid"; saveOrders(orders); syncOrderSupabase(ord);
       const list = getListings(), item = list.find(x => x.id === Number(ord.listingId));
-      if (item) { if (pkg.grantVip) item.vip = true; if (pkg.grantUrgent) item.urgent = true; saveListings(list); }
+      if (item) { if (pkg.grantVip) item.vip = true; if (pkg.grantUrgent) item.urgent = true; saveListings(list); upsertListingSupabase(item); }
       renderPayModal(); render();
       if (currentPageId && item && currentPageId === item.id) openListingPage(item.id, false);
       showToast("Ödəniş təsdiqləndi, paket aktivləşdi");
@@ -1479,7 +1527,7 @@
       const cfg = getPayCfg();
       if (!adminUnlocked) { const pin = prompt("Admin PIN kodunu daxil edin (defolt: 2026):"); if (pin !== cfg.pin) { showToast("PIN yanlışdır"); return; } adminUnlocked = true; }
       const totalPaid = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
-      document.getElementById("adminContent").innerHTML = `<div class="modal-head"><h3>⚙️ Admin, Rekvizitlər & Supabase</h3><button class="btn" onclick="closeModal('adminModal')">Bağla</button></div><p class="muted" style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${totalPaid} AZN</strong></p><form onsubmit="saveAdminCfg(event)" class="form-grid"><div><label class="muted">WhatsApp qəbul nömrəsi</label><input id="cfgWa" value="${cfg.ownerWa}" required /></div><div><label class="muted">m10 nömrəsi</label><input id="cfgM10" value="${cfg.m10Phone}" required /></div><div><label class="muted">Kart nömrəsi</label><input id="cfgCard" value="${cfg.cardNumber}" required /></div><div><label class="muted">Kart sahibi</label><input id="cfgHolder" value="${cfg.cardHolder}" required /></div><div><label class="muted">Yeni Admin PIN</label><input id="cfgPin" value="${cfg.pin}" required /></div><div><label class="muted">Supabase URL (opsional)</label><input id="cfgSbUrl" value="${cfg.sbUrl||""}" placeholder="https://xxx.supabase.co" /></div><div class="form-full"><label class="muted">Supabase Anon Key (opsional)</label><input id="cfgSbKey" value="${cfg.sbKey||""}" placeholder="eyJ..." /></div><div class="modal-actions form-full"><button class="btn btn-gold" type="submit">Saxla</button></div></form>`;
+      document.getElementById("adminContent").innerHTML = `<div class="modal-head"><h3>⚙️ Admin, Rekvizitlər & Supabase</h3><button class="btn" onclick="closeModal('adminModal')">Bağla</button></div><p class="muted" style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${totalPaid} AZN</strong> • Admin kilidi: <strong>${adminUnlocked ? "Açıq" : "Bağlı"}</strong></p><form onsubmit="saveAdminCfg(event)" class="form-grid"><div><label class="muted">WhatsApp qəbul nömrəsi</label><input id="cfgWa" value="${cfg.ownerWa}" required /></div><div><label class="muted">m10 nömrəsi</label><input id="cfgM10" value="${cfg.m10Phone}" required /></div><div><label class="muted">Kart nömrəsi</label><input id="cfgCard" value="${cfg.cardNumber}" required /></div><div><label class="muted">Kart sahibi</label><input id="cfgHolder" value="${cfg.cardHolder}" required /></div><div><label class="muted">Yeni Admin PIN</label><input id="cfgPin" value="${cfg.pin}" required /></div><div><label class="muted">Supabase URL</label><input id="cfgSbUrl" value="${cfg.sbUrl||""}" placeholder="https://xxx.supabase.co" /></div><div class="form-full"><label class="muted">Supabase Anon Key</label><input id="cfgSbKey" value="${cfg.sbKey||""}" placeholder="eyJ..." /></div><div class="modal-actions form-full"><button class="btn btn-gold" type="submit">Saxla</button><button class="btn" type="button" onclick="syncFromSupabase(true)">İndi sinxronla</button></div></form>`;
       document.getElementById("adminModal").classList.add("open");
     }
     function saveAdminCfg(ev) {
@@ -1493,10 +1541,17 @@
         sbUrl: document.getElementById("cfgSbUrl").value.trim(),
         sbKey: document.getElementById("cfgSbKey").value.trim()
       });
-      closeModal("adminModal"); showToast("Parametrlər yeniləndi");
+      closeModal("adminModal"); showToast("Parametrlər yeniləndi"); syncFromSupabase(false);
     }
 
-    function deleteListing(id) { if (!confirm("Elanı silmək istəyirsiniz?")) return; saveListings(getListings().filter(x => x.id !== id)); closeListingPage(true); render(); showToast("Elan silindi"); }
+    async function deleteListing(id) {
+      const item = getListings().find(x => x.id === id);
+      if (!item || !canManageListing(item)) { showToast("Bu elanı yalnız sahibi silə bilər"); return; }
+      if (!confirm("Elanı silmək istəyirsiniz?")) return;
+      saveListings(getListings().filter(x => x.id !== id));
+      await deleteListingSupabase(id);
+      closeListingPage(true); render(); showToast("Elan silindi");
+    }
 
     function compressImage(file, maxSize = 900, quality = 0.72) {
       return new Promise((res) => {
@@ -1511,18 +1566,21 @@
     }
     async function handleFileUpload(ev) { for (const f of [...(ev.target.files || [])].slice(0, 8)) if (f.type.startsWith("image/")) uploadedImgs.push(await compressImage(f)); renderPreview(); ev.target.value = ""; }
     function renderPreview() { document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) => `<div class="preview-item"><img src="${src}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`).join(""); }
+
     function openPostModal(presetCat = null) {
       const user = getSessionUser();
+      if (!user) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
       document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir"; document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
       document.querySelector("#postModal form").reset();
       if (presetCat && CATEGORIES.includes(presetCat)) document.getElementById("pCat").value = presetCat;
-      document.getElementById("pPhone").value = user ? user.phone.replace(/\D/g, "") : "994508848188";
-      document.getElementById("pSeller").value = user ? user.name : "";
+      document.getElementById("pPhone").value = user.phone.replace(/\D/g, "");
+      document.getElementById("pSeller").value = user.name || "Satıcı";
       document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
       uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
       const item = getListings().find(x => x.id === id); if (!item) return;
+      if (!canManageListing(item)) { showToast("Bu elanı yalnız sahibi redaktə edə bilər"); return; }
       document.getElementById("editId").value = String(item.id); document.getElementById("postModalTitle").textContent = "Elanı redaktə et"; document.getElementById("postSubmitBtn").textContent = "Yadda saxla";
       document.getElementById("pCat").value = item.cat; document.getElementById("pCity").value = item.city; document.getElementById("pTitle").value = item.title;
       document.getElementById("pPriceMode").value = item.priceMode || "fixed"; togglePriceInput();
@@ -1536,8 +1594,10 @@
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function closeOnBackdrop(ev, id) { if (ev.target.id === id) closeModal(id); }
 
-    function saveListing(ev) {
+    async function saveListing(ev) {
       ev.preventDefault();
+      const user = getSessionUser();
+      if (!user && !adminUnlocked) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
       const editId = Number(document.getElementById("editId").value || 0), cat = document.getElementById("pCat").value, specs = {};
       document.querySelectorAll("#postSpecsWrap [data-spec]").forEach(el => { if (el.value !== "") specs[el.dataset.spec] = el.type === "number" ? Number(el.value) : el.value; });
       const urlImgs = document.getElementById("pImgs").value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean), imgs = [...uploadedImgs, ...urlImgs];
@@ -1545,15 +1605,17 @@
       const title = document.getElementById("pTitle").value.trim() || [specs.brand, specs.model, specs.deviceType].filter(Boolean).join(" ") || cat;
       const list = getListings(), wantsVip = document.getElementById("pVip").checked, wantsUrgent = document.getElementById("pUrgent").checked;
       const existingItem = editId ? list.find(x => x.id === editId) : null;
+      if (existingItem && !canManageListing(existingItem)) { showToast("Sahiblik yoxlaması uğursuz oldu"); return; }
+      const ownerPhone = existingItem ? (existingItem.ownerPhone || normalizePhone(existingItem.phone)) : normalizePhone(user?.phone || document.getElementById("pPhone").value);
       const vipState = existingItem ? (existingItem.vip || (wantsVip && adminUnlocked)) : false;
       const urgentState = existingItem ? (existingItem.urgent || (wantsUrgent && adminUnlocked)) : false;
-      const payload = { title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0), phone: document.getElementById("pPhone").value.trim(), seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState, urgent: urgentState, credit: document.getElementById("pCredit").checked, specs };
+      const payload = { title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0), phone: document.getElementById("pPhone").value.trim(), ownerPhone, seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState, urgent: urgentState, credit: document.getElementById("pCredit").checked, specs };
       let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
       else { savedId = Date.now(); list.unshift({ id: savedId, views: 0, date: "İndi", ...payload }); }
       saveListings(list);
       const savedObj = list.find(x => x.id === savedId);
-      if (savedObj) syncToSupabaseIfConfigured("listings", savedObj);
+      if (savedObj) await upsertListingSupabase(savedObj);
       uploadedImgs = []; renderPreview(); closeModal("postModal");
       const needsPayment = (wantsVip && !vipState) || (wantsUrgent && !urgentState);
       if (needsPayment) { const pkgId = wantsVip && wantsUrgent ? "urgent14" : wantsUrgent ? "urgent7" : "vip7"; showToast("Elan saxlandı — VIP/Təcili üçün ödəniş pəncərəsi açıldı"); openPayModal(savedId, pkgId); }
@@ -1563,7 +1625,7 @@
     }
 
     try {
-      initSelects(); updateCounters(); render();
+      initSelects(); updateCounters(); render(); syncFromSupabase(false);
       const m = location.hash.match(/^#elan-(\d+)$/);
       if (m) openListingPage(Number(m[1]), false);
     } catch (e) {
