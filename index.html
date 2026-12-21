@@ -30,11 +30,11 @@
 
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.97);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
     .nav {
-      max-width: 1420px; margin: 0 auto; padding: 8px 14px;
+      max-width: 1420px; margin: 0 auto; padding: 10px 14px 12px;
       display: grid; grid-template-columns: auto 1fr auto;
       align-items: center; gap: 10px;
     }
@@ -133,15 +133,18 @@
 
     .wrap { max-width: 1420px; margin: 0 auto; padding: 10px 14px 28px; }
 
-    .search-box { position: relative; width: 100%; max-width: 680px; justify-self: center; }
+    /* Tap.az üslublu axtarış bölməsi */
+    .search-box { position: relative; width: 100%; max-width: 720px; justify-self: center; }
     .search-input-wrap {
-      display: flex; align-items: center; background: var(--panel-2);
-      border: 1px solid var(--border); border-radius: 999px; padding: 2px 6px 2px 14px;
+      display: flex; align-items: center; background: #ffffff;
+      border: 1.5px solid #e3e3e8; border-radius: 14px; padding: 4px 8px 4px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
-    .search-input-wrap:focus-within { border-color: var(--gold); }
+    .search-icon { color: #7a7a82; font-size: 16px; margin-right: 4px; user-select: none; }
+    .search-input-wrap:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,139,30,0.12); }
     .search-input-wrap input {
-      border: none; background: transparent; padding: 7px 8px;
-      border-radius: 999px; outline: none; width: 100%; color: var(--text);
+      border: none; background: transparent; padding: 8px 8px;
+      border-radius: 12px; outline: none; width: 100%; color: var(--text); font-size: 14px;
     }
     .search-clear { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 4px 8px; font-size: 14px; }
     .search-dropdown {
@@ -175,7 +178,7 @@
     }
     .cat-card-box {
       width: 74px; height: 74px; border-radius: 18px;
-      background: var(--panel); border: 1.5px solid var(--border);
+      background: var(--panel); border: 1.5px solid rgba(0,0,0,0.08);
       display: flex; align-items: center; justify-content: center;
       overflow: hidden; transition: transform 0.15s ease, border-color 0.15s ease;
     }
@@ -201,7 +204,6 @@
     .check-inline { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12.5px; white-space: nowrap; cursor: pointer; }
     .check-inline input { width: auto; }
 
-    .quick-cities { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
     .active-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
     .active-chip {
       display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
@@ -251,6 +253,23 @@
     .mini-link { background: transparent; border: none; color: var(--muted); font-size: 11px; cursor: pointer; }
     .mini-link.active, .mini-link:hover { color: var(--gold); }
     .fav-btn { background: transparent; border: none; color: var(--gold); font-size: 15px; cursor: pointer; }
+
+    /* Tap.az kimi Yeni elan kateqoriya seçimi siyahısı */
+    .cat-pick-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .cat-pick-item {
+      width: 100%; background: #ffffff; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 12px; padding: 10px 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left;
+    }
+    .cat-pick-item:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .cat-pick-left { display: flex; align-items: center; gap: 12px; }
+    .cat-pick-thumb {
+      width: 44px; height: 44px; border-radius: 10px; background: var(--panel);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    .cat-pick-title { font-size: 15px; font-weight: 600; color: var(--text); }
+    .cat-pick-arrow { font-size: 20px; color: var(--muted); font-weight: 700; }
 
     /* Tam ekran elan səhifəsi */
     .listing-page { display: none; max-width: 1140px; margin: 0 auto; padding: 10px 14px 104px; }
@@ -315,7 +334,7 @@
     .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 7px; text-align: left; vertical-align: top; }
     .compare-table th { color: var(--gold); background: var(--panel-2); }
 
-    /* Aşağı 5 düyməli naviqasiya (Tap.az kimi: ƏSAS, SEÇİLMİŞLƏR, + YENİ ELAN, MESAJLAR, KABİNET) */
+    /* Aşağı 5 düyməli naviqasiya */
     .mobile-nav {
       display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
       background: rgba(255,255,255,0.99); border-top: 1px solid var(--border);
@@ -424,8 +443,9 @@
         <a class="logo" href="#top" onclick="closeListingPage(true)">Altap</a>
         <div class="search-box" id="searchBox">
           <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
             <input id="qInput" type="search" autocomplete="off"
-              placeholder="Əşya və ya xidmət axtarışı: mersedes, ayfon, porshe..."
+              placeholder="Əşya və ya xidmət axtarışı"
               onfocus="openSearchDropdown()" oninput="onSearchInput()" />
             <button type="button" class="search-clear" title="Təmizlə" onclick="clearSearchInput()">✕</button>
           </div>
@@ -442,9 +462,9 @@
         <button class="btn" onclick="openAdminModal()">Admin</button>
         <button class="btn" onclick="exportJson()">JSON</button>
         <label class="btn" style="cursor:pointer;">İdxal <input type="file" accept="application/json" style="display:none;" onchange="importJson(event)" /></label>
-        <button class="btn btn-gold" onclick="openPostModal()">+ Elan ver</button>
+        <button class="btn btn-gold" onclick="openNewListingPicker()">+ Elan ver</button>
       </div>
-      <button type="button" class="top-plus-btn" aria-label="Yeni elan" title="Yeni elan ver" onclick="openPostModal()">+</button>
+      <button type="button" class="top-plus-btn" aria-label="Yeni elan" title="Yeni elan ver" onclick="openNewListingPicker()">+</button>
     </div>
   </header>
 
@@ -516,7 +536,6 @@
       </div>
     </section>
 
-    <div class="quick-cities" id="quickCities"></div>
     <div class="cats" id="catBar"></div>
 
     <div class="bar-info">
@@ -543,10 +562,22 @@
   <nav class="mobile-nav" id="mobileNav">
     <button type="button" class="m-btn active" id="mAll" onclick="setView('all')"><span>🏠</span><span>ƏSAS</span></button>
     <button type="button" class="m-btn" id="mFav" onclick="setView('fav')"><span>🤍</span><span>SEÇİLMİŞ (<span id="favCountMobile">0</span>)</span></button>
-    <button type="button" class="m-btn m-gold" onclick="openPostModal()"><span style="font-size:18px;line-height:1;">+</span><span>YENİ ELAN</span></button>
+    <button type="button" class="m-btn m-gold" onclick="openNewListingPicker()"><span style="font-size:18px;line-height:1;">+</span><span>YENİ ELAN</span></button>
     <button type="button" class="m-btn" id="mMsg" onclick="openPayModal(null)"><span>💬</span><span>MESAJLAR (<span id="payCountMobile">0</span>)</span></button>
-    <button type="button" class="m-btn" id="mCabinet" onclick="openCabinetModal()"><span>👤</span><span>KABİNət</span></button>
+    <button type="button" class="m-btn" id="mCabinet" onclick="openCabinetModal()"><span>👤</span><span>KABİNET</span></button>
   </nav>
+
+  <!-- Tap.az kimi Yeni elan kateqoriya seçimi modalı -->
+  <div class="modal-backdrop" id="newCatModal" onclick="closeOnBackdrop(event, 'newCatModal')">
+    <div class="modal" style="max-width:540px;">
+      <div class="modal-head">
+        <h3>Yeni elan</h3>
+        <button class="btn" onclick="closeModal('newCatModal')">✕</button>
+      </div>
+      <input id="newCatSearch" type="search" placeholder="🔍 Kateqoriya axtar" oninput="renderNewCatPicker()" />
+      <div id="newCatList" class="cat-pick-list"></div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="infoModal" onclick="closeOnBackdrop(event, 'infoModal')">
     <div class="modal" id="infoContent"></div>
@@ -627,7 +658,6 @@
       return map[cat] || `<svg width="42" height="42" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="14" height="14" rx="3" fill="#e86a17"/><rect x="24" y="6" width="14" height="14" rx="3" fill="#b88b1e"/><rect x="6" y="24" width="14" height="14" rx="3" fill="#e0b741"/><rect x="24" y="24" width="14" height="14" rx="3" fill="#151518"/></svg>`;
     }
 
-    const QUICK_CITIES = ["Bakı", "Biləsuvar", "Sumqayıt", "Gəncə", "Lənkəran", "Şəki"];
     const CAR_MODELS = {
       "Mercedes-Benz": ["C-Class", "E-Class", "S-Class", "GLE", "GLS", "G-Class"],
       "BMW": ["3 Series", "5 Series", "7 Series", "X5", "X6", "X7"],
@@ -643,7 +673,19 @@
     const CAR_BRANDS = Object.keys(CAR_MODELS);
     const SYNONYMS = { mersedes: "mercedes-benz", mercedes: "mercedes-benz", ayfon: "iphone", porse: "porsche", porshe: "porsche", bmv: "bmw", ev: "menzil", villa: "menzil" };
     const POPULAR_QUERIES = ["Porsche Cayenne", "iPhone 16", "Rolex", "4 otaqlı mənzil"];
-    const REGIONS = ["Bakı", "Abşeron", "Biləsuvar", "Gəncə", "Sumqayıt", "Lənkəran", "Şəki", "Quba", "Qəbələ", "Şamaxı", "Mingəçevir", "Naxçıvan", "Salyan", "Şirvan"];
+
+    /* Azərbaycanın bütün şəhər və rayonları */
+    const REGIONS = [
+      "Bakı", "Gəncə", "Sumqayıt", "Mingəçevir", "Şirvan", "Naxçıvan", "Lənkəran", "Şəki", "Yevlax", "Xankəndi",
+      "Abşeron", "Ağcabədi", "Ağdam", "Ağdaş", "Ağstafa", "Ağsu", "Astara", "Babək", "Balakən", "Bərdə",
+      "Beyləqan", "Biləsuvar", "Cəbrayıl", "Cəlilabad", "Culfa", "Daşkəsən", "Füzuli", "Gədəbəy", "Goranboy",
+      "Göyçay", "Göygöl", "Hacıqabul", "İmişli", "İsmayıllı", "Kəlbəcər", "Kəngərli", "Kürdəmir", "Laçın",
+      "Lerik", "Masallı", "Neftçala", "Oğuz", "Ordubad", "Qax", "Qazax", "Qəbələ", "Qobustan", "Quba",
+      "Qubadlı", "Qusar", "Saatlı", "Sabirabad", "Sədərək", "Salyan", "Samux", "Şabran", "Şahbuz", "Şamaxı",
+      "Şəmkir", "Siyəzən", "Tərtər", "Tovuz", "Ucar", "Xaçmaz", "Xızı", "Xocalı", "Xocavənd", "Yardımlı",
+      "Zaqatala", "Zəngilan", "Zərdab"
+    ];
+
     const CATEGORY_FILTERS = {
       "Avtomobil": [
         { key: "brand", label: "Marka", type: "select", options: CAR_BRANDS },
@@ -707,6 +749,29 @@
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
     let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, adminUnlocked = false, currentLang = "az";
 
+    function openNewListingPicker() {
+      document.getElementById("newCatSearch").value = "";
+      renderNewCatPicker();
+      document.getElementById("newCatModal").classList.add("open");
+    }
+    function renderNewCatPicker() {
+      const q = normalizeText(document.getElementById("newCatSearch").value || "");
+      const items = CATEGORIES.filter(c => normalizeText(c).includes(q));
+      document.getElementById("newCatList").innerHTML = items.map(c => `
+        <button type="button" class="cat-pick-item" onclick="pickCategoryForPost('${c.replace(/'/g, "")}')">
+          <span class="cat-pick-left">
+            <span class="cat-pick-thumb">${catSvg(c)}</span>
+            <span class="cat-pick-title">${c}</span>
+          </span>
+          <span class="cat-pick-arrow">›</span>
+        </button>
+      `).join("") || `<p class="muted" style="padding:10px;">Uyğun kateqoriya tapılmadı.</p>`;
+    }
+    function pickCategoryForPost(cat) {
+      closeModal("newCatModal");
+      openPostModal(cat);
+    }
+
     function openDrawer() { document.getElementById("drawerBackdrop").classList.add("open"); }
     function closeDrawer() { document.getElementById("drawerBackdrop").classList.remove("open"); }
     function closeDrawerOnBackdrop(ev) { if (ev.target.id === "drawerBackdrop") closeDrawer(); }
@@ -726,10 +791,10 @@
       const cfg = getPayCfg();
       const paidTotal = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
       document.getElementById("cabinetContent").innerHTML = `
-        <div class="modal-head"><h3>👤 Kabinet</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
+        <div class="modal-head"><h3>👤 KABİNET</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
         <p class="muted" style="margin-bottom:10px;">Elan sayı: <strong>${getListings().length}</strong> • Seçilmiş: <strong>${getFavs().length}</strong> • Baxılan: <strong>${getRecent().length}</strong> • Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
         <div class="modal-actions">
-          <button class="btn btn-gold" onclick="closeModal('cabinetModal');openPostModal();">+ Yeni elan ver</button>
+          <button class="btn btn-gold" onclick="closeModal('cabinetModal');openNewListingPicker();">+ Yeni elan ver</button>
           <button class="btn" onclick="closeModal('cabinetModal');setView('recent');">Son baxılanlar</button>
           <button class="btn" onclick="closeModal('cabinetModal');openCompareModal();">Müqayisə (${getCompare().length})</button>
           <button class="btn" onclick="closeModal('cabinetModal');openReportsModal();">Şikayətlər (${getReports().length})</button>
@@ -881,10 +946,6 @@
       const cityOpts = REGIONS.map(r => `<option value="${r}">${r}</option>`).join("");
       document.getElementById("citySelect").innerHTML = `<option value="">Bütün bölgələr</option>` + cityOpts;
       document.getElementById("pCity").innerHTML = cityOpts;
-      document.getElementById("quickCities").innerHTML =
-        `<span class="muted">Sürətli bölgə:</span>` +
-        `<button type="button" class="mini-chip active" data-qc="" onclick="selectQuickCity('')">Hamısı</button>` +
-        QUICK_CITIES.map(c => `<button type="button" class="mini-chip" data-qc="${c}" onclick="selectQuickCity('${c}')">${c}</button>`).join("");
       document.getElementById("catCardsRow").innerHTML =
         `<button type="button" class="cat-card active" data-cat="" onclick="selectCat('')">
           <div class="cat-card-box">${catSvg("Katalog")}</div>
@@ -898,11 +959,6 @@
         `<button class="cat-pill active" data-cat="" onclick="selectCat('')">Hamısı</button>` +
         CATEGORIES.map(c => `<button class="cat-pill" data-cat="${c}" onclick="selectCat('${c}')">${c}</button>`).join("");
       renderDynamicFilters(); renderPostSpecs();
-    }
-    function selectQuickCity(city) {
-      document.getElementById("citySelect").value = city;
-      document.querySelectorAll("#quickCities .mini-chip").forEach(b => b.classList.toggle("active", b.dataset.qc === city));
-      render();
     }
     function onCategoryChange() { activeCat = document.getElementById("catSelect").value; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
     function selectCat(cat) { activeCat = cat; document.getElementById("catSelect").value = cat; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
@@ -979,7 +1035,7 @@
       ["qInput","catSelect","citySelect","minPrice","maxPrice"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("sortSelect").value = "relevance";
       ["onlyVip","onlyUrgent","onlyDiscount","onlyCredit","onlyPhoto"].forEach(id => document.getElementById(id).checked = false);
-      selectQuickCity(""); highlightCatBar(); renderDynamicFilters(); render();
+      highlightCatBar(); renderDynamicFilters(); render();
     }
     function matchesDynamicSpecs(item) {
       const specs = item.specs || {};
@@ -1292,9 +1348,11 @@
     }
     async function handleFileUpload(ev) { for (const f of [...(ev.target.files || [])].slice(0, 8)) if (f.type.startsWith("image/")) uploadedImgs.push(await compressImage(f)); renderPreview(); ev.target.value = ""; }
     function renderPreview() { document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) => `<div class="preview-item"><img src="${src}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`).join(""); }
-    function openPostModal() {
+    function openPostModal(presetCat = null) {
       document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir"; document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
-      document.querySelector("#postModal form").reset(); document.getElementById("pPhone").value = "994508848188"; document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
+      document.querySelector("#postModal form").reset();
+      if (presetCat && CATEGORIES.includes(presetCat)) document.getElementById("pCat").value = presetCat;
+      document.getElementById("pPhone").value = "994508848188"; document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
       uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
