@@ -394,6 +394,47 @@
     .specs-table td:first-child { color: var(--muted); width: 42%; }
     .modal-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
 
+    /* Tap.az üslubunda tam ekran Kabinetə giriş modalı */
+    .modal-backdrop.auth-backdrop { padding: 0; background: #ffffff; z-index: 92; }
+    .auth-sheet {
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      background: #ffffff; border: none; border-radius: 0; padding: 0;
+      display: flex; flex-direction: column;
+    }
+    .auth-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-bottom: 1px solid #eceef2;
+    }
+    .auth-close {
+      background: transparent; border: none; font-size: 24px; line-height: 1;
+      color: #4b5563; cursor: pointer; width: 34px; height: 34px; border-radius: 50%;
+    }
+    .auth-close:hover { background: #f3f4f6; }
+    .auth-title { font-size: 17px; font-weight: 600; color: #111827; }
+    .auth-spacer { width: 34px; }
+    .auth-body { padding: 28px 16px; max-width: 540px; width: 100%; margin: 0 auto; }
+    .auth-label { display: block; font-size: 13px; color: #6b7280; margin-bottom: 6px; }
+    .auth-phone-row {
+      display: flex; align-items: center; border-bottom: 1px solid #d1d5db;
+      padding-bottom: 10px; font-size: 20px; color: #111827;
+    }
+    .auth-prefix { margin-right: 4px; user-select: none; }
+    .auth-phone-row input {
+      border: none; border-radius: 0; outline: none; font-size: 20px;
+      width: 100%; background: transparent; padding: 0;
+    }
+    .auth-submit {
+      margin-top: 24px; width: 100%; height: 52px; border: none; border-radius: 10px;
+      background: #9bb8f7; color: #ffffff; font-size: 16px; font-weight: 500; cursor: pointer;
+    }
+    .auth-submit:not(:disabled) { background: #3b76f6; }
+    .auth-otp-row { margin-top: 20px; }
+    .auth-otp-row input {
+      width: 100%; height: 48px; border: 1px solid #d1d5db; border-radius: 10px;
+      padding: 0 12px; font-size: 18px; letter-spacing: 6px; background: #ffffff;
+    }
+    .auth-status { margin-top: 12px; font-size: 13.5px; color: #374151; }
+
     .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0 12px; }
     .pkg-card {
       background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
@@ -621,7 +662,7 @@
     <div class="modal" id="adminContent"></div>
   </div>
   <div class="modal-backdrop" id="cabinetModal" onclick="closeOnBackdrop(event, 'cabinetModal')">
-    <div class="modal" id="cabinetContent"></div>
+    <div id="cabinetContent" style="width:100%;"></div>
   </div>
 
   <div class="modal-backdrop" id="postModal" onclick="closeOnBackdrop(event, 'postModal')">
@@ -782,6 +823,7 @@
     const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", USERS_KEY = "altap_users_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
     let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, adminUnlocked = false, currentLang = "az", activeMsgTab = "all";
+    let pendingOtpPhone = "";
 
     function safeRead(key, fb) { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fb; } catch { return fb; } }
     function safeWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
@@ -810,12 +852,17 @@
       return normalizePhone(item.ownerPhone) === normalizePhone(user.phone);
     }
 
-    function getPayCfg() { return safeRead(PAYCFG_KEY, { ownerWa: "994508848188", m10Phone: "+994 50 884 81 88", cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn", pin: "2026", sbUrl: "", sbKey: "" }); }
+    function getPayCfg() { return safeRead(PAYCFG_KEY, { ownerWa: "994508848188", m10Phone: "+994 50 884 81 88", cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn", pin: "", sbUrl: "", sbKey: "" }); }
     function savePayCfg(cfg) { safeWrite(PAYCFG_KEY, cfg); }
     function hasSupabase() { const c = getPayCfg(); return !!(c.sbUrl && c.sbKey); }
     function sbHeaders() {
       const c = getPayCfg();
       return { "Content-Type": "application/json", "apikey": c.sbKey, "Authorization": `Bearer ${c.sbKey}`, "Prefer": "resolution=merge-duplicates" };
+    }
+    function getEdgeFunctionsBase() {
+      const c = getPayCfg();
+      const base = (c.sbUrl || "https://odyzcbqpqurgrmzmwrvg.supabase.co").replace(/\/$/, "");
+      return `${base}/functions/v1`;
     }
 
     function mapDbRowToListing(r) {
@@ -919,27 +966,55 @@
     }
 
     function openCabinetModal() {
+      const backdrop = document.getElementById("cabinetModal");
+      const container = document.getElementById("cabinetContent");
       const user = getSessionUser();
       const allListings = getListings();
       const myListings = user ? allListings.filter(x => normalizePhone(x.ownerPhone || x.phone) === normalizePhone(user.phone)) : [];
       const paidTotal = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
 
       if (!user) {
-        document.getElementById("cabinetContent").innerHTML = `
-          <div class="modal-head"><h3>👤 Şəxsi Kabinet (Mobil Nömrə)</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
-          <p class="muted" style="margin-bottom:10px;">Elan vermək, redaktə etmək və silmək üçün şəxsi mobil nömrəniz (+994) və PIN ilə daxil olun.</p>
-          <form onsubmit="loginWithPhone(event)" class="form-grid">
-            <div><label class="muted">Ad / Soyad</label><input id="cabName" placeholder="Məs: Hüseyn" /></div>
-            <div><label class="muted">Mobil nömrə (+994)</label><input id="cabPhone" required placeholder="+994 50 884 81 88" /></div>
-            <div class="form-full"><label class="muted">Şəxsi PIN (4–6 rəqəm)</label><input id="cabPin" type="password" required minlength="4" placeholder="Məs: 1234" /></div>
-            <div class="modal-actions form-full">
-              <button class="btn btn-gold" type="submit">Daxil ol / Kabinet aç</button>
-              <button class="btn" type="button" onclick="closeModal('cabinetModal');openAdminModal();">Admin PIN</button>
+        backdrop.classList.add("auth-backdrop");
+        container.className = "modal auth-sheet";
+        container.innerHTML = `
+          <div class="auth-top">
+            <button type="button" class="auth-close" aria-label="Bağla" onclick="closeModal('cabinetModal')">✕</button>
+            <div class="auth-title">Kabinetə giriş</div>
+            <span class="auth-spacer"></span>
+          </div>
+          <div class="auth-body">
+            <label class="auth-label" for="authPhone">Telefon nömrəsi</label>
+            <div class="auth-phone-row">
+              <span class="auth-prefix">(0</span>
+              <input
+                id="authPhone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="12"
+                placeholder="50 884 81 88"
+                oninput="onAuthPhoneInput(this)"
+              />
             </div>
-          </form>
+
+            <button id="sendSmsBtn" type="button" class="auth-submit" disabled onclick="handleSendSmsCode()">
+              SMS-kod göndərilsin
+            </button>
+
+            <div id="otpStep" class="auth-otp-row" hidden>
+              <label class="auth-label" for="otpCode">SMS-kod</label>
+              <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+              <button type="button" class="auth-submit" onclick="handleVerifySmsCode()">Təsdiqlə və daxil ol</button>
+            </div>
+
+            <div id="authStatus" class="auth-status"></div>
+          </div>
         `;
+        backdrop.classList.add("open");
+        setTimeout(() => document.getElementById("authPhone")?.focus(), 40);
       } else {
-        document.getElementById("cabinetContent").innerHTML = `
+        backdrop.classList.remove("auth-backdrop");
+        container.className = "modal";
+        container.innerHTML = `
           <div class="modal-head"><h3>👤 ${user.name || "İstifadəçi"}</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
           <p class="muted" style="margin-bottom:10px;">Nömrə: <strong>${user.phone}</strong> • Mənim elanlarım: <strong>${myListings.length}</strong> • Seçilmiş: <strong>${getFavs().length}</strong> • Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
           <div class="modal-actions">
@@ -953,23 +1028,93 @@
             <button class="btn btn-danger" onclick="logoutCabinet()">Çıxış</button>
           </div>
         `;
+        backdrop.classList.add("open");
       }
-      document.getElementById("cabinetModal").classList.add("open");
     }
 
-    function loginWithPhone(ev) {
-      ev.preventDefault();
-      const phone = normalizePhone(document.getElementById("cabPhone").value);
-      const pin = document.getElementById("cabPin").value.trim();
-      const name = document.getElementById("cabName").value.trim() || "İstifadəçi";
-      if (phone.length < 13) { showToast("Düzgün +994 nömrə yazın"); return; }
-      const users = getUsers();
-      if (users[phone] && users[phone].pin !== pin) { showToast("Bu nömrə üçün PIN yanlışdır"); return; }
-      const profile = { phone, pin, name: users[phone]?.name || name, updatedAt: new Date().toISOString() };
-      users[phone] = profile; saveUsers(users); safeWrite(SESSION_KEY, profile);
-      showToast(`Kabinet açıldı: ${phone}`);
-      openCabinetModal();
+    function onAuthPhoneInput(el) {
+      let digits = el.value.replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = digits.slice(1);
+      if (digits.startsWith("994")) digits = digits.slice(3);
+      digits = digits.slice(0, 9);
+      const formatted = digits.replace(/(\d{2})(\d{3})(\d{0,2})(\d{0,2})/, (_, a, b, c, d) =>
+        [a, b, c, d].filter(Boolean).join(" ")
+      );
+      el.value = formatted;
+      const btn = document.getElementById("sendSmsBtn");
+      if (btn) btn.disabled = digits.length < 9;
     }
+
+    async function handleSendSmsCode() {
+      const input = document.getElementById("authPhone");
+      const btn = document.getElementById("sendSmsBtn");
+      const status = document.getElementById("authStatus");
+      if (!input || !btn) return;
+
+      let digits = input.value.replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = digits.slice(1);
+      if (digits.length < 9) { showToast("Düzgün mobil nömrə yazın"); return; }
+
+      pendingOtpPhone = "+994" + digits;
+      btn.disabled = true;
+      btn.textContent = "Göndərilir...";
+      if (status) status.textContent = "";
+
+      try {
+        const res = await fetch(`${getEdgeFunctionsBase()}/send-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone: pendingOtpPhone })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "SMS göndərilmədi");
+
+        document.getElementById("otpStep").hidden = false;
+        if (status) status.textContent = `${pendingOtpPhone} nömrəsinə SMS-kod göndərildi.`;
+        document.getElementById("otpCode")?.focus();
+      } catch (err) {
+        if (status) status.textContent = "OTP servisi hələ aktiv deyil: " + err.message;
+        btn.disabled = false;
+      } finally {
+        btn.textContent = "SMS-kod göndərilsin";
+      }
+    }
+
+    async function handleVerifySmsCode() {
+      const codeInput = document.getElementById("otpCode");
+      const status = document.getElementById("authStatus");
+      if (!codeInput || !pendingOtpPhone) return;
+
+      const code = codeInput.value.trim();
+      if (code.length < 4) { showToast("SMS-kodu daxil edin"); return; }
+
+      try {
+        const res = await fetch(`${getEdgeFunctionsBase()}/verify-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone: pendingOtpPhone, code })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Kod səhvdir");
+
+        const users = getUsers();
+        const profile = {
+          phone: pendingOtpPhone,
+          name: users[pendingOtpPhone]?.name || "İstifadəçi",
+          token: data.token || "",
+          updatedAt: new Date().toISOString()
+        };
+        users[pendingOtpPhone] = profile;
+        saveUsers(users);
+        safeWrite(SESSION_KEY, profile);
+        pendingOtpPhone = "";
+        showToast(`Kabinet açıldı: ${profile.phone}`);
+        openCabinetModal();
+      } catch (err) {
+        if (status) status.textContent = "Təsdiq xətası: " + err.message;
+      }
+    }
+
     function logoutCabinet() { localStorage.removeItem(SESSION_KEY); showToast("Kabinetdən çıxış edildi"); openCabinetModal(); }
 
     function openMessagesModal() { activeMsgTab = "all"; renderMessagesModal(); document.getElementById("messagesModal").classList.add("open"); }
@@ -1510,9 +1655,17 @@
       orders.unshift(ord);
       saveOrders(orders); syncOrderSupabase(ord); renderPayModal(); showToast("Sorğu yaradıldı — qəbzi WhatsApp-a göndərin");
     }
+    function verifyAdminPinPrompt(cfg) {
+      if (adminUnlocked) return true;
+      if (!cfg.pin) { showToast("Admin PIN təyin edilməyib"); return false; }
+      const pin = prompt("Admin PIN kodunu daxil edin:");
+      if (pin !== cfg.pin) { showToast("PIN yanlışdır"); return false; }
+      adminUnlocked = true;
+      return true;
+    }
     function approveOrder(orderId) {
       const cfg = getPayCfg();
-      if (!adminUnlocked) { const pin = prompt("Admin PIN kodunu daxil edin (defolt: 2026):"); if (pin !== cfg.pin) { showToast("PIN yanlışdır"); return; } adminUnlocked = true; }
+      if (!verifyAdminPinPrompt(cfg)) return;
       const orders = getOrders(), ord = orders.find(o => o.id === orderId); if (!ord) return;
       const pkg = VIP_PACKAGES.find(p => p.id === ord.pkgId) || { grantVip: true, grantUrgent: false };
       ord.status = "paid"; saveOrders(orders); syncOrderSupabase(ord);
@@ -1525,20 +1678,23 @@
 
     function openAdminModal() {
       const cfg = getPayCfg();
-      if (!adminUnlocked) { const pin = prompt("Admin PIN kodunu daxil edin (defolt: 2026):"); if (pin !== cfg.pin) { showToast("PIN yanlışdır"); return; } adminUnlocked = true; }
+      if (!verifyAdminPinPrompt(cfg)) return;
       const totalPaid = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
-      document.getElementById("adminContent").innerHTML = `<div class="modal-head"><h3>⚙️ Admin, Rekvizitlər & Supabase</h3><button class="btn" onclick="closeModal('adminModal')">Bağla</button></div><p class="muted" style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${totalPaid} AZN</strong> • Admin kilidi: <strong>${adminUnlocked ? "Açıq" : "Bağlı"}</strong></p><form onsubmit="saveAdminCfg(event)" class="form-grid"><div><label class="muted">WhatsApp qəbul nömrəsi</label><input id="cfgWa" value="${cfg.ownerWa}" required /></div><div><label class="muted">m10 nömrəsi</label><input id="cfgM10" value="${cfg.m10Phone}" required /></div><div><label class="muted">Kart nömrəsi</label><input id="cfgCard" value="${cfg.cardNumber}" required /></div><div><label class="muted">Kart sahibi</label><input id="cfgHolder" value="${cfg.cardHolder}" required /></div><div><label class="muted">Yeni Admin PIN</label><input id="cfgPin" value="${cfg.pin}" required /></div><div><label class="muted">Supabase URL</label><input id="cfgSbUrl" value="${cfg.sbUrl||""}" placeholder="https://xxx.supabase.co" /></div><div class="form-full"><label class="muted">Supabase Anon Key</label><input id="cfgSbKey" value="${cfg.sbKey||""}" placeholder="eyJ..." /></div><div class="modal-actions form-full"><button class="btn btn-gold" type="submit">Saxla</button><button class="btn" type="button" onclick="syncFromSupabase(true)">İndi sinxronla</button></div></form>`;
+      document.getElementById("adminContent").innerHTML = `<div class="modal-head"><h3>⚙️ Admin, Rekvizitlər & Supabase</h3><button class="btn" onclick="closeModal('adminModal')">Bağla</button></div><p class="muted" style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${totalPaid} AZN</strong> • Admin kilidi: <strong>${adminUnlocked ? "Açıq" : "Bağlı"}</strong></p><form onsubmit="saveAdminCfg(event)" class="form-grid"><div><label class="muted">WhatsApp qəbul nömrəsi</label><input id="cfgWa" value="${cfg.ownerWa}" required /></div><div><label class="muted">m10 nömrəsi</label><input id="cfgM10" value="${cfg.m10Phone}" required /></div><div><label class="muted">Kart nömrəsi</label><input id="cfgCard" value="${cfg.cardNumber}" required /></div><div><label class="muted">Kart sahibi</label><input id="cfgHolder" value="${cfg.cardHolder}" required /></div><div><label class="muted">Yeni Admin PIN</label><input id="cfgPin" value="${cfg.pin || ""}" required /></div><div><label class="muted">Supabase URL</label><input id="cfgSbUrl" value="${cfg.sbUrl||""}" placeholder="https://xxx.supabase.co" /></div><div class="form-full"><label class="muted">Supabase Anon Key</label><input id="cfgSbKey" value="${cfg.sbKey||""}" placeholder="eyJ..." /></div><div class="modal-actions form-full"><button class="btn btn-gold" type="submit">Saxla</button><button class="btn" type="button" onclick="syncFromSupabase(true)">İndi sinxronla</button></div></form>`;
       document.getElementById("adminModal").classList.add("open");
     }
     function saveAdminCfg(ev) {
       ev.preventDefault();
+      const prev = getPayCfg();
+      const newPin = document.getElementById("cfgPin").value.trim();
+      if (!newPin) { showToast("Admin PIN boş ola bilməz"); return; }
       savePayCfg({
         ownerWa: document.getElementById("cfgWa").value.replace(/\D/g, "") || "994508848188",
         m10Phone: document.getElementById("cfgM10").value.trim(),
         cardNumber: document.getElementById("cfgCard").value.trim(),
         cardHolder: document.getElementById("cfgHolder").value.trim(),
-        pin: document.getElementById("cfgPin").value.trim() || "2026",
-        sbUrl: document.getElementById("cfgSbUrl").value.trim(),
+        pin: newPin,
+        sbUrl: document.getElementById("cfgSbUrl").value.trim() || prev.sbUrl || "https://odyzcbqpqurgrmzmwrvg.supabase.co",
         sbKey: document.getElementById("cfgSbKey").value.trim()
       });
       closeModal("adminModal"); showToast("Parametrlər yeniləndi"); syncFromSupabase(false);
