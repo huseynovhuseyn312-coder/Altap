@@ -166,7 +166,7 @@
     }
     .mini-chip:hover, .mini-chip.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
 
-    /* Tap.az üslublu şəkilli kateqoriya kartları */
+    /* Şəkilli kateqoriya kartları */
     .cat-cards-row {
       display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px;
       margin-bottom: 8px; scrollbar-width: thin;
@@ -254,7 +254,12 @@
     .mini-link.active, .mini-link:hover { color: var(--gold); }
     .fav-btn { background: transparent; border: none; color: var(--gold); font-size: 15px; cursor: pointer; }
 
-    /* Tap.az kimi Yeni elan kateqoriya seçimi siyahısı */
+    /* Yeni elan kateqoriya seçimi modalı (sticky header + search) */
+    .cat-pick-sticky {
+      position: sticky; top: -16px; z-index: 5;
+      background: var(--panel); padding-bottom: 10px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
     .cat-pick-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .cat-pick-item {
       width: 100%; background: #ffffff; border: 1px solid rgba(0,0,0,0.08);
@@ -270,6 +275,18 @@
     }
     .cat-pick-title { font-size: 15px; font-weight: 600; color: var(--text); }
     .cat-pick-arrow { font-size: 20px; color: var(--muted); font-weight: 700; }
+
+    /* Mesajlar tabları */
+    .msg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 12px; }
+    .msg-tab {
+      padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .msg-tab.active { background: linear-gradient(135deg, #ff6a1a, #e84b10); color: #fff; border-color: transparent; }
+    .empty-msg-box {
+      background: #ffffff; border: 1px dashed rgba(0,0,0,0.16); border-radius: 14px;
+      padding: 28px 16px; text-align: center; margin-bottom: 14px;
+    }
 
     /* Tam ekran elan səhifəsi */
     .listing-page { display: none; max-width: 1140px; margin: 0 auto; padding: 10px 14px 104px; }
@@ -368,7 +385,7 @@
     }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62);
       display: none; align-items: center; justify-content: center; padding: 12px; z-index: 85;
     }
     .modal-backdrop.open { display: flex; }
@@ -458,7 +475,7 @@
         <button class="btn" onclick="setView('recent')">Baxılanlar (<span id="recentCount">0</span>)</button>
         <button class="btn" onclick="openCompareModal()">Müqayisə (<span id="cmpCount">0</span>)</button>
         <button class="btn" onclick="openReportsModal()">Şikayətlər (<span id="repCount">0</span>)</button>
-        <button class="btn" onclick="openPayModal(null)">VIP / Təcili (<span id="payCount">0</span>)</button>
+        <button class="btn" onclick="openMessagesModal()">Mesajlar</button>
         <button class="btn" onclick="openAdminModal()">Admin</button>
         <button class="btn" onclick="exportJson()">JSON</button>
         <label class="btn" style="cursor:pointer;">İdxal <input type="file" accept="application/json" style="display:none;" onchange="importJson(event)" /></label>
@@ -503,7 +520,7 @@
   </div>
 
   <main class="wrap" id="mainFeed">
-    <!-- Tap.az üslublu şəkilli kateqoriya kartları -->
+    <!-- Şəkilli kateqoriya kartları -->
     <div class="cat-cards-row" id="catCardsRow"></div>
 
     <section class="filters mobile-collapsed" id="filtersPanel">
@@ -558,24 +575,45 @@
 
   <div class="sticky-contact-bar" id="stickyContactBar"></div>
 
-  <!-- Aşağı 5 düyməli naviqasiya -->
+  <!-- Aşağı 5 düyməli naviqasiya (yalançı (1) sayğac yoxdur) -->
   <nav class="mobile-nav" id="mobileNav">
     <button type="button" class="m-btn active" id="mAll" onclick="setView('all')"><span>🏠</span><span>ƏSAS</span></button>
     <button type="button" class="m-btn" id="mFav" onclick="setView('fav')"><span>🤍</span><span>SEÇİLMİŞ (<span id="favCountMobile">0</span>)</span></button>
     <button type="button" class="m-btn m-gold" onclick="openNewListingPicker()"><span style="font-size:18px;line-height:1;">+</span><span>YENİ ELAN</span></button>
-    <button type="button" class="m-btn" id="mMsg" onclick="openPayModal(null)"><span>💬</span><span>MESAJLAR (<span id="payCountMobile">0</span>)</span></button>
+    <button type="button" class="m-btn" id="mMsg" onclick="openMessagesModal()"><span>💬</span><span>MESAJLAR</span></button>
     <button type="button" class="m-btn" id="mCabinet" onclick="openCabinetModal()"><span>👤</span><span>KABİNET</span></button>
   </nav>
 
-  <!-- Tap.az kimi Yeni elan kateqoriya seçimi modalı -->
+  <!-- Tap.az kimi Yeni elan kateqoriya seçimi modalı (sticky başlıq və axtarış) -->
   <div class="modal-backdrop" id="newCatModal" onclick="closeOnBackdrop(event, 'newCatModal')">
     <div class="modal" style="max-width:540px;">
-      <div class="modal-head">
-        <h3>Yeni elan</h3>
-        <button class="btn" onclick="closeModal('newCatModal')">✕</button>
+      <div class="cat-pick-sticky">
+        <div class="modal-head">
+          <h3>Yeni elan</h3>
+          <button class="btn" onclick="closeModal('newCatModal')">✕</button>
+        </div>
+        <input id="newCatSearch" type="search" placeholder="🔍 Kateqoriya axtar" oninput="renderNewCatPicker()" />
       </div>
-      <input id="newCatSearch" type="search" placeholder="🔍 Kateqoriya axtar" oninput="renderNewCatPicker()" />
       <div id="newCatList" class="cat-pick-list"></div>
+    </div>
+  </div>
+
+  <!-- Tap.az üslublu Mesajlar modalı -->
+  <div class="modal-backdrop" id="messagesModal" onclick="closeOnBackdrop(event, 'messagesModal')">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-head">
+        <h3>Mesajlar</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-gold" onclick="closeModal('messagesModal');openPayModal(null);">💎 VIP / Təcili</button>
+          <button class="btn" onclick="closeModal('messagesModal')">✕</button>
+        </div>
+      </div>
+      <div class="msg-tabs">
+        <button type="button" class="msg-tab active" data-mtab="all" onclick="switchMsgTab('all')">Hamısı</button>
+        <button type="button" class="msg-tab" data-mtab="buy" onclick="switchMsgTab('buy')">Alış</button>
+        <button type="button" class="msg-tab" data-mtab="sell" onclick="switchMsgTab('sell')">Satış</button>
+      </div>
+      <div id="messagesBody"></div>
     </div>
   </div>
 
@@ -646,16 +684,26 @@
       "Uşaq aləmi", "Heyvanlar", "İdman və hobbi"
     ];
 
+    /* Bütün 15 kateqoriyaya ayrı SVG ikonlar */
     function catSvg(cat) {
       const map = {
-        "Avtomobil": `<svg width="52" height="36" viewBox="0 0 64 40" fill="none"><rect x="8" y="18" width="48" height="13" rx="5" fill="#e86a17"/><path d="M16 19L23 9H41L48 19H16Z" fill="#b88b1e"/><circle cx="19" cy="31" r="5" fill="#151518"/><circle cx="45" cy="31" r="5" fill="#151518"/></svg>`,
-        "Ehtiyat hissələri": `<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" stroke="#b88b1e" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="#e86a17"/></svg>`,
-        "Əmlak": `<svg width="46" height="46" viewBox="0 0 48 48" fill="none"><path d="M8 22L24 9L40 22V40H8V22Z" fill="#e0b741"/><rect x="19" y="26" width="10" height="14" rx="2" fill="#151518"/></svg>`,
-        "Elektronika": `<svg width="48" height="44" viewBox="0 0 56 44" fill="none"><rect x="8" y="6" width="32" height="24" rx="3" fill="#3a5a8c"/><rect x="42" y="14" width="10" height="20" rx="2.5" fill="#b88b1e"/></svg>`,
-        "Mebel": `<svg width="48" height="40" viewBox="0 0 56 40" fill="none"><rect x="8" y="18" width="40" height="12" rx="4" fill="#b88b1e"/><rect x="12" y="10" width="32" height="10" rx="3" fill="#e0b741"/></svg>`,
-        "Saat & Lüks": `<svg width="42" height="46" viewBox="0 0 44 48" fill="none"><circle cx="22" cy="24" r="13" fill="#151518" stroke="#b88b1e" stroke-width="4"/><circle cx="22" cy="24" r="2.5" fill="#e0b741"/></svg>`
+        "Avtomobil": `<svg width="46" height="34" viewBox="0 0 64 40" fill="none"><rect x="8" y="18" width="48" height="13" rx="5" fill="#e86a17"/><path d="M16 19L23 9H41L48 19H16Z" fill="#b88b1e"/><circle cx="19" cy="31" r="5" fill="#151518"/><circle cx="45" cy="31" r="5" fill="#151518"/></svg>`,
+        "Ehtiyat hissələri": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" stroke="#b88b1e" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="#e86a17"/></svg>`,
+        "Əmlak": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M8 22L24 9L40 22V40H8V22Z" fill="#e0b741"/><rect x="19" y="26" width="10" height="14" rx="2" fill="#151518"/></svg>`,
+        "Saat & Lüks": `<svg width="38" height="40" viewBox="0 0 44 48" fill="none"><circle cx="22" cy="24" r="13" fill="#151518" stroke="#b88b1e" stroke-width="4"/><circle cx="22" cy="24" r="2.5" fill="#e0b741"/></svg>`,
+        "Elektronika": `<svg width="42" height="38" viewBox="0 0 56 44" fill="none"><rect x="8" y="6" width="32" height="24" rx="3" fill="#3a5a8c"/><rect x="42" y="14" width="10" height="20" rx="2.5" fill="#b88b1e"/></svg>`,
+        "Audio-video": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="11" y="7" width="26" height="34" rx="5" fill="#2b2d34"/><circle cx="24" cy="15" r="4" fill="#e0b741"/><circle cx="24" cy="30" r="8" stroke="#e86a17" stroke-width="3"/></svg>`,
+        "Məişət texnikası": `<svg width="38" height="40" viewBox="0 0 44 48" fill="none"><rect x="10" y="5" width="24" height="38" rx="4" fill="#6b7b8c"/><line x1="10" y1="20" x2="34" y2="20" stroke="#fff" stroke-width="2"/><rect x="14" y="10" width="3" height="7" rx="1" fill="#e0b741"/></svg>`,
+        "Mebel": `<svg width="44" height="36" viewBox="0 0 56 40" fill="none"><rect x="8" y="18" width="40" height="12" rx="4" fill="#b88b1e"/><rect x="12" y="10" width="32" height="10" rx="3" fill="#e0b741"/></svg>`,
+        "Tikinti və təmir": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="7" y="27" width="15" height="9" rx="2" fill="#e86a17"/><rect x="25" y="27" width="16" height="9" rx="2" fill="#b88b1e"/><rect x="15" y="16" width="18" height="9" rx="2" fill="#e0b741"/></svg>`,
+        "İş elanları": `<svg width="40" height="38" viewBox="0 0 48 44" fill="none"><rect x="7" y="13" width="34" height="24" rx="4" fill="#6c4f2b"/><path d="M18 13V9H30V13" stroke="#b88b1e" stroke-width="3"/><rect x="21" y="22" width="6" height="5" rx="1" fill="#e0b741"/></svg>`,
+        "Xidmətlər": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="10" stroke="#e86a17" stroke-width="5" stroke-dasharray="7 4"/><circle cx="24" cy="24" r="4" fill="#b88b1e"/></svg>`,
+        "Geyim": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M15 10L24 15L33 10L41 18L36 24L33 21V39H15V21L12 24L7 18L15 10Z" fill="#b88b1e"/></svg>`,
+        "Uşaq aləmi": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M10 18H38L34 31H15L10 18Z" fill="#e86a17"/><circle cx="18" cy="37" r="4" fill="#151518"/><circle cx="32" cy="37" r="4" fill="#151518"/></svg>`,
+        "Heyvanlar": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><circle cx="15" cy="17" r="4" fill="#b88b1e"/><circle cx="24" cy="13" r="4" fill="#b88b1e"/><circle cx="33" cy="17" r="4" fill="#b88b1e"/><ellipse cx="24" cy="29" rx="10" ry="8" fill="#e86a17"/></svg>`,
+        "İdman və hobbi": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" fill="#151518" stroke="#e0b741" stroke-width="3"/><path d="M14 16L34 32M34 16L14 32" stroke="#fff" stroke-width="2"/></svg>`
       };
-      return map[cat] || `<svg width="42" height="42" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="14" height="14" rx="3" fill="#e86a17"/><rect x="24" y="6" width="14" height="14" rx="3" fill="#b88b1e"/><rect x="6" y="24" width="14" height="14" rx="3" fill="#e0b741"/><rect x="24" y="24" width="14" height="14" rx="3" fill="#151518"/></svg>`;
+      return map[cat] || `<svg width="40" height="40" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="14" height="14" rx="3" fill="#e86a17"/><rect x="24" y="6" width="14" height="14" rx="3" fill="#b88b1e"/><rect x="6" y="24" width="14" height="14" rx="3" fill="#e0b741"/><rect x="24" y="24" width="14" height="14" rx="3" fill="#151518"/></svg>`;
     }
 
     const CAR_MODELS = {
@@ -745,10 +793,147 @@
       business: { title: "Altap Biznes", body: `<p><strong>Biznes</strong> paketi ilə rəsmi mağaza səhifəsi, limitsiz elan yerləşdirmə və aylıq VIP bonusları əldə edin.</p>` }
     };
 
-    const STORAGE_KEY = "altap_listings_v15", FAV_KEY = "altap_favs_v15", RECENT_KEY = "altap_recent_v15", COMPARE_KEY = "altap_compare_v15", REPORTS_KEY = "altap_reports_v15", HISTORY_KEY = "altap_history_v15", ORDERS_KEY = "altap_orders_v15", PAYCFG_KEY = "altap_paycfg_v15";
+    const STORAGE_KEY = "altap_listings_v16", FAV_KEY = "altap_favs_v16", RECENT_KEY = "altap_recent_v16", COMPARE_KEY = "altap_compare_v16", REPORTS_KEY = "altap_reports_v16", HISTORY_KEY = "altap_history_v16", ORDERS_KEY = "altap_orders_v16", PAYCFG_KEY = "altap_paycfg_v16", USERS_KEY = "altap_users_v16", SESSION_KEY = "altap_session_v16", MESSAGES_KEY = "altap_messages_v16";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
-    let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, adminUnlocked = false, currentLang = "az";
+    let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, adminUnlocked = false, currentLang = "az", activeMsgTab = "all";
 
+    function safeRead(key, fb) { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fb; } catch { return fb; } }
+    function safeWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+    function showToast(msg) {
+      const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    /* Mobil nömrə əsaslı şəxsi kabinet (Supabase-ə hazır struktur) */
+    function normalizePhone(p) {
+      const d = String(p || "").replace(/\D/g, "");
+      if (!d) return "";
+      if (d.startsWith("994")) return "+" + d;
+      if (d.startsWith("0")) return "+994" + d.slice(1);
+      return "+994" + d;
+    }
+    function getSessionUser() { return safeRead(SESSION_KEY, null); }
+    function getUsers() { return safeRead(USERS_KEY, {}); }
+    function saveUsers(u) { safeWrite(USERS_KEY, u); }
+    function getMessages() { return safeRead(MESSAGES_KEY, []); }
+    function saveMessages(m) { safeWrite(MESSAGES_KEY, m); }
+
+    async function syncToSupabaseIfConfigured(table, row) {
+      const cfg = getPayCfg();
+      if (!cfg.sbUrl || !cfg.sbKey) return;
+      try {
+        await fetch(`${cfg.sbUrl.replace(/\/$/, "")}/rest/v1/${table}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": cfg.sbKey,
+            "Authorization": `Bearer ${cfg.sbKey}`,
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify(row)
+        });
+      } catch {}
+    }
+
+    function openCabinetModal() {
+      const user = getSessionUser();
+      const allListings = getListings();
+      const myListings = user ? allListings.filter(x => normalizePhone(x.phone) === user.phone) : [];
+      const paidTotal = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
+
+      if (!user) {
+        document.getElementById("cabinetContent").innerHTML = `
+          <div class="modal-head"><h3>👤 Şəxsi Kabinet (Mobil Nömrə)</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
+          <p class="muted" style="margin-bottom:10px;">Şəxsi mobil nömrəniz (+994) və PIN kodunuzla kabinet yaradın və ya daxil olun. Elanlarınız və profiliniz ayrı saxlanılır.</p>
+          <form onsubmit="loginWithPhone(event)" class="form-grid">
+            <div><label class="muted">Ad / Soyad</label><input id="cabName" placeholder="Məs: Hüseyn" /></div>
+            <div><label class="muted">Mobil nömrə (+994)</label><input id="cabPhone" required placeholder="+994 50 884 81 88" /></div>
+            <div class="form-full"><label class="muted">Şəxsi PIN (4–6 rəqəm)</label><input id="cabPin" type="password" required minlength="4" placeholder="Məs: 1234" /></div>
+            <div class="modal-actions form-full">
+              <button class="btn btn-gold" type="submit">Daxil ol / Kabinet aç</button>
+              <button class="btn" type="button" onclick="closeModal('cabinetModal');openAdminModal();">Admin PIN</button>
+            </div>
+          </form>
+        `;
+      } else {
+        document.getElementById("cabinetContent").innerHTML = `
+          <div class="modal-head"><h3>👤 ${user.name || "İstifadəçi"}</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
+          <p class="muted" style="margin-bottom:10px;">Nömrə: <strong>${user.phone}</strong> • Mənim elanlarım: <strong>${myListings.length}</strong> • Seçilmiş: <strong>${getFavs().length}</strong> • Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
+          <div class="modal-actions">
+            <button class="btn btn-gold" onclick="closeModal('cabinetModal');openNewListingPicker();">+ Yeni elan ver</button>
+            <button class="btn" onclick="closeModal('cabinetModal');filterBySeller('${user.phone.replace(/\D/g,"")}');">Mənim elanlarım</button>
+            <button class="btn" onclick="closeModal('cabinetModal');setView('recent');">Son baxılanlar</button>
+            <button class="btn" onclick="closeModal('cabinetModal');openCompareModal();">Müqayisə (${getCompare().length})</button>
+            <button class="btn" onclick="closeModal('cabinetModal');openReportsModal();">Şikayətlər (${getReports().length})</button>
+            <button class="btn" onclick="closeModal('cabinetModal');openAdminModal();">Admin / Supabase</button>
+            <button class="btn" onclick="closeModal('cabinetModal');toggleMobileFilters();">Filtrlər</button>
+            <button class="btn btn-danger" onclick="logoutCabinet()">Çıxış</button>
+          </div>
+        `;
+      }
+      document.getElementById("cabinetModal").classList.add("open");
+    }
+
+    function loginWithPhone(ev) {
+      ev.preventDefault();
+      const phone = normalizePhone(document.getElementById("cabPhone").value);
+      const pin = document.getElementById("cabPin").value.trim();
+      const name = document.getElementById("cabName").value.trim() || "İstifadəçi";
+      if (phone.length < 13) { showToast("Düzgün +994 nömrə yazın"); return; }
+      const users = getUsers();
+      if (users[phone] && users[phone].pin !== pin) {
+        showToast("Bu nömrə üçün PIN yanlışdır");
+        return;
+      }
+      const profile = { phone, pin, name: users[phone]?.name || name, updatedAt: new Date().toISOString() };
+      users[phone] = profile;
+      saveUsers(users);
+      safeWrite(SESSION_KEY, profile);
+      syncToSupabaseIfConfigured("profiles", profile);
+      showToast(`Kabinet açıldı: ${phone}`);
+      openCabinetModal();
+    }
+    function logoutCabinet() {
+      localStorage.removeItem(SESSION_KEY);
+      showToast("Kabinetdən çıxış edildi");
+      openCabinetModal();
+    }
+
+    /* Mesajlar (Tap.az üslubunda: Hamısı / Alış / Satış) */
+    function openMessagesModal() {
+      activeMsgTab = "all";
+      renderMessagesModal();
+      document.getElementById("messagesModal").classList.add("open");
+    }
+    function switchMsgTab(tab) {
+      activeMsgTab = tab;
+      document.querySelectorAll("#messagesModal .msg-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab));
+      renderMessagesModal();
+    }
+    function renderMessagesModal() {
+      const msgs = getMessages().filter(m => activeMsgTab === "all" ? true : m.type === activeMsgTab);
+      const body = document.getElementById("messagesBody");
+      if (!msgs.length) {
+        body.innerHTML = `
+          <div class="empty-msg-box">
+            <h4 style="font-size:16px;margin-bottom:6px;">Sizin hələ ki mesajınız yoxdur</h4>
+            <p class="muted">Satıcı və alıcılarla birbaşa saytda ünsiyyətdə olun</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = msgs.map(m => `
+          <div class="order-row">
+            <div>
+              <strong>${m.title || "Elan"}</strong> <span class="muted">(${m.type === "sell" ? "Satış" : "Alış"})</span>
+              <div style="margin-top:3px;">${m.text}</div>
+              <div class="muted">${m.date}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    /* Yeni elan kateqoriya seçimi */
     function openNewListingPicker() {
       document.getElementById("newCatSearch").value = "";
       renderNewCatPicker();
@@ -767,10 +952,7 @@
         </button>
       `).join("") || `<p class="muted" style="padding:10px;">Uyğun kateqoriya tapılmadı.</p>`;
     }
-    function pickCategoryForPost(cat) {
-      closeModal("newCatModal");
-      openPostModal(cat);
-    }
+    function pickCategoryForPost(cat) { closeModal("newCatModal"); openPostModal(cat); }
 
     function openDrawer() { document.getElementById("drawerBackdrop").classList.add("open"); }
     function closeDrawer() { document.getElementById("drawerBackdrop").classList.remove("open"); }
@@ -787,33 +969,7 @@
       showToast(currentLang === "az" ? "Dil: Azərbaycan dili" : "Язык: Русский (в разработке)");
     }
 
-    function openCabinetModal() {
-      const cfg = getPayCfg();
-      const paidTotal = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
-      document.getElementById("cabinetContent").innerHTML = `
-        <div class="modal-head"><h3>👤 KABİNET</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
-        <p class="muted" style="margin-bottom:10px;">Elan sayı: <strong>${getListings().length}</strong> • Seçilmiş: <strong>${getFavs().length}</strong> • Baxılan: <strong>${getRecent().length}</strong> • Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
-        <div class="modal-actions">
-          <button class="btn btn-gold" onclick="closeModal('cabinetModal');openNewListingPicker();">+ Yeni elan ver</button>
-          <button class="btn" onclick="closeModal('cabinetModal');setView('recent');">Son baxılanlar</button>
-          <button class="btn" onclick="closeModal('cabinetModal');openCompareModal();">Müqayisə (${getCompare().length})</button>
-          <button class="btn" onclick="closeModal('cabinetModal');openReportsModal();">Şikayətlər (${getReports().length})</button>
-          <button class="btn" onclick="closeModal('cabinetModal');openAdminModal();">Admin / Rekvizitlər</button>
-          <button class="btn" onclick="closeModal('cabinetModal');toggleMobileFilters();">Filtrləri aç/bağla</button>
-          <button class="btn" onclick="exportJson()">JSON İxrac</button>
-        </div>
-        <p class="muted" style="margin-top:12px;">Əlaqə: ${cfg.m10Phone}</p>
-      `;
-      document.getElementById("cabinetModal").classList.add("open");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
-      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
-    }
-    function safeRead(key, fb) { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fb; } catch { return fb; } }
-    function safeWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
-    function getPayCfg() { return safeRead(PAYCFG_KEY, { ownerWa: "994508848188", m10Phone: "+994 50 884 81 88", cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn", pin: "2026" }); }
+    function getPayCfg() { return safeRead(PAYCFG_KEY, { ownerWa: "994508848188", m10Phone: "+994 50 884 81 88", cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn", pin: "2026", sbUrl: "", sbKey: "" }); }
     function savePayCfg(cfg) { safeWrite(PAYCFG_KEY, cfg); }
     function getOrders() { return safeRead(ORDERS_KEY, []); }
     function saveOrders(list) { safeWrite(ORDERS_KEY, list); updateCounters(); }
@@ -882,14 +1038,11 @@
     function getReports() { return safeRead(REPORTS_KEY, []); }
     function updateCounters() {
       const f = getFavs().length;
-      const pending = getOrders().filter(o => o.status !== "paid").length;
       document.getElementById("favCount").textContent = f;
       document.getElementById("favCountMobile").textContent = f;
       document.getElementById("recentCount").textContent = getRecent().length;
       document.getElementById("cmpCount").textContent = getCompare().length;
       document.getElementById("repCount").textContent = getReports().length;
-      document.getElementById("payCount").textContent = pending;
-      document.getElementById("payCountMobile").textContent = pending;
     }
 
     function formatPrice(item) {
@@ -937,9 +1090,7 @@
     }
     document.addEventListener("click", (ev) => { if (!document.getElementById("searchBox").contains(ev.target)) closeSearchDropdown(); });
 
-    function toggleMobileFilters() {
-      const p = document.getElementById("filtersPanel"); p.classList.toggle("mobile-collapsed");
-    }
+    function toggleMobileFilters() { const p = document.getElementById("filtersPanel"); p.classList.toggle("mobile-collapsed"); }
     function initSelects() {
       document.getElementById("catSelect").innerHTML = `<option value="">Bütün kateqoriyalar</option>` + CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
       document.getElementById("pCat").innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
@@ -1063,7 +1214,7 @@
         const imgs = Array.isArray(item.imgs) ? item.imgs : [];
         if (activeView === "fav" && !favs.has(item.id)) continue;
         if (activeView === "recent" && !recent.includes(item.id)) continue;
-        if (activeSellerPhone && String(item.phone || "") !== activeSellerPhone) continue;
+        if (activeSellerPhone && String(item.phone || "").replace(/\D/g, "") !== String(activeSellerPhone).replace(/\D/g, "")) continue;
         if (activeCat && item.cat !== activeCat) continue;
         if (city && item.city !== city) continue;
         if (onlyVip && !item.vip) continue;
@@ -1173,7 +1324,7 @@
 
             <div class="offer-box">
               <input id="customOfferInput" type="number" min="1" placeholder="Öz təklifiniz (AZN)" />
-              <button type="button" class="btn btn-gold" onclick="sendCustomOffer('${phone}', '${item.title.replace(/'/g,"")}')">Təklif et</button>
+              <button type="button" class="btn btn-gold" onclick="sendCustomOffer(${item.id}, '${phone}', '${item.title.replace(/'/g,"")}')">Təklif et</button>
             </div>
 
             <div class="safety-box">🛡️ Təhlükəsizlik: Malı görmədən əvvəlcədən beh göndərməyin, sənəd və vəziyyətini yerində yoxlayın.</div>
@@ -1210,9 +1361,12 @@
     function openLightbox(idx) { currentImgIdx = idx; document.getElementById("lightboxImg").src = currentImgs[currentImgIdx]; document.getElementById("lightbox").classList.add("open"); }
     function stepLightbox(dir, ev) { if (ev) ev.stopPropagation(); currentImgIdx = (currentImgIdx + dir + currentImgs.length) % currentImgs.length; document.getElementById("lightboxImg").src = currentImgs[currentImgIdx]; }
     function closeLightbox(ev) { if (!ev || ev.target.id === "lightbox") document.getElementById("lightbox").classList.remove("open"); }
-    function sendCustomOffer(phone, title) {
+    function sendCustomOffer(listingId, phone, title) {
       const val = document.getElementById("customOfferInput")?.value;
       if (!val || Number(val) <= 0) { showToast("Təklif qiymətini yazın"); return; }
+      const msgs = getMessages();
+      msgs.unshift({ id: Date.now(), listingId, type: "buy", title, text: `${Number(val).toLocaleString("az-AZ")} AZN təklif göndərildi`, date: new Date().toLocaleString("az-AZ") });
+      saveMessages(msgs);
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Salam, "${title}" elanı üçün ${Number(val).toLocaleString("az-AZ")} AZN təklif edirəm.`)}`, "_blank", "noopener");
     }
     function copyText(txt, msg) { navigator.clipboard?.writeText(txt).catch(()=>{}); showToast(msg); }
@@ -1274,7 +1428,7 @@
       if (method.id === "card") methodDetail = `Kart: <strong>${cfg.cardNumber}</strong> (${cfg.cardHolder}) • Məbləğ: <strong>${pkg.price} AZN</strong>`;
 
       document.getElementById("payContent").innerHTML = `
-        <div class="modal-head"><h3>💬 Mesajlar & VIP / Təcili Ödəniş</h3><button class="btn" onclick="closeModal('payModal')">Bağla</button></div>
+        <div class="modal-head"><h3>💎 VIP / Təcili Ödənişli Xidmətlər</h3><button class="btn" onclick="closeModal('payModal')">Bağla</button></div>
         <p class="muted" style="margin-bottom:8px;">VIP və Təcili paketlər üçün ödəniş sorğusu yaradın, qəbzi WhatsApp-a atın və Admin PIN ilə təsdiqləyin.</p>
         <label class="muted">Elanı seç</label>
         <select onchange="selectedOrderListingId=Number(this.value);renderPayModal();" style="margin-bottom:10px;">
@@ -1304,8 +1458,9 @@
       const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[1];
       const method = PAY_METHODS.find(m => m.id === selectedMethodId) || PAY_METHODS[0];
       const orders = getOrders();
-      orders.unshift({ id: "PAY-" + String(Date.now()).slice(-5), listingId: item.id, pkgId: pkg.id, pkgTitle: pkg.title, amount: pkg.price, methodId: method.id, methodLabel: method.label, status: "pending", date: new Date().toLocaleString("az-AZ") });
-      saveOrders(orders); renderPayModal(); showToast("Sorğu yaradıldı — qəbzi WhatsApp-a göndərin");
+      const ord = { id: "PAY-" + String(Date.now()).slice(-5), listingId: item.id, pkgId: pkg.id, pkgTitle: pkg.title, amount: pkg.price, methodId: method.id, methodLabel: method.label, status: "pending", date: new Date().toLocaleString("az-AZ") };
+      orders.unshift(ord);
+      saveOrders(orders); syncToSupabaseIfConfigured("orders", ord); renderPayModal(); showToast("Sorğu yaradıldı — qəbzi WhatsApp-a göndərin");
     }
     function approveOrder(orderId) {
       const cfg = getPayCfg();
@@ -1324,13 +1479,21 @@
       const cfg = getPayCfg();
       if (!adminUnlocked) { const pin = prompt("Admin PIN kodunu daxil edin (defolt: 2026):"); if (pin !== cfg.pin) { showToast("PIN yanlışdır"); return; } adminUnlocked = true; }
       const totalPaid = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
-      document.getElementById("adminContent").innerHTML = `<div class="modal-head"><h3>⚙️ Admin & Ödəniş Rekvizitləri</h3><button class="btn" onclick="closeModal('adminModal')">Bağla</button></div><p class="muted" style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${totalPaid} AZN</strong></p><form onsubmit="saveAdminCfg(event)" class="form-grid"><div><label class="muted">WhatsApp qəbul nömrəsi</label><input id="cfgWa" value="${cfg.ownerWa}" required /></div><div><label class="muted">m10 nömrəsi</label><input id="cfgM10" value="${cfg.m10Phone}" required /></div><div><label class="muted">Kart nömrəsi</label><input id="cfgCard" value="${cfg.cardNumber}" required /></div><div><label class="muted">Kart sahibi</label><input id="cfgHolder" value="${cfg.cardHolder}" required /></div><div class="form-full"><label class="muted">Yeni Admin PIN</label><input id="cfgPin" value="${cfg.pin}" required /></div><div class="modal-actions form-full"><button class="btn btn-gold" type="submit">Rekvizitləri saxla</button></div></form>`;
+      document.getElementById("adminContent").innerHTML = `<div class="modal-head"><h3>⚙️ Admin, Rekvizitlər & Supabase</h3><button class="btn" onclick="closeModal('adminModal')">Bağla</button></div><p class="muted" style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${totalPaid} AZN</strong></p><form onsubmit="saveAdminCfg(event)" class="form-grid"><div><label class="muted">WhatsApp qəbul nömrəsi</label><input id="cfgWa" value="${cfg.ownerWa}" required /></div><div><label class="muted">m10 nömrəsi</label><input id="cfgM10" value="${cfg.m10Phone}" required /></div><div><label class="muted">Kart nömrəsi</label><input id="cfgCard" value="${cfg.cardNumber}" required /></div><div><label class="muted">Kart sahibi</label><input id="cfgHolder" value="${cfg.cardHolder}" required /></div><div><label class="muted">Yeni Admin PIN</label><input id="cfgPin" value="${cfg.pin}" required /></div><div><label class="muted">Supabase URL (opsional)</label><input id="cfgSbUrl" value="${cfg.sbUrl||""}" placeholder="https://xxx.supabase.co" /></div><div class="form-full"><label class="muted">Supabase Anon Key (opsional)</label><input id="cfgSbKey" value="${cfg.sbKey||""}" placeholder="eyJ..." /></div><div class="modal-actions form-full"><button class="btn btn-gold" type="submit">Saxla</button></div></form>`;
       document.getElementById("adminModal").classList.add("open");
     }
     function saveAdminCfg(ev) {
       ev.preventDefault();
-      savePayCfg({ ownerWa: document.getElementById("cfgWa").value.replace(/\D/g, "") || "994508848188", m10Phone: document.getElementById("cfgM10").value.trim(), cardNumber: document.getElementById("cfgCard").value.trim(), cardHolder: document.getElementById("cfgHolder").value.trim(), pin: document.getElementById("cfgPin").value.trim() || "2026" });
-      closeModal("adminModal"); showToast("Ödəniş rekvizitləri yeniləndi");
+      savePayCfg({
+        ownerWa: document.getElementById("cfgWa").value.replace(/\D/g, "") || "994508848188",
+        m10Phone: document.getElementById("cfgM10").value.trim(),
+        cardNumber: document.getElementById("cfgCard").value.trim(),
+        cardHolder: document.getElementById("cfgHolder").value.trim(),
+        pin: document.getElementById("cfgPin").value.trim() || "2026",
+        sbUrl: document.getElementById("cfgSbUrl").value.trim(),
+        sbKey: document.getElementById("cfgSbKey").value.trim()
+      });
+      closeModal("adminModal"); showToast("Parametrlər yeniləndi");
     }
 
     function deleteListing(id) { if (!confirm("Elanı silmək istəyirsiniz?")) return; saveListings(getListings().filter(x => x.id !== id)); closeListingPage(true); render(); showToast("Elan silindi"); }
@@ -1349,10 +1512,13 @@
     async function handleFileUpload(ev) { for (const f of [...(ev.target.files || [])].slice(0, 8)) if (f.type.startsWith("image/")) uploadedImgs.push(await compressImage(f)); renderPreview(); ev.target.value = ""; }
     function renderPreview() { document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) => `<div class="preview-item"><img src="${src}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`).join(""); }
     function openPostModal(presetCat = null) {
+      const user = getSessionUser();
       document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir"; document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
       document.querySelector("#postModal form").reset();
       if (presetCat && CATEGORIES.includes(presetCat)) document.getElementById("pCat").value = presetCat;
-      document.getElementById("pPhone").value = "994508848188"; document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
+      document.getElementById("pPhone").value = user ? user.phone.replace(/\D/g, "") : "994508848188";
+      document.getElementById("pSeller").value = user ? user.name : "";
+      document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
       uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
@@ -1385,7 +1551,10 @@
       let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
       else { savedId = Date.now(); list.unshift({ id: savedId, views: 0, date: "İndi", ...payload }); }
-      saveListings(list); uploadedImgs = []; renderPreview(); closeModal("postModal");
+      saveListings(list);
+      const savedObj = list.find(x => x.id === savedId);
+      if (savedObj) syncToSupabaseIfConfigured("listings", savedObj);
+      uploadedImgs = []; renderPreview(); closeModal("postModal");
       const needsPayment = (wantsVip && !vipState) || (wantsUrgent && !urgentState);
       if (needsPayment) { const pkgId = wantsVip && wantsUrgent ? "urgent14" : wantsUrgent ? "urgent7" : "vip7"; showToast("Elan saxlandı — VIP/Təcili üçün ödəniş pəncərəsi açıldı"); openPayModal(savedId, pkgId); }
       else { showToast("Yadda saxlandı"); }
