@@ -261,8 +261,8 @@
     .specs-table td:first-child { color: var(--muted); width: 42%; }
     .modal-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
 
-    /* Ödənişli VIP / Paket kartları */
-    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+    /* Ödənişli VIP / Təcili paket kartları */
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0 12px; }
     .pkg-card {
       background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
       padding: 10px; cursor: pointer; text-align: left;
@@ -336,7 +336,7 @@
         <button class="btn" onclick="setView('recent')">Baxılanlar (<span id="recentCount">0</span>)</button>
         <button class="btn" onclick="openCompareModal()">Müqayisə (<span id="cmpCount">0</span>)</button>
         <button class="btn" onclick="openReportsModal()">Şikayətlər (<span id="repCount">0</span>)</button>
-        <button class="btn" onclick="openPayModal(null)">VIP / Ödəniş (<span id="payCount">0</span>)</button>
+        <button class="btn" onclick="openPayModal(null)">VIP / Təcili (<span id="payCount">0</span>)</button>
         <button class="btn" onclick="openAdminModal()">Admin</button>
         <button class="btn" onclick="exportJson()">JSON</button>
         <label class="btn" style="cursor:pointer;">İdxal <input type="file" accept="application/json" style="display:none;" onchange="importJson(event)" /></label>
@@ -403,7 +403,7 @@
     <button type="button" class="m-btn active" id="mAll" onclick="setView('all')"><span>🏠</span><span>Elanlar</span></button>
     <button type="button" class="m-btn" id="mFilter" onclick="toggleMobileFilters()"><span>🎛️</span><span>Filtrlər</span></button>
     <button type="button" class="m-btn m-gold" onclick="openPostModal()"><span>+</span><span>Elan ver</span></button>
-    <button type="button" class="m-btn" id="mFav" onclick="openPayModal(null)"><span>💎</span><span>VIP (<span id="payCountMobile">0</span>)</span></button>
+    <button type="button" class="m-btn" id="mFav" onclick="openPayModal(null)"><span>💎</span><span>VIP/Təcili (<span id="payCountMobile">0</span>)</span></button>
   </nav>
 
   <div class="modal-backdrop" id="compareModal" onclick="closeOnBackdrop(event, 'compareModal')">
@@ -449,8 +449,8 @@
         </div>
         <div class="form-full"><label class="muted">Şəkil linkləri (opsional)</label><textarea id="pImgs" rows="2" placeholder="https://..., https://..."></textarea></div>
         <div class="form-full"><label class="muted">Təsvir</label><textarea id="pDesc" rows="3"></textarea></div>
-        <label class="check-inline"><input id="pVip" type="checkbox" /> VIP (ödənişdən sonra aktivləşir)</label>
-        <label class="check-inline"><input id="pUrgent" type="checkbox" /> Təcili</label>
+        <label class="check-inline"><input id="pVip" type="checkbox" /> VIP (ödənişli)</label>
+        <label class="check-inline"><input id="pUrgent" type="checkbox" /> Təcili (ödənişli)</label>
         <label class="check-inline"><input id="pCredit" type="checkbox" /> Kredit / Barter</label>
         <div class="modal-actions form-full"><button class="btn btn-gold" type="submit" id="postSubmitBtn">Elanı dərc et</button></div>
       </form>
@@ -520,9 +520,10 @@
     ];
 
     const VIP_PACKAGES = [
-      { id: "vip7", title: "VIP 7 gün", days: 7, price: 5, badge: "vip" },
-      { id: "vip30", title: "VIP 30 gün", days: 30, price: 15, badge: "vip" },
-      { id: "urgent14", title: "Təcili + VIP 14 gün", days: 14, price: 12, badge: "both" }
+      { id: "urgent7", title: "Təcili 7 gün", days: 7, price: 4, grantVip: false, grantUrgent: true },
+      { id: "vip7", title: "VIP 7 gün", days: 7, price: 5, grantVip: true, grantUrgent: false },
+      { id: "urgent14", title: "Təcili + VIP 14 gün", days: 14, price: 12, grantVip: true, grantUrgent: true },
+      { id: "vip30", title: "VIP 30 gün", days: 30, price: 15, grantVip: true, grantUrgent: false }
     ];
     const PAY_METHODS = [
       { id: "m10", label: "m10 Hesabı", info: "m10 nömrə: +994 50 884 81 88 • Təsvirdə Elan ID yazın" },
@@ -873,7 +874,7 @@
         <div class="page-topbar">
           <button class="btn" onclick="closeListingPage(true)">← Elanlara qayıt</button>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="openPayModal(${item.id})">💎 VIP / Ödənişli et</button>
+            <button class="btn btn-gold" onclick="openPayModal(${item.id})">💎 VIP / Təcili et</button>
             <button class="btn" onclick="toggleFav(${item.id})">${isFav ? "★ Seçilmişdə" : "☆ Seçilmiş"}</button>
             <button class="btn" onclick="shareListing(${item.id})">Paylaş</button>
           </div>
@@ -888,7 +889,7 @@
 
           <div class="page-info">
             <div class="page-meta-top">
-              <span class="muted">Elan #${item.id} ${item.vip ? "• VIP" : ""}</span>
+              <span class="muted">Elan #${item.id} ${item.vip ? "• VIP" : ""} ${item.urgent ? "• TƏCİLİ" : ""}</span>
               <button type="button" class="mini-link active" onclick="copyText('#${item.id}', 'Elan ID kopyalandı')">ID kopyala</button>
             </div>
             <div class="page-price">${formatPrice(item)}</div>
@@ -1018,21 +1019,22 @@
     }
     function clearReports() { safeWrite(REPORTS_KEY, []); updateCounters(); openReportsModal(); }
 
-    /* Ödənişli VIP / Paket Sistemi */
-    function openPayModal(listingId) {
+    /* Ödənişli VIP / Təcili Paket Sistemi */
+    function openPayModal(listingId, preferredPkgId = null) {
       const listings = getListings();
       selectedOrderListingId = listingId || (listings[0] ? listings[0].id : null);
+      if (preferredPkgId && VIP_PACKAGES.some(p => p.id === preferredPkgId)) selectedPkgId = preferredPkgId;
       renderPayModal();
       document.getElementById("payModal").classList.add("open");
     }
     function renderPayModal() {
       const listings = getListings();
       const cfg = getPayCfg();
-      const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[0];
+      const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[1];
       const method = PAY_METHODS.find(m => m.id === selectedMethodId) || PAY_METHODS[0];
       const item = listings.find(x => x.id === Number(selectedOrderListingId)) || listings[0];
       const orders = getOrders();
-      const waMsg = item ? encodeURIComponent(`Salam, Altap VIP ödənişi etdim.\nElan: #${item.id} — ${item.title}\nPaket: ${pkg.title} (${pkg.price} AZN)\nÜsul: ${method.label}\nQəbzi əlavə edirəm.`) : "";
+      const waMsg = item ? encodeURIComponent(`Salam, Altap ödənişi etdim.\nElan: #${item.id} — ${item.title}\nPaket: ${pkg.title} (${pkg.price} AZN)\nÜsul: ${method.label}\nQəbzi əlavə edirəm.`) : "";
 
       let methodDetail = method.info;
       if (method.id === "m10") methodDetail = `m10 nömrəsi: <strong>${cfg.m10Phone}</strong> • Məbləğ: <strong>${pkg.price} AZN</strong> • Qeyd: Elan #${item ? item.id : ""}`;
@@ -1040,21 +1042,21 @@
 
       document.getElementById("payContent").innerHTML = `
         <div class="modal-head">
-          <h3>💎 VIP / Ödənişli Xidmətlər</h3>
+          <h3>💎 VIP / Təcili Ödənişli Xidmətlər</h3>
           <button class="btn" onclick="closeModal('payModal')">Bağla</button>
         </div>
-        <p class="muted" style="margin-bottom:8px;">Pul birbaşa sənin hesabına/kartına gəlir; ödəniş sorğusu yaradılır, qəbz WhatsApp-la göndərilir və Admin PIN ilə VIP aktivləşdirilir.</p>
+        <p class="muted" style="margin-bottom:8px;">VIP və Təcili statuslar ödənişdən sonra aktivləşir. Pul birbaşa sənin hesabına/kartına gəlir, qəbz WhatsApp-la göndərilir və Admin PIN ilə təsdiqlənir.</p>
 
         <label class="muted">Elanı seç</label>
         <select onchange="selectedOrderListingId=Number(this.value);renderPayModal();" style="margin-bottom:10px;">
-          ${listings.map(x => `<option value="${x.id}" ${item && x.id===item.id?"selected":""}>#${x.id} — ${x.title} ${x.vip?"(VIP)":""}</option>`).join("")}
+          ${listings.map(x => `<option value="${x.id}" ${item && x.id===item.id?"selected":""}>#${x.id} — ${x.title} ${x.vip?"(VIP)":""} ${x.urgent?"(TƏCİLİ)":""}</option>`).join("")}
         </select>
 
         <div class="pkg-grid">
           ${VIP_PACKAGES.map(p => `
             <button type="button" class="pkg-card ${p.id===pkg.id?"active":""}" onclick="selectedPkgId='${p.id}';renderPayModal();">
               <div><strong>${p.title}</strong></div>
-              <div class="muted">${p.days} gün irəli çəkilmə</div>
+              <div class="muted">${p.days} gün • ${p.grantVip && p.grantUrgent ? "VIP + Təcili" : p.grantUrgent ? "Təcili nişan" : "VIP nişan"}</div>
               <div class="pkg-price">${p.price} AZN</div>
             </button>
           `).join("")}
@@ -1094,7 +1096,7 @@
       const listings = getListings();
       const item = listings.find(x => x.id === Number(selectedOrderListingId));
       if (!item) { showToast("Elan seçin"); return; }
-      const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[0];
+      const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[1];
       const method = PAY_METHODS.find(m => m.id === selectedMethodId) || PAY_METHODS[0];
       const orders = getOrders();
       orders.unshift({
@@ -1122,19 +1124,20 @@
       const orders = getOrders();
       const ord = orders.find(o => o.id === orderId);
       if (!ord) return;
+      const pkg = VIP_PACKAGES.find(p => p.id === ord.pkgId) || { grantVip: true, grantUrgent: false };
       ord.status = "paid";
       saveOrders(orders);
       const list = getListings();
       const item = list.find(x => x.id === Number(ord.listingId));
       if (item) {
-        item.vip = true;
-        if (ord.pkgId === "urgent14") item.urgent = true;
+        if (pkg.grantVip) item.vip = true;
+        if (pkg.grantUrgent) item.urgent = true;
         saveListings(list);
       }
       renderPayModal();
       render();
       if (currentPageId && item && currentPageId === item.id) openListingPage(item.id, false);
-      showToast("Ödəniş təsdiqləndi, VIP aktivləşdi");
+      showToast("Ödəniş təsdiqləndi, paket aktivləşdi");
     }
 
     function openAdminModal() {
@@ -1224,22 +1227,26 @@
       const title = document.getElementById("pTitle").value.trim() || [specs.brand, specs.model, specs.deviceType].filter(Boolean).join(" ") || cat;
       const list = getListings();
       const wantsVip = document.getElementById("pVip").checked;
+      const wantsUrgent = document.getElementById("pUrgent").checked;
       const existingItem = editId ? list.find(x => x.id === editId) : null;
       const vipState = existingItem ? (existingItem.vip || (wantsVip && adminUnlocked)) : false;
+      const urgentState = existingItem ? (existingItem.urgent || (wantsUrgent && adminUnlocked)) : false;
       const payload = {
         title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value,
         price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0),
         phone: document.getElementById("pPhone").value.trim(), seller: document.getElementById("pSeller").value.trim() || "Satıcı",
         imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState,
-        urgent: document.getElementById("pUrgent").checked, credit: document.getElementById("pCredit").checked, specs
+        urgent: urgentState, credit: document.getElementById("pCredit").checked, specs
       };
       let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
       else { savedId = Date.now(); list.unshift({ id: savedId, views: 0, date: "İndi", ...payload }); }
       saveListings(list); uploadedImgs = []; renderPreview(); closeModal("postModal");
-      if (wantsVip && !vipState) {
-        showToast("Elan saxlandı — VIP üçün ödəniş pəncərəsi açıldı");
-        openPayModal(savedId);
+      const needsPayment = (wantsVip && !vipState) || (wantsUrgent && !urgentState);
+      if (needsPayment) {
+        const pkgId = wantsVip && wantsUrgent ? "urgent14" : wantsUrgent ? "urgent7" : "vip7";
+        showToast("Elan saxlandı — VIP/Təcili üçün ödəniş pəncərəsi açıldı");
+        openPayModal(savedId, pkgId);
       } else {
         showToast("Yadda saxlandı");
       }
