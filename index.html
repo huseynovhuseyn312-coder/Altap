@@ -855,7 +855,25 @@
       return normalizePhone(item.ownerPhone) === normalizePhone(user.phone);
     }
 
-    function getPayCfg() { return safeRead(PAYCFG_KEY, { ownerWa: "994508848188", m10Phone: "+994 50 884 81 88", cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn", pin: "", sbUrl: "", sbKey: "" }); }
+    const DEFAULT_SB_URL = "https://odyzcbqpqurgrmzmwrvg.supabase.co";
+    const DEFAULT_SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9keXpjYnFwcXVyZ3Jtem13cnZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NzQ5OTksImV4cCI6MjExMzQ1MDk5OX0.uqBW4f86pLe47yo9rmPjHCZGvkAPTusJG_KJyXFxh-w";
+
+    function getPayCfg() {
+      const cfg = safeRead(PAYCFG_KEY, {
+        ownerWa: "994508848188",
+        m10Phone: "+994 50 884 81 88",
+        cardNumber: "4169 7388 XXXX XXXX",
+        cardHolder: "Hüseynov Hüseyn",
+        pin: "",
+        sbUrl: DEFAULT_SB_URL,
+        sbKey: DEFAULT_SB_KEY
+      });
+      return {
+        ...cfg,
+        sbUrl: (cfg.sbUrl || DEFAULT_SB_URL).trim(),
+        sbKey: (cfg.sbKey || DEFAULT_SB_KEY).trim()
+      };
+    }
     function savePayCfg(cfg) { safeWrite(PAYCFG_KEY, cfg); }
     function hasSupabase() { const c = getPayCfg(); return !!(c.sbUrl && c.sbKey); }
     function sbHeaders() {
