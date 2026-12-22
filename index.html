@@ -394,7 +394,6 @@
     .specs-table td:first-child { color: var(--muted); width: 42%; }
     .modal-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
 
-    /* Tap.az üslubunda tam ekran Kabinetə giriş modalı */
     .modal-backdrop.auth-backdrop { padding: 0; background: #ffffff; z-index: 92; }
     .auth-sheet {
       width: 100%; height: 100%; max-width: none; max-height: none;
@@ -940,7 +939,7 @@
         const res = await fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/listings?select=*&order=id.desc`, { headers: sbHeaders() });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const rows = await res.json();
-        if (Array.isArray(rows) && rows.length) {
+        if (Array.isArray(rows)) {
           saveListings(rows.map(mapDbRowToListing));
           render();
           if (notify) showToast(`Bazadan ${rows.length} elan yeniləndi`);
@@ -1807,8 +1806,12 @@
       const item = getListings().find(x => x.id === id);
       if (!item || !canManageListing(item)) { showToast("Bu elanı yalnız sahibi silə bilər"); return; }
       if (!confirm("Elanı silmək istəyirsiniz?")) return;
+      const ok = await deleteListingSupabase(id);
+      if (!ok && hasSupabase()) {
+        showToast("Bazadan silinmədi (RLS/icazə yoxlayın)");
+        return;
+      }
       saveListings(getListings().filter(x => x.id !== id));
-      await deleteListingSupabase(id);
       closeListingPage(true); render(); showToast("Elan silindi");
     }
 
