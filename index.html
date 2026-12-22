@@ -823,7 +823,7 @@
     const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", USERS_KEY = "altap_users_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
     let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, adminUnlocked = false, currentLang = "az", activeMsgTab = "all";
-    let pendingOtpPhone = "";
+    let pendingOtpPhone = "", pendingOtpEmail = "";
 
     function safeRead(key, fb) { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fb; } catch { return fb; } }
     function safeWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
@@ -839,6 +839,7 @@
       if (d.startsWith("0")) return "+994" + d.slice(1);
       return "+994" + d;
     }
+    function normalizeEmail(e) { return String(e || "").trim().toLowerCase(); }
     function getSessionUser() { return safeRead(SESSION_KEY, null); }
     function getUsers() { return safeRead(USERS_KEY, {}); }
     function saveUsers(u) { safeWrite(USERS_KEY, u); }
@@ -848,7 +849,9 @@
     function canManageListing(item) {
       if (adminUnlocked) return true;
       const user = getSessionUser();
-      if (!user || !item.ownerPhone) return false;
+      if (!user) return false;
+      if (user.email && item.ownerEmail) return normalizeEmail(item.ownerEmail) === normalizeEmail(user.email);
+      if (!item.ownerPhone || !user.phone) return false;
       return normalizePhone(item.ownerPhone) === normalizePhone(user.phone);
     }
 
@@ -882,6 +885,7 @@
         date: r.date_label || "İndi",
         phone: r.phone || "",
         ownerPhone: r.owner_phone || r.phone || "",
+        ownerEmail: r.owner_email || "",
         imgs: Array.isArray(r.imgs) && r.imgs.length ? r.imgs : [FALLBACK_IMG],
         desc: r.desc_text || "",
         specs: r.specs && typeof r.specs === "object" ? r.specs : {}
@@ -904,6 +908,7 @@
         date_label: item.date || "İndi",
         phone: item.phone || "",
         owner_phone: normalizePhone(item.ownerPhone || item.phone || ""),
+        owner_email: normalizeEmail(item.ownerEmail || ""),
         imgs: item.imgs || [FALLBACK_IMG],
         desc_text: item.desc || "",
         specs: item.specs || {}
@@ -970,7 +975,10 @@
       const container = document.getElementById("cabinetContent");
       const user = getSessionUser();
       const allListings = getListings();
-      const myListings = user ? allListings.filter(x => normalizePhone(x.ownerPhone || x.phone) === normalizePhone(user.phone)) : [];
+      const myListings = user ? allListings.filter(x => {
+        if (user.email && x.ownerEmail) return normalizeEmail(x.ownerEmail) === normalizeEmail(user.email);
+        return user.phone && x.ownerPhone && normalizePhone(x.ownerPhone) === normalizePhone(user.phone);
+      }) : [];
       const paidTotal = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
 
       if (!user) {
@@ -983,43 +991,41 @@
             <span class="auth-spacer"></span>
           </div>
           <div class="auth-body">
-            <label class="auth-label" for="authPhone">Telefon nömrəsi</label>
+            <label class="auth-label" for="authEmail">E-poçt ünvanı</label>
             <div class="auth-phone-row">
-              <span class="auth-prefix">(0</span>
               <input
-                id="authPhone"
-                type="tel"
-                inputmode="numeric"
-                maxlength="12"
-                placeholder="50 884 81 88"
-                oninput="onAuthPhoneInput(this)"
+                id="authEmail"
+                type="email"
+                autocomplete="email"
+                placeholder="ad@mail.com"
+                oninput="onAuthEmailInput(this)"
               />
             </div>
 
-            <button id="sendSmsBtn" type="button" class="auth-submit" disabled onclick="handleSendSmsCode()">
-              SMS-kod göndərilsin
+            <button id="sendEmailOtpBtn" type="button" class="auth-submit" disabled onclick="handleSendEmailOtp()">
+              Təsdiq kodu göndərilsin
             </button>
 
             <div id="otpStep" class="auth-otp-row" hidden>
-              <label class="auth-label" for="otpCode">SMS-kod</label>
+              <label class="auth-label" for="otpCode">6 rəqəmli təsdiq kodu</label>
               <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
-              <button type="button" class="auth-submit" onclick="handleVerifySmsCode()">Təsdiqlə və daxil ol</button>
+              <button type="button" class="auth-submit" onclick="handleVerifyEmailOtp()">Təsdiqlə və daxil ol</button>
             </div>
 
             <div id="authStatus" class="auth-status"></div>
           </div>
         `;
         backdrop.classList.add("open");
-        setTimeout(() => document.getElementById("authPhone")?.focus(), 40);
+        setTimeout(() => document.getElementById("authEmail")?.focus(), 40);
       } else {
         backdrop.classList.remove("auth-backdrop");
         container.className = "modal";
         container.innerHTML = `
           <div class="modal-head"><h3>👤 ${user.name || "İstifadəçi"}</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
-          <p class="muted" style="margin-bottom:10px;">Nömrə: <strong>${user.phone}</strong> • Mənim elanlarım: <strong>${myListings.length}</strong> • Seçilmiş: <strong>${getFavs().length}</strong> • Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
+          <p class="muted" style="margin-bottom:10px;">Hesab: <strong>${user.email || user.phone}</strong> • Mənim elanlarım: <strong>${myListings.length}</strong> • Seçilmiş: <strong>${getFavs().length}</strong> • Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
           <div class="modal-actions">
             <button class="btn btn-gold" onclick="closeModal('cabinetModal');openNewListingPicker();">+ Yeni elan ver</button>
-            <button class="btn" onclick="closeModal('cabinetModal');filterBySeller('${user.phone.replace(/\D/g,"")}');">Mənim elanlarım</button>
+            <button class="btn" onclick="closeModal('cabinetModal');filterBySeller('${(user.phone || "").replace(/\D/g,"")}');">Mənim elanlarım</button>
             <button class="btn" onclick="closeModal('cabinetModal');setView('recent');">Son baxılanlar</button>
             <button class="btn" onclick="closeModal('cabinetModal');openCompareModal();">Müqayisə (${getCompare().length})</button>
             <button class="btn" onclick="closeModal('cabinetModal');openReportsModal();">Şikayətlər (${getReports().length})</button>
@@ -1029,6 +1035,85 @@
           </div>
         `;
         backdrop.classList.add("open");
+      }
+    }
+
+    function onAuthEmailInput(el) {
+      const email = normalizeEmail(el.value);
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const btn = document.getElementById("sendEmailOtpBtn");
+      if (btn) btn.disabled = !valid;
+    }
+
+    async function handleSendEmailOtp() {
+      const input = document.getElementById("authEmail");
+      const btn = document.getElementById("sendEmailOtpBtn");
+      const status = document.getElementById("authStatus");
+      if (!input || !btn) return;
+
+      const email = normalizeEmail(input.value);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast("Düzgün e-poçt yazın"); return; }
+
+      pendingOtpEmail = email;
+      btn.disabled = true;
+      btn.textContent = "Göndərilir...";
+      if (status) status.textContent = "";
+
+      try {
+        const res = await fetch(`${getEdgeFunctionsBase()}/send-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "E-poçt göndərilmədi");
+
+        document.getElementById("otpStep").hidden = false;
+        if (status) status.textContent = `${email} ünvanına 6 rəqəmli təsdiq kodu göndərildi.`;
+        document.getElementById("otpCode")?.focus();
+      } catch (err) {
+        if (status) status.textContent = "OTP servisi xətası: " + err.message;
+        btn.disabled = false;
+      } finally {
+        btn.textContent = "Təsdiq kodu göndərilsin";
+      }
+    }
+
+    async function handleVerifyEmailOtp() {
+      const codeInput = document.getElementById("otpCode");
+      const status = document.getElementById("authStatus");
+      if (!codeInput || !pendingOtpEmail) return;
+
+      const code = codeInput.value.trim();
+      if (code.length < 4) { showToast("Təsdiq kodunu daxil edin"); return; }
+
+      try {
+        const res = await fetch(`${getEdgeFunctionsBase()}/verify-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: pendingOtpEmail, code })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Kod səhvdir");
+
+        const key = data.email || pendingOtpEmail;
+        const users = getUsers();
+        const profile = {
+          email: key,
+          user_id: data.user_id || "",
+          phone: users[key]?.phone || "",
+          name: users[key]?.name || "İstifadəçi",
+          token: data.token || "",
+          updatedAt: new Date().toISOString()
+        };
+        users[key] = profile;
+        saveUsers(users);
+        safeWrite(SESSION_KEY, profile);
+        pendingOtpEmail = "";
+        showToast(`Kabinet açıldı: ${profile.email}`);
+        openCabinetModal();
+      } catch (err) {
+        if (status) status.textContent = "Təsdiq xətası: " + err.message;
       }
     }
 
@@ -1729,7 +1814,7 @@
       document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir"; document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
       document.querySelector("#postModal form").reset();
       if (presetCat && CATEGORIES.includes(presetCat)) document.getElementById("pCat").value = presetCat;
-      document.getElementById("pPhone").value = user.phone.replace(/\D/g, "");
+      document.getElementById("pPhone").value = (user.phone || "994508848188").replace(/\D/g, "");
       document.getElementById("pSeller").value = user.name || "Satıcı";
       document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
       uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
@@ -1763,9 +1848,10 @@
       const existingItem = editId ? list.find(x => x.id === editId) : null;
       if (existingItem && !canManageListing(existingItem)) { showToast("Sahiblik yoxlaması uğursuz oldu"); return; }
       const ownerPhone = existingItem ? (existingItem.ownerPhone || normalizePhone(existingItem.phone)) : normalizePhone(user?.phone || document.getElementById("pPhone").value);
+      const ownerEmail = existingItem ? (existingItem.ownerEmail || "") : normalizeEmail(user?.email || "");
       const vipState = existingItem ? (existingItem.vip || (wantsVip && adminUnlocked)) : false;
       const urgentState = existingItem ? (existingItem.urgent || (wantsUrgent && adminUnlocked)) : false;
-      const payload = { title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0), phone: document.getElementById("pPhone").value.trim(), ownerPhone, seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState, urgent: urgentState, credit: document.getElementById("pCredit").checked, specs };
+      const payload = { title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0), phone: document.getElementById("pPhone").value.trim(), ownerPhone, ownerEmail, seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState, urgent: urgentState, credit: document.getElementById("pCredit").checked, specs };
       let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
       else { savedId = Date.now(); list.unshift({ id: savedId, views: 0, date: "İndi", ...payload }); }
