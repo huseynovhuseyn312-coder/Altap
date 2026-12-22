@@ -251,7 +251,6 @@
     .mini-link.active, .mini-link:hover { color: var(--gold); }
     .fav-btn { background: transparent; border: none; color: var(--gold); font-size: 15px; cursor: pointer; }
 
-    /* Marka üzrə aktiv elanlar indeksi (yalnız sayı > 0 olanlar) */
     .brand-index-box {
       margin-top: 22px; background: var(--panel); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px;
@@ -500,6 +499,25 @@
     .method-btn { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; cursor: pointer; text-align: left; font-weight: 600; }
     .method-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
     .pay-details-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px; font-size: 12.5px; margin-bottom: 10px; }
+    .pay-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .pay-step {
+      background: #ffffff; border: 1px solid rgba(184,139,30,0.28);
+      border-radius: 10px; padding: 9px 10px; font-size: 12px;
+    }
+    .pay-step strong { color: var(--gold); display: block; margin-bottom: 2px; }
+    .pay-copy-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; background: #ffffff; border: 1px dashed var(--border);
+      border-radius: 9px; padding: 8px 10px; margin-top: 8px; font-size: 13px;
+    }
+    .pay-note {
+      margin-top: 8px; font-size: 11.8px; color: var(--muted);
+      background: rgba(38,153,97,0.08); border: 1px solid rgba(38,153,97,0.25);
+      border-radius: 9px; padding: 8px 10px;
+    }
     .order-row { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .status-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .status-pending { background: rgba(184,139,30,0.18); color: #8f670c; }
@@ -517,7 +535,7 @@
     }
     @media (max-width: 640px) {
       .filters.mobile-collapsed { display: none; }
-      .filter-row, .dynamic-filters, .form-grid, .similar-grid, .method-grid { grid-template-columns: 1fr; }
+      .filter-row, .dynamic-filters, .form-grid, .similar-grid, .method-grid, .pay-steps { grid-template-columns: 1fr; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
     }
   </style>
@@ -548,7 +566,6 @@
         <button class="btn" onclick="openCompareModal()">Müqayisə (<span id="cmpCount">0</span>)</button>
         <button class="btn" onclick="openReportsModal()">Şikayətlər (<span id="repCount">0</span>)</button>
         <button class="btn" onclick="openMessagesModal()">Mesajlar</button>
-        <button class="btn" onclick="openAdminModal()">Admin</button>
         <button class="btn" onclick="exportJson()">JSON</button>
         <label class="btn" style="cursor:pointer;">İdxal <input type="file" accept="application/json" style="display:none;" onchange="importJson(event)" /></label>
         <button class="btn btn-gold" onclick="openNewListingPicker()">+ Elan ver</button>
@@ -719,7 +736,6 @@
   <div class="modal-backdrop" id="compareModal" onclick="closeOnBackdrop(event, 'compareModal')"><div class="modal" id="compareContent"></div></div>
   <div class="modal-backdrop" id="reportsModal" onclick="closeOnBackdrop(event, 'reportsModal')"><div class="modal" id="reportsContent"></div></div>
   <div class="modal-backdrop" id="payModal" onclick="closeOnBackdrop(event, 'payModal')"><div class="modal" id="payContent"></div></div>
-  <div class="modal-backdrop" id="adminModal" onclick="closeOnBackdrop(event, 'adminModal')"><div class="modal" id="adminContent"></div></div>
   <div class="modal-backdrop" id="cabinetModal" onclick="closeOnBackdrop(event, 'cabinetModal')"><div id="cabinetContent" style="width:100%;"></div></div>
 
   <div class="modal-backdrop" id="postModal" onclick="closeOnBackdrop(event, 'postModal')">
@@ -791,7 +807,6 @@
       return map[cat] || `<svg width="40" height="40" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="14" height="14" rx="3" fill="#e86a17"/><rect x="24" y="6" width="14" height="14" rx="3" fill="#b88b1e"/><rect x="6" y="24" width="14" height="14" rx="3" fill="#e0b741"/><rect x="24" y="24" width="14" height="14" rx="3" fill="#151518"/></svg>`;
     }
 
-    // Şəkildəki (ilex.az) bütün markalar + avtomatik əlavə olunmuş populyar modellər
     const CAR_MODELS = {
       "Abarth": ["500", "595", "695", "124 Spider"],
       "ATV": ["150cc", "200cc", "250cc", "4x4"],
@@ -821,7 +836,7 @@
       "Freedom": ["EV", "Cargo"],
       "GAC": ["GS3", "GS4", "GS8", "Empow"],
       "GAZ": ["Gazelle Next", "Sobol", "24", "3110 (Volga)"],
-      "Geely": ["Coolray", "Atlas", "Emgrand", "Monjaro", " Tugella"],
+      "Geely": ["Coolray", "Atlas", "Emgrand", "Monjaro", "Tugella"],
       "General Auto": ["Model 1"],
       "GMC": ["Yukon", "Sierra", "Terrain"],
       "GWM (Great Wall)": ["Poer", "Wingle", "Tank 300", "Tank 500"],
@@ -961,7 +976,7 @@
     ];
     const PAY_METHODS = [
       { id: "m10", label: "m10 Hesabı", info: "m10 nömrə: +994 50 884 81 88 • Təsvirdə Elan ID yazın" },
-      { id: "card", label: "Kartdan Karta / P2P", info: "Bank kartı: Redaktə et (Admin) • Komissiyasız birbaşa köçürmə" },
+      { id: "card", label: "Kartdan Karta / P2P", info: "Bank kartı: 4169 7388 XXXX XXXX • Komissiyasız birbaşa köçürmə" },
       { id: "emanat", label: "eManat / Terminal", info: "Terminaldan ödəniş edib qəbzin şəklini WhatsApp-a göndərin" },
       { id: "gateway", label: "Onlayn Şlüz (Payriff / Kapital)", info: "Avtomatik kart ödənişi üçün backend webhook tələb edir (hazırda sorğu rejimi)" }
     ];
@@ -981,7 +996,7 @@
 
     const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", USERS_KEY = "altap_users_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
-    let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, adminUnlocked = false, currentLang = "az", activeMsgTab = "all";
+    let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, currentLang = "az", activeMsgTab = "all";
     let pendingOtpEmail = "";
 
     function safeRead(key, fb) { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fb; } catch { return fb; } }
@@ -1006,7 +1021,6 @@
     function saveMessages(m) { safeWrite(MESSAGES_KEY, m); }
 
     function canManageListing(item) {
-      if (adminUnlocked) return true;
       const user = getSessionUser();
       if (!user) return false;
       if (user.email && item.ownerEmail) return normalizeEmail(item.ownerEmail) === normalizeEmail(user.email);
@@ -1021,11 +1035,10 @@
       const cfg = safeRead(PAYCFG_KEY, {
         ownerWa: "994508848188", m10Phone: "+994 50 884 81 88",
         cardNumber: "4169 7388 XXXX XXXX", cardHolder: "Hüseynov Hüseyn",
-        pin: "", sbUrl: DEFAULT_SB_URL, sbKey: DEFAULT_SB_KEY
+        sbUrl: DEFAULT_SB_URL, sbKey: DEFAULT_SB_KEY
       });
       return { ...cfg, sbUrl: (cfg.sbUrl || DEFAULT_SB_URL).trim(), sbKey: (cfg.sbKey || DEFAULT_SB_KEY).trim() };
     }
-    function savePayCfg(cfg) { safeWrite(PAYCFG_KEY, cfg); }
     function hasSupabase() { const c = getPayCfg(); return !!(c.sbUrl && c.sbKey); }
     function sbHeaders() {
       const c = getPayCfg();
@@ -1255,7 +1268,6 @@
               <button type="button" class="btn" onclick="closeModal('cabinetModal');setView('recent');">Son baxılanlar</button>
               <button type="button" class="btn" onclick="closeModal('cabinetModal');openCompareModal();">Müqayisə (${getCompare().length})</button>
               <button type="button" class="btn" onclick="closeModal('cabinetModal');openReportsModal();">Şikayətlər (${getReports().length})</button>
-              <button type="button" class="btn" onclick="closeModal('cabinetModal');openAdminModal();">Admin / Supabase</button>
               <button type="button" class="btn" onclick="closeModal('cabinetModal');toggleMobileFilters();">Filtrlər</button>
               <button type="button" class="btn btn-danger" onclick="logoutCabinet()">Çıxış</button>
             </div>
@@ -1657,7 +1669,7 @@
       else if (sort === "vip") scored.sort((a,b) => Number(b.item.vip) - Number(a.item.vip) || b.score - a.score);
       else if (sort === "new") scored.sort((a,b) => b.item.id - a.item.id);
       else if (sort === "views") scored.sort((a,b) => (b.item.views||0) - (a.item.views||0));
-      else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - b.item.price);
+      else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - a.item.price);
       else if (sort === "priceDesc") scored.sort((a,b) => b.item.price - a.item.price);
 
       document.getElementById("resultCount").textContent = `${scored.length} elan`;
@@ -1792,44 +1804,102 @@
     function openPayModal(listingId, preferredPkgId = null) { const listings = getListings(); selectedOrderListingId = listingId || (listings[0] ? listings[0].id : null); if (preferredPkgId && VIP_PACKAGES.some(p => p.id === preferredPkgId)) selectedPkgId = preferredPkgId; renderPayModal(); document.getElementById("payModal").classList.add("open"); }
     function renderPayModal() {
       const listings = getListings(), cfg = getPayCfg(), pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[1], method = PAY_METHODS.find(m => m.id === selectedMethodId) || PAY_METHODS[0], item = listings.find(x => x.id === Number(selectedOrderListingId)) || listings[0], orders = getOrders();
-      const waMsg = item ? encodeURIComponent(`Salam, Altap ödənişi etdim.\nElan: #${item.id} — ${item.title}\nPaket: ${pkg.title} (${pkg.price} AZN)\nÜsul: ${method.label}`) : "";
-      let methodDetail = method.info;
-      if (method.id === "m10") methodDetail = `m10 nömrəsi: <strong>${cfg.m10Phone}</strong> • Məbləğ: <strong>${pkg.price} AZN</strong>`;
-      if (method.id === "card") methodDetail = `Kart: <strong>${cfg.cardNumber}</strong> (${cfg.cardHolder}) • Məbləğ: <strong>${pkg.price} AZN</strong>`;
-      document.getElementById("payContent").innerHTML = `<div class="modal-head"><h3>💎 VIP / Təcili Ödənişli Xidmətlər</h3><button class="btn" onclick="closeModal('payModal')">Bağla</button></div><select onchange="selectedOrderListingId=Number(this.value);renderPayModal();" style="margin-bottom:10px;">${listings.map(x => `<option value="${x.id}" ${item && x.id===item.id?"selected":""}>#${x.id} — ${x.title}</option>`).join("")}</select><div class="pkg-grid">${VIP_PACKAGES.map(p => `<button type="button" class="pkg-card ${p.id===pkg.id?"active":""}" onclick="selectedPkgId='${p.id}';renderPayModal();"><div><strong>${p.title}</strong></div><div class="muted">${p.days} gün</div><div class="pkg-price">${p.price} AZN</div></button>`).join("")}</div><div class="method-grid">${PAY_METHODS.map(m => `<button type="button" class="method-btn ${m.id===method.id?"active":""}" onclick="selectedMethodId='${m.id}';renderPayModal();">${m.label}</button>`).join("")}</div><div class="pay-details-box"><div>${methodDetail}</div><div class="modal-actions" style="margin-top:8px;"><button type="button" class="btn btn-gold" onclick="createPayOrder()">Ödəniş sorğusu yarat</button>${item ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${cfg.ownerWa}?text=${waMsg}">💬 Qəbzi WhatsApp-a at</a>` : ""}</div></div><h4 style="color:var(--gold);margin:12px 0 6px;">Ödəniş sorğuları (${orders.length})</h4>${orders.length ? orders.map(o => `<div class="order-row"><div><strong>#${o.id} • Elan #${o.listingId}</strong> — ${o.pkgTitle} (<strong>${o.amount} AZN</strong>)<div class="muted">${o.methodLabel} • ${o.date}</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="status-pill ${o.status==="paid"?"status-paid":"status-pending"}">${o.status==="paid"?"Təsdiqləndi":"Gözləyir"}</span>${o.status!=="paid" ? `<button type="button" class="btn btn-ok" onclick="approveOrder('${o.id}')">Admin Təsdiq</button>` : ""}</div></div>`).join("") : `<p class="muted">Hələ ödəniş sorğusu yoxdur.</p>`}`;
+      const waMsg = item ? encodeURIComponent(`Salam, Altap.az üçün ödəniş etdim.\nElan: #${item.id} — ${item.title}\nPaket: ${pkg.title} (${pkg.price} AZN)\nÜsul: ${method.label}`) : "";
+
+      let copyValue = cfg.m10Phone;
+      let methodTitle = "m10 ilə sürətli köçürmə";
+      let methodDesc = `Ödəniş zamanı qeyd hissəsinə <strong>#${item ? item.id : ""}</strong> yazın.`;
+
+      if (method.id === "card") {
+        copyValue = cfg.cardNumber;
+        methodTitle = `Kartdan karta (${cfg.cardHolder})`;
+        methodDesc = "Komissiyasız birbaşa köçürmə edin və qəbzi göndərin.";
+      } else if (method.id === "emanat") {
+        copyValue = cfg.m10Phone;
+        methodTitle = "eManat / Ödəniş terminalı";
+        methodDesc = "Terminaldan ödəniş edib qəbzin şəklini WhatsApp-a göndərin.";
+      } else if (method.id === "gateway") {
+        copyValue = cfg.m10Phone;
+        methodTitle = "Onlayn ödəniş (müvəqqəti əl ilə)";
+        methodDesc = "Avtomatik kart şlüzü hələ qoşulmayıb; ödənişi m10/kart ilə edib qəbzi göndərin.";
+      }
+
+      document.getElementById("payContent").innerHTML = `
+        <div class="modal-head">
+          <h3>💎 Elanı önə çək (VIP / Təcili)</h3>
+          <button class="btn" onclick="closeModal('payModal')">✕</button>
+        </div>
+
+        <div class="pay-steps">
+          <div class="pay-step"><strong>1. Paket seç</strong>Elanını və müddəti seç</div>
+          <div class="pay-step"><strong>2. Köçür</strong>Məbləği m10 və ya karta göndər</div>
+          <div class="pay-step"><strong>3. Qəbzi at</strong>WhatsApp-a yaz, aktivləşsin</div>
+        </div>
+
+        <label class="muted" style="display:block;margin-bottom:4px;">Hansı elan önə çəkilsin?</label>
+        <select onchange="selectedOrderListingId=Number(this.value);renderPayModal();" style="margin-bottom:10px;">
+          ${listings.map(x => `<option value="${x.id}" ${item && x.id===item.id?"selected":""}>#${x.id} — ${x.title}</option>`).join("")}
+        </select>
+
+        <div class="pkg-grid">
+          ${VIP_PACKAGES.map(p => `
+            <button type="button" class="pkg-card ${p.id===pkg.id?"active":""}" onclick="selectedPkgId='${p.id}';renderPayModal();">
+              <div><strong>${p.title}</strong></div>
+              <div class="muted">${p.days} gün ön sıralarda</div>
+              <div class="pkg-price">${p.price} AZN</div>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="method-grid">
+          ${PAY_METHODS.map(m => `
+            <button type="button" class="method-btn ${m.id===method.id?"active":""}" onclick="selectedMethodId='${m.id}';renderPayModal();">
+              ${m.label}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="pay-details-box">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong>${methodTitle}</strong>
+            <span style="color:var(--gold);font-weight:800;">Ödəniləcək: ${pkg.price} AZN</span>
+          </div>
+          <div class="pay-copy-row">
+            <span>${copyValue}</span>
+            <button type="button" class="btn" onclick="copyText('${copyValue.replace(/'/g,"")}', 'Rekvizit kopyalandı')">Kopyala</button>
+          </div>
+          <div class="muted" style="margin-top:7px;">${methodDesc}</div>
+          <div class="modal-actions" style="margin-top:10px;">
+            <button type="button" class="btn btn-gold" onclick="createPayOrder()">1) Sorğu yarat</button>
+            ${item ? `<a class="btn btn-ok" target="_blank" rel="noopener" href="https://wa.me/${cfg.ownerWa}?text=${waMsg}">2) Qəbzi WhatsApp-a göndər</a>` : ""}
+          </div>
+          <div class="pay-note">
+            ⏱️ Qəbz göndərildikdən sonra ödəniş yoxlanılır və elan <strong>VIP / Təcili</strong> statusuna keçir.
+          </div>
+        </div>
+
+        <h4 style="color:var(--gold);margin:12px 0 6px;">Sizin sorğularınız (${orders.length})</h4>
+        ${orders.length
+          ? orders.map(o => `
+              <div class="order-row">
+                <div>
+                  <strong>#${o.id} • Elan #${o.listingId}</strong> — ${o.pkgTitle} (<strong>${o.amount} AZN</strong>)
+                  <div class="muted">${o.methodLabel} • ${o.date}</div>
+                </div>
+                <span class="status-pill ${o.status==="paid"?"status-paid":"status-pending"}">
+                  ${o.status==="paid"?"Aktivləşdi":"Yoxlanılır"}
+                </span>
+              </div>
+            `).join("")
+          : `<p class="muted">Hələ ödəniş sorğunuz yoxdur.</p>`
+        }
+      `;
     }
     function createPayOrder() {
       const item = getListings().find(x => x.id === Number(selectedOrderListingId)); if (!item) { showToast("Elan seçin"); return; }
       const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[1], method = PAY_METHODS.find(m => m.id === selectedMethodId) || PAY_METHODS[0], orders = getOrders();
       const ord = { id: "PAY-" + String(Date.now()).slice(-5), listingId: item.id, pkgId: pkg.id, pkgTitle: pkg.title, amount: pkg.price, methodId: method.id, methodLabel: method.label, status: "pending", date: new Date().toLocaleString("az-AZ") };
       orders.unshift(ord); saveOrders(orders); syncOrderSupabase(ord); renderPayModal(); showToast("Sorğu yaradıldı");
-    }
-    function verifyAdminPinPrompt(cfg) {
-      if (adminUnlocked) return true;
-      if (!cfg.pin) { showToast("Admin PIN təyin edilməyib"); return false; }
-      const pin = prompt("Admin PIN kodunu daxil edin:"); if (pin !== cfg.pin) { showToast("PIN yanlışdır"); return false; }
-      adminUnlocked = true; return true;
-    }
-    function approveOrder(orderId) {
-      const cfg = getPayCfg(); if (!verifyAdminPinPrompt(cfg)) return;
-      const orders = getOrders(), ord = orders.find(o => o.id === orderId); if (!ord) return;
-      const pkg = VIP_PACKAGES.find(p => p.id === ord.pkgId) || { grantVip: true, grantUrgent: false };
-      ord.status = "paid"; saveOrders(orders); syncOrderSupabase(ord);
-      const list = getListings(), item = list.find(x => x.id === Number(ord.listingId));
-      if (item) { if (pkg.grantVip) item.vip = true; if (pkg.grantUrgent) item.urgent = true; saveListings(list); upsertListingSupabase(item); }
-      renderPayModal(); render(); showToast("Ödəniş təsdiqləndi");
-    }
-
-    function openAdminModal() {
-      const cfg = getPayCfg(); if (!verifyAdminPinPrompt(cfg)) return;
-      const totalPaid = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
-      document.getElementById("adminContent").innerHTML = `<div class="modal-head"><h3>⚙️ Admin, Rekvizitlər & Supabase</h3><button class="btn" onclick="closeModal('adminModal')">Bağla</button></div><p class="muted" style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${totalPaid} AZN</strong></p><form onsubmit="saveAdminCfg(event)" class="form-grid"><div><label class="muted">WhatsApp qəbul nömrəsi</label><input id="cfgWa" value="${cfg.ownerWa}" required /></div><div><label class="muted">m10 nömrəsi</label><input id="cfgM10" value="${cfg.m10Phone}" required /></div><div><label class="muted">Kart nömrəsi</label><input id="cfgCard" value="${cfg.cardNumber}" required /></div><div><label class="muted">Kart sahibi</label><input id="cfgHolder" value="${cfg.cardHolder}" required /></div><div><label class="muted">Yeni Admin PIN</label><input id="cfgPin" value="${cfg.pin || ""}" required /></div><div><label class="muted">Supabase URL</label><input id="cfgSbUrl" value="${cfg.sbUrl||""}" /></div><div class="form-full"><label class="muted">Supabase Anon Key</label><input id="cfgSbKey" value="${cfg.sbKey||""}" /></div><div class="modal-actions form-full"><button class="btn btn-gold" type="submit">Saxla</button><button class="btn" type="button" onclick="syncFromSupabase(true)">İndi sinxronla</button></div></form>`;
-      document.getElementById("adminModal").classList.add("open");
-    }
-    function saveAdminCfg(ev) {
-      ev.preventDefault(); const prev = getPayCfg(), newPin = document.getElementById("cfgPin").value.trim(); if (!newPin) { showToast("Admin PIN boş ola bilməz"); return; }
-      savePayCfg({ ownerWa: document.getElementById("cfgWa").value.replace(/\D/g, "") || "994508848188", m10Phone: document.getElementById("cfgM10").value.trim(), cardNumber: document.getElementById("cfgCard").value.trim(), cardHolder: document.getElementById("cfgHolder").value.trim(), pin: newPin, sbUrl: document.getElementById("cfgSbUrl").value.trim() || prev.sbUrl || DEFAULT_SB_URL, sbKey: document.getElementById("cfgSbKey").value.trim() });
-      closeModal("adminModal"); showToast("Parametrlər yeniləndi"); syncFromSupabase(false);
     }
 
     async function deleteListing(id) {
@@ -1872,7 +1942,7 @@
 
     async function saveListing(ev) {
       ev.preventDefault();
-      const user = getSessionUser(); if (!user && !adminUnlocked) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
+      const user = getSessionUser(); if (!user) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
       const editId = Number(document.getElementById("editId").value || 0), cat = document.getElementById("pCat").value, specs = {};
       document.querySelectorAll("#postSpecsWrap [data-spec]").forEach(el => {
         if (el.dataset.spec === "model" && el.value === "__custom__") {
@@ -1890,8 +1960,8 @@
       if (existingItem && !canManageListing(existingItem)) { showToast("Sahiblik yoxlaması uğursuz oldu"); return; }
       const ownerPhone = existingItem ? (existingItem.ownerPhone || normalizePhone(existingItem.phone)) : normalizePhone(user?.phone || document.getElementById("pPhone").value);
       const ownerEmail = existingItem ? (existingItem.ownerEmail || "") : normalizeEmail(user?.email || "");
-      const vipState = existingItem ? (existingItem.vip || (wantsVip && adminUnlocked)) : false;
-      const urgentState = existingItem ? (existingItem.urgent || (wantsUrgent && adminUnlocked)) : false;
+      const vipState = existingItem ? !!existingItem.vip : false;
+      const urgentState = existingItem ? !!existingItem.urgent : false;
       const payload = { title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0), phone: document.getElementById("pPhone").value.trim(), ownerPhone, ownerEmail, seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState, urgent: urgentState, credit: document.getElementById("pCredit").checked, specs };
       let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
