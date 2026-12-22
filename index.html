@@ -482,6 +482,120 @@
     }
     .auth-status { margin-top: 12px; font-size: 13.5px; color: #374151; }
 
+    /* --- Kabinet (ilex.az mobil & komputer görünüşü) --- */
+    .cab-shell {
+      width: 100%; max-width: 100%; min-height: 100vh; max-height: 100vh; overflow-y: auto;
+      background: #f8f9fb; border: none; border-radius: 0; padding: 0;
+      display: flex; flex-direction: column;
+    }
+    .cab-topbar {
+      position: sticky; top: 0; z-index: 5;
+      background: #ffffff; border-bottom: 1px solid #eceef2;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .cab-brand {
+      font-size: 20px; font-weight: 900; letter-spacing: 0.4px;
+      background: linear-gradient(135deg, #8f670c 0%, #e0b741 55%, #9c7212 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .cab-top-actions { display: flex; align-items: center; gap: 8px; }
+    .cab-wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 18px 14px 40px; }
+    .cab-profile-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .cab-avatar-row { display: flex; align-items: center; gap: 12px; }
+    .cab-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--gold-soft); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; border: 1px solid var(--border);
+    }
+    .cab-title { font-size: 20px; font-weight: 800; color: #111827; line-height: 1.2; }
+    .cab-sub { font-size: 13px; color: #6b7280; margin-top: 2px; }
+    .cab-post-btn {
+      background: #16a34a; color: #ffffff; border: none;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .cab-stats {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .cab-stat-card {
+      background: #ffffff; border: 1px solid #eceef2; border-radius: 14px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .cab-stat-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; color: #6b7280; letter-spacing: 0.4px;
+    }
+    .cab-stat-val { font-size: 24px; font-weight: 900; color: #111827; }
+    .cab-quick-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;
+    }
+    .cab-quick-card {
+      background: #ffffff; border: 1px solid #eceef2; border-radius: 14px;
+      padding: 14px; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .cab-quick-card:hover { border-color: var(--gold); }
+    .cab-quick-left { display: flex; align-items: center; gap: 12px; }
+    .cab-quick-ico {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--gold-soft);
+      color: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .cab-quick-title { font-size: 14.5px; font-weight: 700; color: #111827; }
+    .cab-quick-sub { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .cab-banner {
+      width: 100%; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; text-align: left;
+    }
+    .cab-empty {
+      background: #ffffff; border: 1px solid #eceef2; border-radius: 16px;
+      padding: 32px 18px; text-align: center; margin-bottom: 20px;
+    }
+    .cab-empty h4 { font-size: 17px; color: #111827; margin: 10px 0 6px; }
+    .cab-empty p { font-size: 13.5px; color: #6b7280; margin-bottom: 16px; }
+    .cab-empty-btn {
+      background: linear-gradient(135deg, #ff6a1a, #e84b10); color: #fff;
+      border: none; border-radius: 10px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+    .cab-tools {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px;
+    }
+    .cab-footer-box {
+      background: #ffffff; border-top: 1px solid #eceef2; padding: 20px 14px 32px;
+    }
+    .cab-footer-inner { max-width: 980px; margin: 0 auto; }
+    .cab-brand-index {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 14px;
+      margin: 12px 0 20px; font-size: 13px;
+    }
+    .cab-brand-link {
+      background: transparent; border: none; color: #374151; text-align: left;
+      cursor: pointer; padding: 2px 0; font-size: 13px;
+    }
+    .cab-brand-link:hover { color: var(--gold); text-decoration: underline; }
+    .cab-foot-links {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; padding-top: 14px;
+      border-top: 1px solid #eceef2; margin-bottom: 14px;
+    }
+    .cab-foot-links button {
+      background: transparent; border: none; color: #4b5563; font-size: 13px; cursor: pointer;
+    }
+    .cab-foot-links button:hover { color: var(--gold); }
+    .cab-copy-bar {
+      background: #b88b1e; color: #ffffff; text-align: center;
+      padding: 12px 14px; font-size: 12px; border-radius: 10px; margin-top: 10px;
+    }
+    @media (max-width: 780px) {
+      .cab-stats { grid-template-columns: repeat(2, 1fr); }
+      .cab-quick-grid { grid-template-columns: 1fr; }
+      .cab-brand-index { grid-template-columns: repeat(2, 1fr); }
+    }
+
     .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0 12px; }
     .pkg-card {
       background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
@@ -1192,20 +1306,104 @@
         backdrop.classList.add("open");
         setTimeout(() => document.getElementById("authEmail")?.focus(), 40);
       } else {
-        backdrop.classList.remove("auth-backdrop");
-        container.className = "modal";
+        backdrop.classList.add("auth-backdrop");
+        container.className = "modal cab-shell";
+        const totalViews = myListings.reduce((s, x) => s + Number(x.views || 0), 0);
+        const initial = (user.name || user.email || "U").trim().charAt(0).toUpperCase();
+        const brandCounts = CAR_BRANDS.map(b => ({
+          name: b,
+          count: allListings.filter(x => x.specs && x.specs.brand === b).length
+        }));
         container.innerHTML = `
-          <div class="modal-head"><h3>👤 ${user.name || "İstifadəçi"}</h3><button class="btn" onclick="closeModal('cabinetModal')">Bağla</button></div>
-          <p class="muted" style="margin-bottom:10px;">Hesab: <strong>${user.email || user.phone}</strong> • Mənim elanlarım: <strong>${myListings.length}</strong> • Seçilmiş: <strong>${getFavs().length}</strong> • Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
-          <div class="modal-actions">
-            <button class="btn btn-gold" onclick="closeModal('cabinetModal');openNewListingPicker();">+ Yeni elan ver</button>
-            <button class="btn" onclick="closeModal('cabinetModal');filterBySeller('${(user.phone || "").replace(/\D/g,"")}');">Mənim elanlarım</button>
-            <button class="btn" onclick="closeModal('cabinetModal');setView('recent');">Son baxılanlar</button>
-            <button class="btn" onclick="closeModal('cabinetModal');openCompareModal();">Müqayisə (${getCompare().length})</button>
-            <button class="btn" onclick="closeModal('cabinetModal');openReportsModal();">Şikayətlər (${getReports().length})</button>
-            <button class="btn" onclick="closeModal('cabinetModal');openAdminModal();">Admin / Supabase</button>
-            <button class="btn" onclick="closeModal('cabinetModal');toggleMobileFilters();">Filtrlər</button>
-            <button class="btn btn-danger" onclick="logoutCabinet()">Çıxış</button>
+          <div class="cab-topbar">
+            <span class="cab-brand">altap.az</span>
+            <div class="cab-top-actions">
+              <button type="button" class="btn" onclick="closeModal('cabinetModal');openNewListingPicker();">+ Yerləşdir</button>
+              <button type="button" class="auth-close" aria-label="Bağla" onclick="closeModal('cabinetModal')">✕</button>
+            </div>
+          </div>
+
+          <div class="cab-wrap">
+            <div class="cab-profile-head">
+              <div class="cab-avatar-row">
+                <div class="cab-avatar">${initial}</div>
+                <div>
+                  <div class="cab-title">Kabinet</div>
+                  <div class="cab-sub">${user.email || user.phone || "Altap istifadəçisi"} • Fərdi</div>
+                </div>
+              </div>
+              <button type="button" class="cab-post-btn" onclick="closeModal('cabinetModal');openNewListingPicker();">+ Elan yerləşdir</button>
+            </div>
+
+            <div class="cab-stats">
+              <div class="cab-stat-card"><div class="cab-stat-top"><span>AKTİV</span><span>✓</span></div><div class="cab-stat-val">${myListings.length}</div></div>
+              <div class="cab-stat-card"><div class="cab-stat-top"><span>GÖZLƏMƏDƏ</span><span>◷</span></div><div class="cab-stat-val">0</div></div>
+              <div class="cab-stat-card"><div class="cab-stat-top"><span>SATILIB</span><span>🛍</span></div><div class="cab-stat-val">0</div></div>
+              <div class="cab-stat-card"><div class="cab-stat-top"><span>BAXIŞ</span><span>👁</span></div><div class="cab-stat-val">${totalViews}</div></div>
+              <div class="cab-stat-card"><div class="cab-stat-top"><span>SEÇİLMİŞLƏR</span><span>♡</span></div><div class="cab-stat-val">${getFavs().length}</div></div>
+            </div>
+
+            <div class="cab-quick-grid">
+              <button type="button" class="cab-quick-card" onclick="closeModal('cabinetModal');filterBySeller('${(user.phone || "").replace(/\D/g,"")}');">
+                <span class="cab-quick-left"><span class="cab-quick-ico">📋</span><span><div class="cab-quick-title">Elanlarım</div><div class="cab-quick-sub">${myListings.length} elan</div></span></span>
+                <span style="color:#9ca3af;font-size:18px;">›</span>
+              </button>
+              <button type="button" class="cab-quick-card" onclick="closeModal('cabinetModal');setView('fav');">
+                <span class="cab-quick-left"><span class="cab-quick-ico">♡</span><span><div class="cab-quick-title">Seçilmişlər</div><div class="cab-quick-sub">${getFavs().length} elan</div></span></span>
+                <span style="color:#9ca3af;font-size:18px;">›</span>
+              </button>
+              <button type="button" class="cab-quick-card" onclick="showToast('Profil: ${user.email || user.phone}')">
+                <span class="cab-quick-left"><span class="cab-quick-ico">👤</span><span><div class="cab-quick-title">Profil</div><div class="cab-quick-sub">${user.email || user.phone}</div></span></span>
+                <span style="color:#9ca3af;font-size:18px;">›</span>
+              </button>
+            </div>
+
+            <button type="button" class="cab-banner" onclick="closeModal('cabinetModal');openInfoPage('business');">
+              <span class="cab-quick-left"><span class="cab-quick-ico">🏪</span><span><div class="cab-quick-title">Mağaza / Biznes kimi qeydiyyatdan keç</div><div class="cab-quick-sub">Rəsmi mağaza hesabı açın, limitsiz elan və VIP bonusları əldə edin</div></span></span>
+              <span style="color:#9ca3af;font-size:18px;">›</span>
+            </button>
+
+            ${myListings.length === 0 ? `
+              <div class="cab-empty">
+                <div style="font-size:38px;opacity:0.45;">📦</div>
+                <h4>Hələ elanınız yoxdur</h4>
+                <p>İlk elanınızı yerləşdirin və satışa başlayın</p>
+                <button type="button" class="cab-empty-btn" onclick="closeModal('cabinetModal');openNewListingPicker();">+ İlk elanınızı yerləşdirin</button>
+              </div>
+            ` : `
+              <div class="cab-empty" style="text-align:left;padding:16px;">
+                <h4 style="margin-top:0;">Sizin elanlarınız (${myListings.length})</h4>
+                <p style="margin-bottom:10px;">Təsdiqlənmiş dövriyyə: <strong>${paidTotal} AZN</strong></p>
+                <button type="button" class="btn btn-gold" onclick="closeModal('cabinetModal');filterBySeller('${(user.phone || "").replace(/\D/g,"")}');">Elanlarıma bax</button>
+              </div>
+            `}
+
+            <div class="cab-tools">
+              <button type="button" class="btn" onclick="closeModal('cabinetModal');setView('recent');">Son baxılanlar</button>
+              <button type="button" class="btn" onclick="closeModal('cabinetModal');openCompareModal();">Müqayisə (${getCompare().length})</button>
+              <button type="button" class="btn" onclick="closeModal('cabinetModal');openReportsModal();">Şikayətlər (${getReports().length})</button>
+              <button type="button" class="btn" onclick="closeModal('cabinetModal');openAdminModal();">Admin / Supabase</button>
+              <button type="button" class="btn" onclick="closeModal('cabinetModal');toggleMobileFilters();">Filtrlər</button>
+              <button type="button" class="btn btn-danger" onclick="logoutCabinet()">Çıxış</button>
+            </div>
+          </div>
+
+          <div class="cab-footer-box">
+            <div class="cab-footer-inner">
+              <div style="font-size:12px;font-weight:700;color:#6b7280;letter-spacing:0.5px;">MARKA ÜZRƏ AVTOMOBİLLƏR</div>
+              <div class="cab-brand-index">
+                ${brandCounts.map(b => `<button type="button" class="cab-brand-link" onclick="closeModal('cabinetModal');applyQuery('${b.name}');">${b.name} <span style="color:#9ca3af;">(${b.count})</span></button>`).join("")}
+              </div>
+              <div class="cab-foot-links">
+                <button type="button" onclick="closeModal('cabinetModal');openInfoPage('rules');">Qaydalar</button>
+                <button type="button" onclick="closeModal('cabinetModal');openInfoPage('privacy');">Məxfilik siyasəti</button>
+                <button type="button" onclick="closeModal('cabinetModal');openInfoPage('help');">Yardım</button>
+                <button type="button" onclick="closeModal('cabinetModal');openInfoPage('about');">Haqqımızda</button>
+                <button type="button" onclick="closeModal('cabinetModal');openInfoPage('ads');">Reklam yerləşdirin</button>
+              </div>
+              <div class="muted">Əlaqə: <strong>+994 50 884 81 88</strong> • <strong>info@altap.az</strong></div>
+              <div class="cab-copy-bar">© 2026 Altap.az • Bütün hüquqlar qorunur. Saytın administrasiyası yerləşdirilmiş elanların məzmununa görə məsuliyyət daşımır.</div>
+            </div>
           </div>
         `;
         backdrop.classList.add("open");
