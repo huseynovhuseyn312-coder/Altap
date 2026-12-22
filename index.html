@@ -322,6 +322,54 @@
     .sticky-contact-bar.open { display: flex; }
     .sticky-contact-bar .btn { flex: 1; max-width: 240px; padding: 10px 12px; font-size: 13.5px; }
 
+    /* --- Məlumat səhifəsi (tap.az üslubunda) --- */
+    .info-full-page {
+      display: none; max-width: 1180px; margin: 0 auto; padding: 18px 14px 104px;
+    }
+    .info-full-page.open { display: block; }
+    .info-layout {
+      display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: start;
+    }
+    .info-sidebar {
+      border-right: 1px solid rgba(0,0,0,0.08); padding-right: 14px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .info-side-title {
+      font-size: 12px; color: var(--muted); padding: 6px 10px 8px;
+      border-bottom: 1px solid rgba(0,0,0,0.07); margin-bottom: 4px;
+    }
+    .info-side-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text); font-size: 14.5px; padding: 9px 12px; border-radius: 8px;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .info-side-btn:hover { background: var(--panel); color: var(--gold); }
+    .info-side-btn.active {
+      background: var(--panel-2); font-weight: 700; color: var(--text);
+    }
+    .info-side-btn.active::after { content: "›"; font-size: 18px; color: var(--muted); }
+    .info-article h1 { font-size: 26px; margin-bottom: 14px; color: var(--text); }
+    .info-article h3 { font-size: 19px; margin: 22px 0 8px; color: var(--text); }
+    .info-article p { font-size: 15px; line-height: 1.65; color: #2a2a30; margin-bottom: 12px; }
+    .info-footer-links {
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.08);
+      display: flex; flex-wrap: wrap; gap: 14px 22px; font-size: 13.5px; color: var(--muted);
+    }
+    .info-footer-links button {
+      background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 13.5px;
+    }
+    .info-footer-links button:hover { color: var(--gold); text-decoration: underline; }
+    @media (max-width: 780px) {
+      .info-layout { grid-template-columns: 1fr; gap: 16px; }
+      .info-sidebar {
+        border-right: none; border-bottom: 1px solid rgba(0,0,0,0.08);
+        padding-right: 0; padding-bottom: 12px; flex-direction: row; overflow-x: auto;
+      }
+      .info-side-title { display: none; }
+      .info-side-btn { white-space: nowrap; flex-shrink: 0; }
+      .info-side-btn.active::after { display: none; }
+    }
+
     .lightbox {
       position: fixed; inset: 0; z-index: 90; background: rgba(255,255,255,0.96);
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -489,7 +537,7 @@
         <button type="button" class="menu-btn" aria-label="Menyu" onclick="openDrawer()">☰</button>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;">
-        <a class="logo" href="#top" onclick="closeListingPage(true)">Altap</a>
+        <a class="logo" href="#top" onclick="closeListingPage(true);closeInfoPage();">Altap</a>
         <div class="search-box" id="searchBox">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
@@ -595,6 +643,28 @@
 
   <section class="listing-page" id="listingPage" aria-label="Elan səhifəsi">
     <div id="listingPageContent"></div>
+  </section>
+
+  <section class="info-full-page" id="infoFullPage" aria-label="Məlumat səhifəsi">
+    <div style="margin-bottom:14px;">
+      <button type="button" class="btn" onclick="closeInfoPage()">← Ana səhifəyə qayıt</button>
+    </div>
+    <div class="info-layout">
+      <aside class="info-sidebar" id="infoSidebar"></aside>
+      <article class="info-article" id="infoArticle"></article>
+    </div>
+    <div class="info-footer-links">
+      <button type="button" onclick="openInfoPage('help')">Yardım</button>
+      <button type="button" onclick="openInfoPage('about')">Layihə haqqında</button>
+      <button type="button" onclick="openInfoPage('rules')">Qaydalar</button>
+      <button type="button" onclick="openInfoPage('terms')">İstifadəçi razılaşması</button>
+      <button type="button" onclick="openInfoPage('privacy')">Məxfilik siyasəti</button>
+      <button type="button" onclick="openInfoPage('paid')">Ödənişli xidmətlər</button>
+    </div>
+    <div class="muted" style="margin-top:14px;font-size:12px;">
+      © 2026 Altap.az • Əlaqə: +994 50 884 81 88 • info@altap.az<br />
+      Saytın Administrasiyası yerləşdirilmiş elanların məzmununa görə məsuliyyət daşımır.
+    </div>
   </section>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
@@ -810,14 +880,101 @@
     ];
 
     const INFO_PAGES = {
-      shops: { title: "Mağazalar", body: `<p><strong>Altap Mağazalar</strong> bölməsində rəsmi satıcılar, avtosalonlar, əmlak agentlikləri və texnologiya mağazaları öz bütün elanlarını bir səhifədə toplaya bilər.</p><p style="margin-top:8px;" class="muted">Mağaza hesabı açmaq üçün WhatsApp ilə əlaqə saxlayın: <strong>+994 50 884 81 88</strong></p>` },
-      help: { title: "Yardım", body: `<p>• <strong>Elan necə verilir?</strong> Yuxarı sağdakı "+" və ya aşağıdakı "+ YENİ ELAN" düyməsinə klikləyin.</p><p style="margin-top:6px;">• <strong>VIP və Təcili nədir?</strong> Ödənişli xidmətlərdir; elanınızı ön sıralara çıxarır.</p>` },
-      about: { title: "Layihə haqqında", body: `<p><strong>Altap.az</strong> — Bakı, Biləsuvar və Azərbaycanın bütün bölgələrini əhatə edən müasir alqı-satqı və elanlar platformasıdır.</p>` },
-      terms: { title: "İstifadəçi razılaşması", body: `<p>Platformada yerləşdirilən elanların düzgünlüyünə və qanunvericiliyə uyğunluğuna satıcı cavabdehdir.</p>` },
-      privacy: { title: "Məxfilik siyasəti", body: `<p>Elan verərkən qeyd etdiyiniz əlaqə nömrəsi yalnız alıcıların sizinlə əlaqə saxlaması üçün göstərilir.</p>` },
-      ads: { title: "Reklam yerləşdirin", body: `<p><strong>Altap.az</strong>-da brendinizi, mağazanızı və ya məhsulunuzu VIP və Təcili paketlərlə tanıdın. Əlaqə: <strong>+994 50 884 81 88</strong></p>` },
-      business: { title: "Altap Biznes", body: `<p><strong>Biznes</strong> paketi ilə rəsmi mağaza səhifəsi, limitsiz elan yerləşdirmə və aylıq VIP bonusları əldə edin.</p>` }
+      help: {
+        menu: "Top 10 sual / Yardım",
+        title: "Yardım",
+        body: `
+          <p><strong>Elan necə verilir?</strong> Yuxarı sağdakı "+" və ya aşağıdakı "+ YENİ ELAN" düyməsinə klikləyib kateqoriyanı seçin, şəkilləri və məlumatları doldurun.</p>
+          <p><strong>Elanı necə silmək və ya redaktə etmək olar?</strong> Şəxsi kabinetinizdən daxil olub öz elanınızın səhifəsində "Redaktə" və ya "Sil" düyməsini basın.</p>
+          <p><strong>VIP və Təcili xidmətləri nədir?</strong> Elanınızın axtarış nəticələrində və ana səhifədə ön sıralarda görünməsini təmin edən ödənişli xidmətlərdir.</p>
+        `
+      },
+      terms: {
+        menu: "İstifadəçi razılaşması",
+        title: "İstifadəçi razılaşması",
+        body: `
+          <p>Bu razılaşma <strong>Altap.az</strong> platformasından istifadə şərtlərini müəyyən edir. Saytdan istifadə etməklə siz bu şərtləri qəbul etmiş sayılırsınız.</p>
+          <h3>Ümumi müddəalar</h3>
+          <p>Platformada yerləşdirilən elanların məzmununa, qiymətinə və şəkillərinin düzgünlüyünə yalnız elanı yerləşdirən istifadəçi cavabdehdir.</p>
+          <h3>Qadağan olunan məzmun</h3>
+          <p>Qanunvericiliklə qadağan edilmiş məhsulların, saxta və ya aldadıcı elanların yerləşdirilməsi qəti qadağandır. Administrasiya belə elanları xəbərdarlıq etmədən silmək hüququna malikdir.</p>
+          <h3>Təhlükəsizlik</h3>
+          <p>Malı canlı görmədən və yoxlamadan əvvəlcədən beh və ya pul göndərməyin.</p>
+        `
+      },
+      rules: {
+        menu: "Qaydalar",
+        title: "Elan yerləşdirmə qaydaları",
+        body: `
+          <p>• Hər bir elan yalnız bir məhsul və ya xidmətə aid olmalıdır.</p>
+          <p>• Elan başlığı və təsviri aydın, qısa və məhsula uyğun yazılmalıdır.</p>
+          <p>• Eyni elanın təkrar yerləşdirilməsi qadağandır.</p>
+          <p>• Real olmayan qiymət yazmaq və başqa saytların reklam linklərini qeyd etmək olmaz.</p>
+        `
+      },
+      paid: {
+        menu: "Ödənişli xidmətlər",
+        title: "Ödənişli xidmətlər",
+        body: `
+          <p>Elanınızın daha tez satılması üçün <strong>VIP</strong> və <strong>Təcili</strong> xidmətlərindən istifadə edə bilərsiniz:</p>
+          <p>• <strong>Təcili 7 gün:</strong> 4 AZN — elanda qırmızı "TƏCİLİ" nişanı.</p>
+          <p>• <strong>VIP 7 gün:</strong> 5 AZN — elan ön sıralarda və qızılı "VIP" nişanı ilə görünür.</p>
+          <p>• <strong>Təcili + VIP 14 gün:</strong> 12 AZN.</p>
+          <p>• <strong>VIP 30 gün:</strong> 15 AZN.</p>
+          <p>Ödəniş sorğusu yaratmaq üçün istənilən elanın səhifəsində <strong>"VIP / Təcili et"</strong> düyməsinə klikləyin.</p>
+        `
+      },
+      privacy: {
+        menu: "Məxfilik siyasəti",
+        title: "Məxfilik siyasəti",
+        body: `
+          <p><strong>Altap.az</strong> istifadəçilərinin şəxsi məlumatlarının məxfiliyinə hörmətlə yanaşır.</p>
+          <h3>Toplanan məlumatlar</h3>
+          <p>Elan yerləşdirərkən daxil etdiyiniz ad, telefon nömrəsi, e-poçt ünvanı (kabinetə giriş üçün) və elan məlumatları sistemdə saxlanılır.</p>
+          <h3>Məlumatların istifadəsi</h3>
+          <p>Telefon nömrəniz yalnız alıcıların sizinlə əlaqə saxlaması üçün elanda göstərilir. E-poçt ünvanınız isə şəxsi kabinetə təhlükəsiz giriş (OTP kod) üçün istifadə olunur. Məlumatlarınız üçüncü tərəflərə satılmır.</p>
+        `
+      },
+      about: {
+        menu: "Haqqımızda",
+        title: "Layihə haqqında",
+        body: `
+          <p><strong>Altap.az</strong> layihəsi Azərbaycanda özəl elanlar üçün universal və rahat meydança təşkil etmək məqsədi ilə yaradılıb.</p>
+          <p>Hər bir kəs saytdan istifadə etməklə geyim və mebeldən tutmuş elektronika, əmlak və avtomobilədək hər şey ala və sata bilər.</p>
+          <p>Altap.az-a əsasən ayrı-ayrı fərdlər elan yerləşdirir, lakin sayt şirkət və fərdi sahibkarlar üçün də əlverişlidir.</p>
+          <h3>Administrasiya</h3>
+          <p>Layihə üzrə sual, təklif və əməkdaşlıq üçün bizimlə əlaqə saxlaya bilərsiniz:<br />
+          Telefon / WhatsApp: <strong>+994 50 884 81 88</strong><br />
+          E-poçt: <strong>info@altap.az</strong></p>
+        `
+      },
+      shops: {
+        menu: "Mağazalar",
+        title: "Mağazalar",
+        body: `
+          <p><strong>Altap Mağazalar</strong> bölməsində rəsmi satıcılar, avtosalonlar, əmlak agentlikləri və texnologiya mağazaları öz bütün elanlarını bir səhifədə toplaya bilər.</p>
+          <p>Mağaza hesabı açmaq üçün WhatsApp ilə əlaqə saxlayın: <strong>+994 50 884 81 88</strong></p>
+        `
+      },
+      ads: {
+        menu: "Reklam yerləşdirin",
+        title: "Reklam yerləşdirin",
+        body: `
+          <p><strong>Altap.az</strong>-da brendinizi, mağazanızı və ya məhsulunuzu banner reklamları, VIP və Təcili paketlərlə tanıdın.</p>
+          <p>Əlaqə: <strong>+994 50 884 81 88</strong> • <strong>info@altap.az</strong></p>
+        `
+      },
+      business: {
+        menu: "Biznes",
+        title: "Altap Biznes",
+        body: `
+          <p><strong>Biznes</strong> paketi ilə rəsmi mağaza səhifəsi, limitsiz elan yerləşdirmə və aylıq VIP bonusları əldə edin.</p>
+          <p>Qoşulmaq üçün: <strong>+994 50 884 81 88</strong></p>
+        `
+      }
     };
+
+    const INFO_SIDE_ORDER = ["help", "terms", "paid", "rules", "privacy", "about", "shops", "ads", "business"];
 
     const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", USERS_KEY = "altap_users_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
@@ -1134,89 +1291,6 @@
       }
     }
 
-    function onAuthPhoneInput(el) {
-      let digits = el.value.replace(/\D/g, "");
-      if (digits.startsWith("0")) digits = digits.slice(1);
-      if (digits.startsWith("994")) digits = digits.slice(3);
-      digits = digits.slice(0, 9);
-      const formatted = digits.replace(/(\d{2})(\d{3})(\d{0,2})(\d{0,2})/, (_, a, b, c, d) =>
-        [a, b, c, d].filter(Boolean).join(" ")
-      );
-      el.value = formatted;
-      const btn = document.getElementById("sendSmsBtn");
-      if (btn) btn.disabled = digits.length < 9;
-    }
-
-    async function handleSendSmsCode() {
-      const input = document.getElementById("authPhone");
-      const btn = document.getElementById("sendSmsBtn");
-      const status = document.getElementById("authStatus");
-      if (!input || !btn) return;
-
-      let digits = input.value.replace(/\D/g, "");
-      if (digits.startsWith("0")) digits = digits.slice(1);
-      if (digits.length < 9) { showToast("Düzgün mobil nömrə yazın"); return; }
-
-      pendingOtpPhone = "+994" + digits;
-      btn.disabled = true;
-      btn.textContent = "Göndərilir...";
-      if (status) status.textContent = "";
-
-      try {
-        const res = await fetch(`${getEdgeFunctionsBase()}/send-otp`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phone: pendingOtpPhone })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || "SMS göndərilmədi");
-
-        document.getElementById("otpStep").hidden = false;
-        if (status) status.textContent = `${pendingOtpPhone} nömrəsinə SMS-kod göndərildi.`;
-        document.getElementById("otpCode")?.focus();
-      } catch (err) {
-        if (status) status.textContent = "OTP servisi hələ aktiv deyil: " + err.message;
-        btn.disabled = false;
-      } finally {
-        btn.textContent = "SMS-kod göndərilsin";
-      }
-    }
-
-    async function handleVerifySmsCode() {
-      const codeInput = document.getElementById("otpCode");
-      const status = document.getElementById("authStatus");
-      if (!codeInput || !pendingOtpPhone) return;
-
-      const code = codeInput.value.trim();
-      if (code.length < 4) { showToast("SMS-kodu daxil edin"); return; }
-
-      try {
-        const res = await fetch(`${getEdgeFunctionsBase()}/verify-otp`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phone: pendingOtpPhone, code })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || "Kod səhvdir");
-
-        const users = getUsers();
-        const profile = {
-          phone: pendingOtpPhone,
-          name: users[pendingOtpPhone]?.name || "İstifadəçi",
-          token: data.token || "",
-          updatedAt: new Date().toISOString()
-        };
-        users[pendingOtpPhone] = profile;
-        saveUsers(users);
-        safeWrite(SESSION_KEY, profile);
-        pendingOtpPhone = "";
-        showToast(`Kabinet açıldı: ${profile.phone}`);
-        openCabinetModal();
-      } catch (err) {
-        if (status) status.textContent = "Təsdiq xətası: " + err.message;
-      }
-    }
-
     function logoutCabinet() { localStorage.removeItem(SESSION_KEY); showToast("Kabinetdən çıxış edildi"); openCabinetModal(); }
 
     function openMessagesModal() { activeMsgTab = "all"; renderMessagesModal(); document.getElementById("messagesModal").classList.add("open"); }
@@ -1256,12 +1330,30 @@
     function openDrawer() { document.getElementById("drawerBackdrop").classList.add("open"); }
     function closeDrawer() { document.getElementById("drawerBackdrop").classList.remove("open"); }
     function closeDrawerOnBackdrop(ev) { if (ev.target.id === "drawerBackdrop") closeDrawer(); }
+
     function openInfoPage(key) {
       closeDrawer();
-      const info = INFO_PAGES[key]; if (!info) return;
-      document.getElementById("infoContent").innerHTML = `<div class="modal-head"><h3>${info.title}</h3><button class="btn" onclick="closeModal('infoModal')">Bağla</button></div><div style="line-height:1.55;">${info.body}</div><div class="modal-actions"><a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/994508848188">💬 WhatsApp ilə yaz</a></div>`;
-      document.getElementById("infoModal").classList.add("open");
+      closeListingPage(false);
+      const info = INFO_PAGES[key] || INFO_PAGES.about;
+      document.getElementById("mainFeed").style.display = "none";
+      document.getElementById("mobileNav").style.display = "none";
+      document.getElementById("infoSidebar").innerHTML =
+        `<div class="info-side-title">Bölmə</div>` +
+        INFO_SIDE_ORDER.map(k =>
+          `<button type="button" class="info-side-btn ${k === key ? "active" : ""}" onclick="openInfoPage('${k}')">${INFO_PAGES[k].menu}</button>`
+        ).join("");
+      document.getElementById("infoArticle").innerHTML = `<h1>${info.title}</h1>${info.body}`;
+      document.getElementById("infoFullPage").classList.add("open");
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
+
+    function closeInfoPage() {
+      document.getElementById("infoFullPage").classList.remove("open");
+      document.getElementById("mainFeed").style.display = "";
+      document.getElementById("mobileNav").style.display = "";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
     function toggleLang() {
       currentLang = currentLang === "az" ? "ru" : "az";
       document.getElementById("langToggleBtn").textContent = currentLang === "az" ? "🌐 Русский язык" : "🌐 Azərbaycan dili";
@@ -1471,6 +1563,7 @@
     }
 
     function setView(v) {
+      closeInfoPage();
       closeListingPage(false); activeView = v;
       document.getElementById("listTitle").textContent = v === "fav" ? "Seçilmiş elanlar" : v === "recent" ? "Son baxılanlar" : "Elanlar";
       document.getElementById("mAll").classList.toggle("active", v === "all");
@@ -1566,6 +1659,7 @@
     }
 
     function openListingPage(id, countView = true) {
+      closeInfoPage();
       const list = getListings(), idx = list.findIndex(x => x.id === id); if (idx === -1) return;
       if (countView) { list[idx].views = (list[idx].views || 0) + 1; saveListings(list); pushRecent(id); }
       currentPageId = id;
