@@ -323,6 +323,10 @@
     .page-info { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .page-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .page-price { font-size: 24px; font-weight: 900; color: var(--gold); margin: 2px 0 6px; }
+    .page-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 8px; }
+    .page-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .page-badge-vip { background: var(--gold); color: #ffffff; }
+    .page-badge-urgent { background: #e05252; color: #ffffff; }
     .seller-card {
       margin-top: 12px; background: var(--panel-2); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -1742,6 +1746,10 @@
           <div class="page-info">
             <div class="page-meta-top"><span class="muted">Elan #${item.id} ${item.vip ? "• VIP" : ""} ${item.urgent ? "• TƏCİLİ" : ""}</span><button type="button" class="mini-link active" onclick="copyText('#${item.id}', 'Elan ID kopyalandı')">ID kopyala</button></div>
             <div class="page-price">${formatPrice(item)}</div>
+            <div class="page-badges">
+              ${item.vip ? `<span class="page-badge page-badge-vip">VIP</span>` : ""}
+              ${item.urgent ? `<span class="page-badge page-badge-urgent">TƏCİLİ</span>` : ""}
+            </div>
             <h1 style="font-size:19px;margin-bottom:6px;">${item.title}</h1>
             <p class="muted">${item.cat} • ${item.city} • ${item.date} • 👁 ${item.views||0} baxış${item.credit?" • Kredit/Barter":""}</p>
             ${specRows ? `<table class="specs-table">${specRows}</table>` : ""}
