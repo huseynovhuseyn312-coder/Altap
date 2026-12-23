@@ -293,16 +293,44 @@
     .cat-pick-title { font-size: 15px; font-weight: 600; color: var(--text); }
     .cat-pick-arrow { font-size: 20px; color: var(--muted); font-weight: 700; }
 
-    .msg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 12px; }
+    /* TAP.AZ ÜSLUBUNDA MESAJLAR */
+    .msg-shell {
+      position: fixed; inset: 0; z-index: 94;
+      width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      background: #ffffff; border: none; border-radius: 0; padding: 0;
+      display: flex; flex-direction: column;
+    }
+    .msg-topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: #ffffff; border-bottom: 1px solid #eceef2;
+      padding: 12px 14px;
+      display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px;
+    }
+    .msg-topbar-title { text-align: center; font-size: 18px; font-weight: 700; color: #111827; }
+    .msg-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      margin: 12px 14px 0; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden;
+      background: #ffffff;
+    }
     .msg-tab {
-      padding: 9px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--panel-2); font-weight: 700; cursor: pointer; text-align: center;
+      padding: 10px 8px; border: none; border-right: 1px solid #e5e7eb;
+      background: #ffffff; color: #374151; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-align: center; border-radius: 0;
     }
-    .msg-tab.active { background: linear-gradient(135deg, #ff6a1a, #e84b10); color: #fff; border-color: transparent; }
+    .msg-tab:last-child { border-right: none; }
+    .msg-tab.active { background: #ff5a1f; color: #ffffff; }
+    .msg-wrap {
+      flex: 1; display: flex; flex-direction: column;
+      max-width: 780px; width: 100%; margin: 0 auto; padding: 14px 14px 96px;
+    }
     .empty-msg-box {
-      background: #ffffff; border: 1px dashed rgba(0,0,0,0.16); border-radius: 14px;
-      padding: 28px 16px; text-align: center; margin-bottom: 14px;
+      flex: 1; min-height: 56vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px 16px;
     }
+    .empty-msg-box h4 { font-size: 19px; font-weight: 700; color: #374151; margin-bottom: 8px; }
+    .empty-msg-box p { font-size: 14px; color: #6b7280; max-width: 280px; line-height: 1.45; }
 
     /* TAP.AZ ÜSLUBUNDA SƏLİQƏLİ ELAN SƏHİFƏSİ */
     .listing-page { display: none; max-width: 980px; margin: 0 auto; padding: 0 0 104px; background: #f4f5f7; min-height: 100vh; }
@@ -424,22 +452,23 @@
     .compare-table th { color: var(--gold); background: var(--panel-2); }
 
     .mobile-nav {
-      display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: rgba(255,255,255,0.99); border-top: 1px solid var(--border);
+      display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 96;
+      background: rgba(255,255,255,0.99); border-top: 1px solid #e5e7eb;
       padding: 6px 8px; grid-template-columns: repeat(5, 1fr); gap: 4px;
       box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
     }
     .m-btn {
-      background: transparent; border: none; color: var(--muted);
+      background: transparent; border: none; color: #6b7280;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-size: 10.5px; font-weight: 700; padding: 5px 2px; border-radius: 10px; cursor: pointer;
       gap: 2px;
     }
-    .m-btn.active { color: var(--gold); background: var(--gold-soft); }
+    .m-btn.active { color: #ff5a1f; background: rgba(255, 90, 31, 0.1); }
     .m-btn.m-gold {
       background: linear-gradient(135deg, #ff6a1a, #e84b10);
-      color: #ffffff; font-weight: 800; border-radius: 14px;
-      transform: translateY(-6px);
+      color: #ffffff; font-weight: 800; border-radius: 999px;
+      width: 46px; height: 46px; justify-self: center; align-self: center;
+      transform: translateY(-8px);
       box-shadow: 0 6px 16px rgba(232, 75, 16, 0.32);
     }
 
@@ -454,6 +483,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 85; }
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop.msg-backdrop { padding: 0; background: #ffffff; z-index: 93; }
     .modal { width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; padding: 16px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -563,7 +593,7 @@
     .status-pending { background: rgba(184,139,30,0.18); color: #8f670c; }
     .status-paid { background: rgba(38,153,97,0.16); color: #197347; }
 
-    .toast { position: fixed; right: 14px; bottom: 84px; z-index: 95; background: var(--panel); border: 1px solid var(--gold); color: var(--text); padding: 9px 13px; border-radius: 10px; display: none; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+    .toast { position: fixed; right: 14px; bottom: 84px; z-index: 97; background: var(--panel); border: 1px solid var(--gold); color: var(--text); padding: 9px 13px; border-radius: 10px; display: none; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
     .toast.show { display: block; }
 
     @media (max-width: 980px) {
@@ -736,7 +766,7 @@
   <nav class="mobile-nav" id="mobileNav">
     <button type="button" class="m-btn active" id="mAll" onclick="setView('all')"><span>🏠</span><span>ƏSAS</span></button>
     <button type="button" class="m-btn" id="mFav" onclick="setView('fav')"><span>🤍</span><span>SEÇİLMİŞ (<span id="favCountMobile">0</span>)</span></button>
-    <button type="button" class="m-btn m-gold" onclick="openNewListingPicker()"><span style="font-size:18px;line-height:1;">+</span><span>YENİ ELAN</span></button>
+    <button type="button" class="m-btn m-gold" onclick="openNewListingPicker()"><span style="font-size:24px;line-height:1;">+</span></button>
     <button type="button" class="m-btn" id="mMsg" onclick="openMessagesModal()"><span>💬</span><span>MESAJLAR</span></button>
     <button type="button" class="m-btn" id="mCabinet" onclick="openCabinetModal()"><span>👤</span><span>KABİNET</span></button>
   </nav>
@@ -754,21 +784,19 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="messagesModal" onclick="closeOnBackdrop(event, 'messagesModal')">
-    <div class="modal" style="max-width:680px;">
-      <div class="modal-head">
-        <h3>Mesajlar</h3>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-gold" onclick="closeModal('messagesModal');openPayModal(null);">💎 VIP / Təcili</button>
-          <button class="btn" onclick="closeModal('messagesModal')">✕</button>
-        </div>
+  <div class="modal-backdrop msg-backdrop" id="messagesModal" onclick="closeOnBackdrop(event, 'messagesModal')">
+    <div class="msg-shell">
+      <div class="msg-topbar">
+        <button type="button" class="menu-btn" aria-label="Menyu" onclick="closeModal('messagesModal');openDrawer();">☰</button>
+        <div class="msg-topbar-title">Mesajlar</div>
+        <span></span>
       </div>
       <div class="msg-tabs">
         <button type="button" class="msg-tab active" data-mtab="all" onclick="switchMsgTab('all')">Hamısı</button>
         <button type="button" class="msg-tab" data-mtab="buy" onclick="switchMsgTab('buy')">Alış</button>
         <button type="button" class="msg-tab" data-mtab="sell" onclick="switchMsgTab('sell')">Satış</button>
       </div>
-      <div id="messagesBody"></div>
+      <div class="msg-wrap" id="messagesBody"></div>
     </div>
   </div>
 
@@ -1190,7 +1218,16 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function setActiveBottomTab(tab) {
+      document.getElementById("mAll")?.classList.toggle("active", tab === "all");
+      document.getElementById("mFav")?.classList.toggle("active", tab === "fav");
+      document.getElementById("mMsg")?.classList.toggle("active", tab === "msg");
+      document.getElementById("mCabinet")?.classList.toggle("active", tab === "cab");
+    }
+
     function openCabinetModal() {
+      closeModal("messagesModal");
+      setActiveBottomTab("cab");
       const backdrop = document.getElementById("cabinetModal");
       const container = document.getElementById("cabinetContent");
       const user = getSessionUser();
@@ -1379,17 +1416,30 @@
     }
     function logoutCabinet() { localStorage.removeItem(SESSION_KEY); showToast("Kabinetdən çıxış edildi"); openCabinetModal(); }
 
-    function openMessagesModal() { activeMsgTab = "all"; renderMessagesModal(); document.getElementById("messagesModal").classList.add("open"); }
-    function switchMsgTab(tab) { activeMsgTab = tab; document.querySelectorAll("#messagesModal .msg-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab)); renderMessagesModal(); }
+    function openMessagesModal() {
+      closeModal("cabinetModal");
+      setActiveBottomTab("msg");
+      activeMsgTab = "all";
+      document.querySelectorAll("#messagesModal .msg-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === "all"));
+      renderMessagesModal();
+      document.getElementById("messagesModal").classList.add("open");
+      document.getElementById("mobileNav").style.display = "grid";
+    }
+    function switchMsgTab(tab) {
+      activeMsgTab = tab;
+      document.querySelectorAll("#messagesModal .msg-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab));
+      renderMessagesModal();
+    }
     function renderMessagesModal() {
       const msgs = getMessages().filter(m => activeMsgTab === "all" ? true : m.type === activeMsgTab);
       const body = document.getElementById("messagesBody");
       body.innerHTML = !msgs.length
-        ? `<div class="empty-msg-box"><h4 style="font-size:16px;margin-bottom:6px;">Sizin hələ ki mesajınız yoxdur</h4><p class="muted">Satıcı və alıcılarla birbaşa saytda ünsiyyətdə olun</p></div>`
+        ? `<div class="empty-msg-box"><h4>Sizin hələ ki mesajınız yoxdur</h4><p>Satıcı və alıcılarla birbaşa saytda ünsiyyətdə olun</p></div>`
         : msgs.map(m => `<div class="order-row"><div><strong>${m.title || "Elan"}</strong> <span class="muted">(${m.type === "sell" ? "Satış" : "Alış"})</span><div style="margin-top:3px;">${m.text}</div><div class="muted">${m.date}</div></div></div>`).join("");
     }
 
     function openNewListingPicker() {
+      closeModal("messagesModal");
       if (!getSessionUser()) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
       document.getElementById("newCatSearch").value = "";
       renderNewCatPicker();
@@ -1651,10 +1701,10 @@
     }
 
     function setView(v) {
+      closeModal("messagesModal"); closeModal("cabinetModal");
       closeInfoPage(); closeListingPage(false); activeView = v;
+      setActiveBottomTab(v === "fav" ? "fav" : "all");
       document.getElementById("listTitle").textContent = v === "fav" ? "Seçilmiş elanlar" : v === "recent" ? "Son baxılanlar" : "Elanlar";
-      document.getElementById("mAll").classList.toggle("active", v === "all");
-      document.getElementById("mFav").classList.toggle("active", v === "fav");
       render();
     }
     function clearFilters() {
@@ -2003,7 +2053,13 @@
       document.getElementById("pImgs").value = imgs.filter(u => !String(u).startsWith("data:image/")).join(", ");
       renderPreview(); renderPostSpecs(item.specs || {}); document.getElementById("postModal").classList.add("open");
     }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); if (id === "cabinetModal") document.getElementById("mobileNav").style.display = ""; }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "cabinetModal" || id === "messagesModal") {
+        document.getElementById("mobileNav").style.display = "grid";
+        setActiveBottomTab(activeView === "fav" ? "fav" : "all");
+      }
+    }
     function closeOnBackdrop(ev, id) { if (ev.target.id === id) closeModal(id); }
 
     async function saveListing(ev) {
