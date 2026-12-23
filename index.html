@@ -304,48 +304,83 @@
       padding: 28px 16px; text-align: center; margin-bottom: 14px;
     }
 
-    .listing-page { display: none; max-width: 1140px; margin: 0 auto; padding: 10px 14px 104px; }
+    /* TAP.AZ ÜSLUBUNDA SƏLİQƏLİ ELAN SƏHİFƏSİ */
+    .listing-page { display: none; max-width: 980px; margin: 0 auto; padding: 0 0 104px; background: #f4f5f7; min-height: 100vh; }
     .listing-page.open { display: block; }
     .page-topbar {
       position: sticky; top: 0; z-index: 35;
-      background: rgba(255, 255, 255, 0.98); border-bottom: 1px solid var(--border);
-      padding: 9px 14px; margin: -10px -14px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #ffffff; border-bottom: 1px solid #eceef2;
+      padding: 10px 14px;
+      display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px;
     }
-    .page-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
-    .hero-gallery { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .hero-main { width: 100%; aspect-ratio: 16 / 10; max-height: 460px; object-fit: cover; display: block; background: var(--panel-2); cursor: zoom-in; }
+    .icon-nav-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid #e5e7eb;
+      background: #ffffff; color: #111827; font-size: 20px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .page-topbar-brand { text-align: center; font-size: 20px; font-weight: 900; color: var(--gold); text-decoration: none; }
+    .page-topbar-actions { display: flex; align-items: center; gap: 6px; }
+    .page-breadcrumb {
+      background: #ffffff; padding: 8px 14px; font-size: 12.5px; color: var(--muted);
+      border-bottom: 1px solid #eceef2; white-space: nowrap; overflow-x: auto;
+    }
+    .page-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; padding: 12px; align-items: start; }
+    .hero-gallery { position: relative; background: #ffffff; border: 1px solid #eceef2; border-radius: 14px; overflow: hidden; }
+    .hero-main { width: 100%; aspect-ratio: 4 / 3; max-height: 460px; object-fit: cover; display: block; background: var(--panel-2); cursor: zoom-in; }
+    .hero-badges-left {
+      position: absolute; left: 12px; bottom: 12px;
+      display: flex; gap: 6px; align-items: center;
+    }
+    .hero-pill-vip {
+      width: 30px; height: 30px; border-radius: 50%; background: #ffffff; color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+    }
+    .hero-pill-urgent {
+      width: 30px; height: 30px; border-radius: 50%; background: #e05252; color: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+    }
     .photo-counter {
-      position: absolute; right: 10px; bottom: 68px;
-      background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border);
-      color: var(--text); font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      position: absolute; right: 12px; bottom: 12px;
+      background: rgba(17, 24, 39, 0.72); color: #ffffff;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
     }
-    .page-info { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .page-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .page-price { font-size: 24px; font-weight: 900; color: var(--gold); margin: 2px 0 6px; }
-    .page-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 8px; }
-    .page-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
-    .page-badge-vip { background: var(--gold); color: #ffffff; }
-    .page-badge-urgent { background: #e05252; color: #ffffff; }
+    .page-info { background: #ffffff; border: 1px solid #eceef2; border-radius: 14px; padding: 16px; }
+    .page-meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+    .page-price { font-size: 26px; font-weight: 900; color: #111827; margin: 2px 0 6px; letter-spacing: -0.3px; }
+    .page-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+    .page-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .page-badge-vip { background: var(--gold-soft); color: #8f670c; border: 1px solid var(--border); }
+    .page-badge-urgent { background: rgba(224, 82, 82, 0.14); color: #c53030; border: 1px solid rgba(224, 82, 82, 0.35); }
+    .page-boost-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #fdfaf2; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin: 12px 0;
+    }
     .seller-card {
-      margin-top: 12px; background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-top: 14px; background: #f8f9fb; border: 1px solid #eceef2;
+      border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .offer-box {
-      margin-top: 10px; background: var(--panel-2); border: 1px solid rgba(0,0,0,0.12);
-      border-radius: 10px; padding: 10px; display: flex; gap: 7px; align-items: center;
+      margin-top: 12px; background: #f8f9fb; border: 1px solid #eceef2;
+      border-radius: 12px; padding: 10px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
     }
     .safety-box {
-      margin-top: 10px; background: rgba(184, 139, 30, 0.08); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 11px; font-size: 12px; color: var(--muted);
+      margin-top: 12px; background: #f8f9fb; border-radius: 10px;
+      padding: 10px 12px; font-size: 12px; color: var(--muted);
     }
     .sticky-contact-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-      background: rgba(255, 255, 255, 0.98); border-top: 1px solid var(--gold);
-      padding: 8px 12px; display: none; gap: 8px; justify-content: center;
+      background: #ffffff; border-top: 1px solid #e5e7eb;
+      padding: 10px 14px; display: none; gap: 10px; justify-content: center;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
     }
     .sticky-contact-bar.open { display: flex; }
-    .sticky-contact-bar .btn { flex: 1; max-width: 240px; padding: 10px 12px; font-size: 13.5px; }
+    .sticky-contact-bar .btn { flex: 1; max-width: 320px; padding: 12px 14px; font-size: 14.5px; border-radius: 999px; font-weight: 700; }
+    .btn-call-green { background: #1ea857; color: #ffffff; border: none; }
+    .btn-msg-blue { background: #3b76f6; color: #ffffff; border: none; }
 
     .info-full-page { display: none; max-width: 1180px; margin: 0 auto; padding: 18px 14px 104px; }
     .info-full-page.open { display: block; }
@@ -381,7 +416,7 @@
     .lb-prev { left: 14px; } .lb-next { right: 14px; } .lb-close { top: 18px; right: 18px; transform: none; }
 
     .similar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .similar-card { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 7px; cursor: pointer; }
+    .similar-card { background: #ffffff; border: 1px solid #eceef2; border-radius: 10px; padding: 8px; cursor: pointer; }
     .similar-card img { width: 100%; height: 92px; object-fit: cover; border-radius: 6px; margin-bottom: 5px; }
 
     .compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -423,10 +458,11 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .form-full { grid-column: 1 / -1; }
-    .specs-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
-    .specs-table td { padding: 7px 8px; border-bottom: 1px solid rgba(0,0,0,0.08); }
-    .specs-table td:first-child { color: var(--muted); width: 42%; }
-    .modal-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+    .specs-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+    .specs-table td { padding: 9px 4px; border-bottom: 1px solid #f0f1f4; }
+    .specs-table td:first-child { color: #6b7280; width: 46%; }
+    .specs-table td:last-child { font-weight: 600; color: #111827; text-align: right; }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
     .modal-backdrop.auth-backdrop { padding: 0; background: #ffffff; z-index: 92; }
     .auth-sheet { width: 100%; height: 100%; max-width: none; max-height: none; background: #ffffff; border: none; border-radius: 0; padding: 0; display: flex; flex-direction: column; }
@@ -1730,52 +1766,74 @@
       document.getElementById("mainHeader").style.display = "none"; document.getElementById("mainFeed").style.display = "none"; document.getElementById("mobileNav").style.display = "none";
       document.getElementById("listingPageContent").innerHTML = `
         <div class="page-topbar">
-          <button class="btn" onclick="closeListingPage(true)">← Elanlara qayıt</button>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="openPayModal(${item.id})">💎 VIP / Təcili et</button>
-            <button class="btn" onclick="toggleFav(${item.id})">${isFav ? "★ Seçilmişdə" : "☆ Seçilmiş"}</button>
-            <button class="btn" onclick="shareListing(${item.id})">Paylaş</button>
+          <button type="button" class="icon-nav-btn" aria-label="Geri" onclick="closeListingPage(true)">‹</button>
+          <a class="page-topbar-brand" href="#top" onclick="closeListingPage(true);return false;">altap.az</a>
+          <div class="page-topbar-actions">
+            <button type="button" class="icon-nav-btn" aria-label="Paylaş" onclick="shareListing(${item.id})">⇪</button>
+            <button type="button" class="icon-nav-btn" aria-label="Seçilmiş" onclick="toggleFav(${item.id})">${isFav ? "♥" : "♡"}</button>
           </div>
         </div>
+        <div class="page-breadcrumb">Bütün kateqoriyalar • ${item.cat} • ${item.city}</div>
         <div class="page-hero">
           <div class="hero-gallery">
             <img id="mainGalleryImg" class="hero-main" src="${currentImgs[0]}" alt="${item.title}" onclick="openLightbox(currentImgIdx)" onerror="this.src='${FALLBACK_IMG}'" />
-            <span class="photo-counter" id="photoCounter">1 / ${currentImgs.length}</span>
+            <div class="hero-badges-left">
+              ${item.vip ? `<span class="hero-pill-vip" title="VIP elan">♛</span>` : ""}
+              ${item.urgent ? `<span class="hero-pill-urgent" title="Təcili elan">!</span>` : ""}
+            </div>
+            <span class="photo-counter" id="photoCounter">1/${currentImgs.length}</span>
             ${currentImgs.length > 1 ? `<div class="gallery-thumbs">${currentImgs.map((u,i)=>`<img src="${u}" class="${i===0?"active":""}" onclick="switchImg(this, ${i})" onerror="this.src='${FALLBACK_IMG}'" />`).join("")}</div>` : ""}
           </div>
           <div class="page-info">
-            <div class="page-meta-top"><span class="muted">Elan #${item.id} ${item.vip ? "• VIP" : ""} ${item.urgent ? "• TƏCİLİ" : ""}</span><button type="button" class="mini-link active" onclick="copyText('#${item.id}', 'Elan ID kopyalandı')">ID kopyala</button></div>
+            <div class="page-meta-top">
+              <span class="muted">Elan #${item.id} • ${item.date} • 👁 ${item.views||0}</span>
+              <button type="button" class="mini-link active" onclick="copyText('#${item.id}', 'Elan ID kopyalandı')">ID kopyala</button>
+            </div>
             <div class="page-price">${formatPrice(item)}</div>
+            <h1 style="font-size:19px;font-weight:700;color:#111827;margin-bottom:6px;">${item.title}</h1>
             <div class="page-badges">
               ${item.vip ? `<span class="page-badge page-badge-vip">VIP</span>` : ""}
               ${item.urgent ? `<span class="page-badge page-badge-urgent">TƏCİLİ</span>` : ""}
+              ${item.credit ? `<span class="page-badge" style="background:#f3f4f6;color:#374151;">Kredit / Barter</span>` : ""}
             </div>
-            <h1 style="font-size:19px;margin-bottom:6px;">${item.title}</h1>
-            <p class="muted">${item.cat} • ${item.city} • ${item.date} • 👁 ${item.views||0} baxış${item.credit?" • Kredit/Barter":""}</p>
-            ${specRows ? `<table class="specs-table">${specRows}</table>` : ""}
-            <p style="margin-top:8px;white-space:pre-line;">${item.desc || "Əlavə məlumat yoxdur."}</p>
-            <div class="seller-card"><div><strong>${item.seller || "Satıcı"}</strong><div class="muted">+${phone}</div></div><button class="btn" onclick="filterBySeller('${item.phone||""}')">Digər elanları</button></div>
-            <div class="offer-box"><input id="customOfferInput" type="number" min="1" placeholder="Öz təklifiniz (AZN)" /><button type="button" class="btn btn-gold" onclick="sendCustomOffer(${item.id}, '${phone}', '${item.title.replace(/'/g,"")}')">Təklif et</button></div>
+            <div class="page-boost-strip">
+              <span style="font-size:12.5px;font-weight:600;">Elanı ön sıralara çək</span>
+              <button type="button" class="btn btn-gold" onclick="openPayModal(${item.id})">💎 VIP / Təcili et</button>
+            </div>
+            <table class="specs-table">
+              <tr><td>Şəhər</td><td>${item.city}</td></tr>
+              <tr><td>Kateqoriya</td><td>${item.cat}</td></tr>
+              ${specRows}
+            </table>
+            <p style="margin-top:12px;white-space:pre-line;color:#374151;line-height:1.55;">${item.desc || "Əlavə məlumat yoxdur."}</p>
+            <div class="seller-card">
+              <div><strong>${item.seller || "Satıcı"}</strong><div class="muted">+${phone}</div></div>
+              <button type="button" class="btn" onclick="filterBySeller('${item.phone||""}')">Digər elanları</button>
+            </div>
+            <div class="offer-box">
+              <input id="customOfferInput" type="number" min="1" placeholder="Qiymət təklif et (AZN)" />
+              <button type="button" class="btn btn-gold" onclick="sendCustomOffer(${item.id}, '${phone}', '${item.title.replace(/'/g,"")}')">Göndər</button>
+            </div>
             <div class="safety-box">🛡️ Təhlükəsizlik: Malı görmədən əvvəlcədən beh göndərməyin.</div>
             <div class="modal-actions">
               <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">Son qiymət (WA)</a>
               <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waBarter}">Barter (WA)</a>
-              <button class="btn" onclick="reportListing(${item.id})">Şikayət</button>
-              ${isOwner ? `<button class="btn" onclick="openEditModal(${item.id})">Redaktə</button><button class="btn btn-danger" onclick="deleteListing(${item.id})">Sil</button>` : `<span class="muted">Redaktə/Sil yalnız sahibinə açıqdır</span>`}
+              <button type="button" class="btn" onclick="reportListing(${item.id})">Şikayət</button>
+              ${isOwner ? `<button type="button" class="btn" onclick="openEditModal(${item.id})">Redaktə</button><button type="button" class="btn btn-danger" onclick="deleteListing(${item.id})">Sil</button>` : ""}
             </div>
           </div>
         </div>
-        ${similar.length ? `<div style="margin-top:18px;"><h3 style="color:var(--gold);font-size:15px;">Oxşar elanlar</h3><div class="similar-grid">${similar.map(s=>`<div class="similar-card" onclick="openListingPage(${s.id})"><img src="${(s.imgs&&s.imgs[0])||FALLBACK_IMG}" /><div class="title">${s.title}</div><div class="price" style="font-size:13px;">${formatPrice(s)}</div></div>`).join("")}</div></div>` : ""}
-        ${sameCity.length ? `<div style="margin-top:16px;"><h3 style="color:var(--gold);font-size:15px;">${item.city} bölgəsində digər elanlar</h3><div class="similar-grid">${sameCity.map(s=>`<div class="similar-card" onclick="openListingPage(${s.id})"><img src="${(s.imgs&&s.imgs[0])||FALLBACK_IMG}" /><div class="title">${s.title}</div><div class="price" style="font-size:13px;">${formatPrice(s)}</div></div>`).join("")}</div></div>` : ""}
+        ${similar.length ? `<div style="padding:0 12px 12px;"><h3 style="color:#111827;font-size:15px;font-weight:700;">Oxşar elanlar</h3><div class="similar-grid">${similar.map(s=>`<div class="similar-card" onclick="openListingPage(${s.id})"><img src="${(s.imgs&&s.imgs[0])||FALLBACK_IMG}" /><div class="title">${s.title}</div><div class="price" style="font-size:13px;">${formatPrice(s)}</div></div>`).join("")}</div></div>` : ""}
+        ${sameCity.length ? `<div style="padding:0 12px 16px;"><h3 style="color:#111827;font-size:15px;font-weight:700;">${item.city} bölgəsində digər elanlar</h3><div class="similar-grid">${sameCity.map(s=>`<div class="similar-card" onclick="openListingPage(${s.id})"><img src="${(s.imgs&&s.imgs[0])||FALLBACK_IMG}" /><div class="title">${s.title}</div><div class="price" style="font-size:13px;">${formatPrice(s)}</div></div>`).join("")}</div></div>` : ""}
       `;
       const bar = document.getElementById("stickyContactBar");
-      bar.innerHTML = `<a class="btn btn-gold" href="tel:+${phone}">📞 Zəng et</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">💬 WhatsApp</a>`;
+      bar.innerHTML = `<a class="btn btn-call-green" href="tel:+${phone}">📞 Zəng et</a><a class="btn btn-msg-blue" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${waOffer}">💬 Mesaj yaz</a>`;
       bar.classList.add("open"); document.getElementById("listingPage").classList.add("open");
       if (location.hash !== `#elan-${id}`) history.pushState({ listingId: id }, "", `#elan-${id}`);
       window.scrollTo({ top: 0, behavior: "instant" }); render();
     }
 
-    function switchImg(thumb, idx) { currentImgIdx = idx; document.getElementById("mainGalleryImg").src = currentImgs[idx]; document.getElementById("photoCounter").textContent = `${idx + 1} / ${currentImgs.length}`; document.querySelectorAll(".gallery-thumbs img").forEach((e,i)=>e.classList.toggle("active", i===idx)); }
+    function switchImg(thumb, idx) { currentImgIdx = idx; document.getElementById("mainGalleryImg").src = currentImgs[idx]; document.getElementById("photoCounter").textContent = `${idx + 1}/${currentImgs.length}`; document.querySelectorAll(".gallery-thumbs img").forEach((e,i)=>e.classList.toggle("active", i===idx)); }
     function openLightbox(idx) { currentImgIdx = idx; document.getElementById("lightboxImg").src = currentImgs[currentImgIdx]; document.getElementById("lightbox").classList.add("open"); }
     function stepLightbox(dir, ev) { if (ev) ev.stopPropagation(); currentImgIdx = (currentImgIdx + dir + currentImgs.length) % currentImgs.length; document.getElementById("lightboxImg").src = currentImgs[currentImgIdx]; }
     function closeLightbox(ev) { if (!ev || ev.target.id === "lightbox") document.getElementById("lightbox").classList.remove("open"); }
