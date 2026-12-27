@@ -293,7 +293,6 @@
     .cat-pick-title { font-size: 15px; font-weight: 600; color: var(--text); }
     .cat-pick-arrow { font-size: 20px; color: var(--muted); font-weight: 700; }
 
-    /* TAP.AZ ÜSLUBUNDA MESAJLAR */
     .msg-shell {
       position: fixed; inset: 0; z-index: 94;
       width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
@@ -332,7 +331,6 @@
     .empty-msg-box h4 { font-size: 19px; font-weight: 700; color: #374151; margin-bottom: 8px; }
     .empty-msg-box p { font-size: 14px; color: #6b7280; max-width: 280px; line-height: 1.45; }
 
-    /* TAP.AZ ÜSLUBUNDA SƏLİQƏLİ ELAN SƏHİFƏSİ */
     .listing-page { display: none; max-width: 980px; margin: 0 auto; padding: 0 0 104px; background: #f4f5f7; min-height: 100vh; }
     .listing-page.open { display: block; }
     .page-topbar {
@@ -493,6 +491,28 @@
     .specs-table td:first-child { color: #6b7280; width: 46%; }
     .specs-table td:last-child { font-weight: 600; color: #111827; text-align: right; }
     .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .ai-box {
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ai-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ai-box-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     .modal-backdrop.auth-backdrop { padding: 0; background: #ffffff; z-index: 92; }
     .auth-sheet { width: 100%; height: 100%; max-width: none; max-height: none; background: #ffffff; border: none; border-radius: 0; padding: 0; display: flex; flex-direction: column; }
@@ -828,6 +848,20 @@
         <div><label class="muted">Köhnə qiymət (endirim üçün)</label><input id="pOldPrice" type="number" min="0" placeholder="Opsional" /></div>
         <div><label class="muted">Telefon / WhatsApp</label><input id="pPhone" required value="994508848188" /></div>
         <div><label class="muted">Satıcı adı</label><input id="pSeller" placeholder="Məs: Hüseyn" /></div>
+
+        <div class="form-full ai-box">
+          <div class="ai-box-head">
+            <strong style="color:var(--gold);font-size:13px;">✦ AI ilə avtomatik doldur</strong>
+            <div class="ai-box-actions">
+              <button type="button" class="btn btn-gold" id="aiFillBtn" onclick="generateWithAI(false)">AI ilə doldur</button>
+              <button type="button" class="btn" id="aiRewriteBtn" onclick="generateWithAI(true)">Yenidən yaz</button>
+            </div>
+          </div>
+          <input id="aiNoteInput" type="text" placeholder="Qısa qeyd (məs: iPhone 14, 128 GB, yaxşı vəziyyətdə, 850 AZN)" />
+          <input id="aiInstructionInput" type="text" placeholder="Düzəliş tələbi (opsional, məs: daha qısa və rəsmi yaz)" />
+          <div id="aiStatus" class="muted">Şəkil yükləyin və ya qeyd yazın, sonra AI ilə doldurun.</div>
+        </div>
+
         <div id="postSpecsWrap" class="form-full form-grid"></div>
         <div class="form-full">
           <label class="muted">Qalereyadan şəkil seç (avtomatik sıxılır)</label>
@@ -2032,6 +2066,81 @@
     async function handleFileUpload(ev) { for (const f of [...(ev.target.files || [])].slice(0, 8)) if (f.type.startsWith("image/")) uploadedImgs.push(await compressImage(f)); renderPreview(); ev.target.value = ""; }
     function renderPreview() { document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) => `<div class="preview-item"><img src="${src}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`).join(""); }
 
+    async function generateWithAI(isRewrite = false) {
+      const fillBtn = document.getElementById("aiFillBtn");
+      const rewriteBtn = document.getElementById("aiRewriteBtn");
+      const status = document.getElementById("aiStatus");
+      const note = (document.getElementById("aiNoteInput")?.value || "").trim();
+      const desc = (document.getElementById("pDesc")?.value || "").trim();
+      const titleVal = (document.getElementById("pTitle")?.value || "").trim();
+      const instruction = (document.getElementById("aiInstructionInput")?.value || "").trim() || (isRewrite ? "Mətni daha səliqəli, dəqiq və satış yönümlü yenidən yaz." : "");
+      const finalNote = note || desc || titleVal;
+
+      if (!finalNote && !uploadedImgs.length) {
+        showToast("Əvvəlcə şəkil yükləyin və ya qısa qeyd yazın");
+        return;
+      }
+
+      if (fillBtn) fillBtn.disabled = true;
+      if (rewriteBtn) rewriteBtn.disabled = true;
+      if (status) status.textContent = "AI məlumatları hazırlayır...";
+
+      try {
+        const images = uploadedImgs.slice(0, 5).map((dataUrl) => {
+          const parts = String(dataUrl).split(",");
+          const meta = parts[0] || "";
+          const base64 = parts[1] || "";
+          const mimeMatch = meta.match(/data:(.*?);base64/);
+          return {
+            mimeType: mimeMatch ? mimeMatch[1] : "image/jpeg",
+            base64
+          };
+        }).filter(x => x.base64);
+
+        const cfg = getPayCfg();
+        const res = await fetch(`${getEdgeFunctionsBase()}/generate-listing`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": cfg.sbKey,
+            "Authorization": `Bearer ${cfg.sbKey}`
+          },
+          body: JSON.stringify({
+            note: finalNote,
+            images,
+            instruction
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        if (data.title) document.getElementById("pTitle").value = String(data.title);
+        if (data.description) document.getElementById("pDesc").value = String(data.description);
+        if (data.category) {
+          const normCat = normalizeText(data.category);
+          const matched = CATEGORIES.find(c => normCat.includes(normalizeText(c)) || normalizeText(c).includes(normCat));
+          if (matched) {
+            document.getElementById("pCat").value = matched;
+            renderPostSpecs();
+          }
+        }
+
+        if (status) {
+          status.textContent = data.model_used
+            ? `Hazırdır (${data.model_used}). Məlumatları yoxlayıb dərc edə bilərsiniz.`
+            : "Hazırdır! Məlumatları yoxlayıb dərc edə bilərsiniz.";
+        }
+        showToast("AI sahələri doldurdu");
+      } catch (err) {
+        if (status) status.textContent = "Xəta: " + err.message;
+        showToast("AI xətası: " + err.message);
+      } finally {
+        if (fillBtn) fillBtn.disabled = false;
+        if (rewriteBtn) rewriteBtn.disabled = false;
+      }
+    }
+
     function openPostModal(presetCat = null) {
       const user = getSessionUser(); if (!user) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
       document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir"; document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
@@ -2039,6 +2148,7 @@
       if (presetCat && CATEGORIES.includes(presetCat)) document.getElementById("pCat").value = presetCat;
       document.getElementById("pPhone").value = (user.phone || "994508848188").replace(/\D/g, "");
       document.getElementById("pSeller").value = user.name || "Satıcı"; document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
+      document.getElementById("aiStatus").textContent = "Şəkil yükləyin və ya qeyd yazın, sonra AI ilə doldurun.";
       uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
@@ -2051,6 +2161,7 @@
       document.getElementById("pVip").checked = !!item.vip; document.getElementById("pUrgent").checked = !!item.urgent; document.getElementById("pCredit").checked = !!item.credit;
       const imgs = item.imgs || []; uploadedImgs = imgs.filter(u => String(u).startsWith("data:image/"));
       document.getElementById("pImgs").value = imgs.filter(u => !String(u).startsWith("data:image/")).join(", ");
+      document.getElementById("aiStatus").textContent = "Şəkil yükləyin və ya qeyd yazın, sonra AI ilə doldurun.";
       renderPreview(); renderPostSpecs(item.specs || {}); document.getElementById("postModal").classList.add("open");
     }
     function closeModal(id) {
