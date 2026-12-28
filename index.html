@@ -1904,7 +1904,7 @@
       else if (sort === "vip") scored.sort((a,b) => Number(b.item.vip) - Number(a.item.vip) || b.score - a.score);
       else if (sort === "new") scored.sort((a,b) => b.item.id - a.item.id);
       else if (sort === "views") scored.sort((a,b) => (b.item.views||0) - (a.item.views||0));
-      else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - a.item.price);
+      else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - b.item.price);
       else if (sort === "priceDesc") scored.sort((a,b) => b.item.price - a.item.price);
 
       document.getElementById("resultCount").textContent = `${scored.length} elan`;
