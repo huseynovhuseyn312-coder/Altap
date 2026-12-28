@@ -303,37 +303,97 @@
     .empty-msg-box h4 { font-size: 19px; font-weight: 700; color: #374151; margin-bottom: 8px; }
     .empty-msg-box p { font-size: 14px; color: #6b7280; max-width: 280px; line-height: 1.45; }
 
-    .chat-modal-box {
-      width: 100%; max-width: 560px; height: 82dvh; max-height: 82dvh;
-      background: #ffffff; border: 1px solid var(--gold); border-radius: 16px;
-      display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 0 20px 48px rgba(0,0,0,0.22);
-    }
-    .chat-head {
-      padding: 12px 14px; border-bottom: 1px solid #eceef2;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    /* Tap.az tipli tam ekran mobil çat */
+    .modal-backdrop.chat-backdrop {
+      padding: 0;
       background: #ffffff;
+      z-index: 97;
+      align-items: stretch;
+      justify-content: stretch;
     }
+    .chat-modal-box {
+      width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
+      background: #ffffff; border: none; border-radius: 0;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: none;
+    }
+    .chat-top-bar {
+      display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px;
+      padding: 10px 12px; background: #ffffff; border-bottom: 1px solid #eceef2;
+    }
+    .chat-back-btn, .chat-more-btn {
+      width: 38px; height: 38px; border: none; background: transparent;
+      color: #6b7280; font-size: 24px; line-height: 1; cursor: pointer;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .chat-more-btn { font-size: 15px; letter-spacing: 1px; }
+    .chat-peer-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .chat-peer-avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: #141619; color: #a3e635;
+      font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .chat-peer-name {
+      font-size: 17px; font-weight: 700; color: #111827;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chat-top-actions { display: flex; align-items: center; gap: 6px; }
+    .chat-call-btn {
+      width: 36px; height: 36px; border-radius: 50%; background: #ff5a1f; color: #ffffff;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .chat-listing-strip {
+      width: 100%; border: none; background: #ffffff; border-bottom: 1px solid #eceef2;
+      padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+    }
+    .chat-listing-strip img {
+      width: 56px; height: 42px; object-fit: cover; border-radius: 8px; background: #f3f4f6; flex-shrink: 0;
+    }
+    .chat-listing-meta { flex: 1; min-width: 0; }
+    .chat-listing-title {
+      font-size: 15px; font-weight: 600; color: #111827;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chat-listing-price { font-size: 14px; color: #6b7280; margin-top: 2px; }
+    .chat-listing-arrow { font-size: 24px; color: #9ca3af; }
     .chat-thread {
-      flex: 1; overflow-y: auto; padding: 14px;
-      display: flex; flex-direction: column; gap: 8px; background: #f8f9fb;
+      flex: 1; overflow-y: auto; padding: 16px 14px; background: #ffffff;
+      display: flex; flex-direction: column; gap: 10px;
     }
+    .chat-empty-shield {
+      margin: auto; display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 14px; color: #8b909a; max-width: 280px;
+    }
+    .chat-empty-shield svg { width: 76px; height: 88px; fill: #e5e7eb; }
+    .chat-empty-shield p { font-size: 16px; line-height: 1.4; color: #7b808a; }
     .chat-bubble {
-      max-width: 78%; padding: 9px 12px; border-radius: 13px;
-      font-size: 13.5px; line-height: 1.4; word-break: break-word;
+      max-width: 78%; padding: 10px 13px; border-radius: 16px;
+      font-size: 14.5px; line-height: 1.4; word-break: break-word;
     }
     .chat-bubble.mine {
-      align-self: flex-end; background: var(--gold-soft);
-      border: 1px solid var(--border); color: var(--text);
+      align-self: flex-end; background: #fff1eb; color: #111827; border-bottom-right-radius: 4px;
     }
     .chat-bubble.theirs {
-      align-self: flex-start; background: #ffffff;
-      border: 1px solid #e5e7eb; color: var(--text);
+      align-self: flex-start; background: #f3f4f6; color: #111827; border-bottom-left-radius: 4px;
     }
     .chat-form {
-      padding: 10px 12px; border-top: 1px solid #eceef2;
-      display: flex; gap: 8px; background: #ffffff;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: #ffffff; border-top: 1px solid #eceef2;
     }
+    .chat-attach-btn {
+      width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 21px; color: #ff5a1f; cursor: pointer; flex-shrink: 0;
+    }
+    .chat-form input[type="text"] {
+      flex: 1; height: 44px; border-radius: 999px; border: 1px solid #e5e7eb;
+      background: #ffffff; padding: 0 16px; font-size: 15px; outline: none;
+    }
+    .chat-send-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: none; background: #e5e7eb;
+      color: #ffffff; font-size: 20px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .chat-form.has-text .chat-send-btn { background: #ff5a1f; }
 
     .listing-page { display: none; max-width: 980px; margin: 0 auto; padding: 0 0 104px; background: #f4f5f7; min-height: 100vh; }
     .listing-page.open { display: block; }
@@ -447,7 +507,6 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 85; }
     .modal-backdrop.open { display: flex; }
     .modal-backdrop.msg-backdrop { padding: 0; background: #ffffff; z-index: 93; }
-    .modal-backdrop.chat-backdrop { z-index: 97; }
     .modal { width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; padding: 16px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -742,21 +801,41 @@
     </div>
   </div>
 
+  <!-- Chat Modal (Tap.az tipli tam ekran mobil çat) -->
   <div class="modal-backdrop chat-backdrop" id="chatModal" onclick="closeOnBackdrop(event, 'chatModal')">
-    <div class="chat-modal-box">
-      <div class="chat-head">
-        <div>
-          <div id="chatTitle" style="font-size:15.5px;font-weight:800;color:#111827;">Mesajlar</div>
-          <div id="chatSubtitle" class="muted"></div>
+    <div class="chat-modal-box" onclick="event.stopPropagation()">
+      <div class="chat-top-bar">
+        <button type="button" class="chat-back-btn" aria-label="Geri" onclick="closeModal('chatModal')">‹</button>
+        <div class="chat-peer-info">
+          <div class="chat-peer-avatar" id="chatAvatar">HT</div>
+          <div class="chat-peer-name" id="chatTitle">Satıcı</div>
         </div>
-        <button type="button" class="btn" onclick="closeModal('chatModal')">✕</button>
+        <div class="chat-top-actions">
+          <button type="button" class="chat-more-btn" aria-label="Əlavə" onclick="showChatOptions()">•••</button>
+          <a class="chat-call-btn" id="chatCallLink" href="tel:+994508848188" aria-label="Zəng et">📞</a>
+        </div>
       </div>
+
+      <button type="button" class="chat-listing-strip" id="chatListingStrip" onclick="openChatListingPage()">
+        <img id="chatListingImg" src="" alt="" />
+        <div class="chat-listing-meta">
+          <div class="chat-listing-title" id="chatListingTitle">Elan</div>
+          <div class="chat-listing-price" id="chatSubtitle">0 AZN</div>
+        </div>
+        <span class="chat-listing-arrow">›</span>
+      </button>
+
       <div id="chatThread" class="chat-thread"></div>
+
       <form class="chat-form" onsubmit="sendSiteMessage(event)">
         <input type="hidden" id="chatListingId" />
         <input type="hidden" id="chatPeerEmail" />
-        <input id="chatInput" type="text" placeholder="Mesaj yazın..." required autocomplete="off" />
-        <button type="submit" class="btn btn-gold">Göndər</button>
+        <label class="chat-attach-btn" title="Şəkil əlavə et">
+          📎
+          <input type="file" id="chatImgInput" accept="image/*" style="display:none;" onchange="handleChatImage(event)" />
+        </label>
+        <input id="chatInput" type="text" placeholder="Mesaj" required autocomplete="off" />
+        <button type="submit" class="chat-send-btn" aria-label="Göndər">↑</button>
       </form>
     </div>
   </div>
@@ -1216,7 +1295,7 @@
         const mapped = rows.map(r => ({
           id: Number(r.id), listingId: Number(r.listing_id), title: r.listing_title,
           buyerEmail: r.buyer_email, sellerEmail: r.seller_email, sellerPhone: r.seller_phone,
-          senderEmail: r.sender_email, text: r.body,
+          senderEmail: r.sender_email, text: r.body, img: r.img || "",
           date: new Date(r.created_at).toLocaleTimeString("az-AZ", { hour: "2-digit", minute: "2-digit" })
         }));
         const merged = new Map();
@@ -1235,10 +1314,74 @@
       activeChatPeerEmail = normalizeEmail(peerEmail || item.ownerEmail || item.phone || "");
       document.getElementById("chatListingId").value = String(activeChatListingId);
       document.getElementById("chatPeerEmail").value = activeChatPeerEmail;
-      document.getElementById("chatTitle").textContent = item.title;
-      document.getElementById("chatSubtitle").textContent = `${item.seller || "Satıcı"} • ${formatPrice(item)}`;
+
+      const sellerName = item.seller || "Satıcı";
+      document.getElementById("chatTitle").textContent = sellerName;
+      document.getElementById("chatAvatar").textContent = sellerName.trim().slice(0, 2).toUpperCase();
+      document.getElementById("chatListingTitle").textContent = item.title;
+      document.getElementById("chatSubtitle").textContent = formatPrice(item);
+
+      const imgEl = document.getElementById("chatListingImg");
+      const thumb = (Array.isArray(item.imgs) && item.imgs[0]) ? sanitizeUrl(item.imgs[0]) : FALLBACK_IMG;
+      imgEl.src = thumb || FALLBACK_IMG;
+
+      const phoneDigits = String(item.phone || "").replace(/\D/g, "");
+      const callLink = document.getElementById("chatCallLink");
+      if (callLink && phoneDigits) callLink.href = `tel:+${phoneDigits}`;
+
+      const input = document.getElementById("chatInput");
+      const form = document.querySelector("#chatModal .chat-form");
+      if (input && form) {
+        input.oninput = () => form.classList.toggle("has-text", input.value.trim().length > 0);
+        form.classList.toggle("has-text", input.value.trim().length > 0);
+      }
+
+      document.getElementById("stickyContactBar")?.classList.remove("open");
       document.getElementById("chatModal").classList.add("open");
       await renderChatThread();
+    }
+
+    function openChatListingPage() {
+      const id = Number(document.getElementById("chatListingId")?.value || 0);
+      closeModal("chatModal");
+      if (id) openListingPage(id, false);
+    }
+
+    function showChatOptions() {
+      const id = Number(document.getElementById("chatListingId")?.value || 0);
+      if (id) reportListing(id);
+    }
+
+    async function handleChatImage(ev) {
+      const file = ev.target.files?.[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      const dataUrl = await compressImage(file, 720, 0.72);
+      const input = document.getElementById("chatInput");
+      const me = getCurrentUserEmail();
+      const item = getListings().find(x => Number(x.id) === Number(activeChatListingId));
+      if (!me || !item) return;
+
+      const msg = {
+        id: Date.now(),
+        listingId: Number(activeChatListingId),
+        title: item.title,
+        type: "buy",
+        buyerEmail: me,
+        sellerEmail: normalizeEmail(item.ownerEmail || ""),
+        sellerPhone: item.phone || "",
+        senderEmail: me,
+        text: "",
+        img: dataUrl,
+        date: new Date().toLocaleTimeString("az-AZ", { hour: "2-digit", minute: "2-digit" })
+      };
+      const all = getMessages();
+      all.push(msg);
+      saveMessages(all);
+      ev.target.value = "";
+      if (input) input.value = "";
+      document.querySelector("#chatModal .chat-form")?.classList.remove("has-text");
+      await renderChatThread();
+      if (document.getElementById("messagesModal")?.classList.contains("open")) renderMessagesModal();
     }
 
     async function renderChatThread() {
@@ -1246,12 +1389,24 @@
       const thread = document.getElementById("chatThread");
       const msgs = await fetchListingMessages(activeChatListingId);
       if (!msgs.length) {
-        thread.innerHTML = `<div class="muted" style="text-align:center;margin:auto;">İlk mesajı siz yazın.</div>`;
+        thread.innerHTML = `
+          <div class="chat-empty-shield">
+            <svg viewBox="0 0 64 76" aria-hidden="true">
+              <path d="M32 2L6 13v22c0 19.5 11.1 33.4 26 39 14.9-5.6 26-19.5 26-39V13L32 2zm13.2 31.4L29.6 49a2.5 2.5 0 0 1-3.5 0l-7.3-7.3a2.5 2.5 0 0 1 3.5-3.5l5.5 5.5 13.8-13.8a2.5 2.5 0 0 1 3.5 3.5z"/>
+            </svg>
+            <p>"Mesajlar" – təhlükəsiz ünsiyyət vasitəsidir.</p>
+          </div>`;
         return;
       }
       thread.innerHTML = msgs.map(m => {
         const mine = normalizeEmail(m.senderEmail) === me;
-        return `<div class="chat-bubble ${mine ? "mine" : "theirs"}"><div>${escapeHtml(m.text)}</div><div class="muted" style="font-size:10.5px;margin-top:3px;text-align:right;">${escapeHtml(m.date || "")}</div></div>`;
+        const safeImg = m.img ? sanitizeUrl(m.img) : "";
+        return `
+          <div class="chat-bubble ${mine ? "mine" : "theirs"}">
+            ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="" style="max-width:220px;border-radius:10px;display:block;margin-bottom:4px;" />` : ""}
+            ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+            <div class="muted" style="font-size:10.5px;margin-top:3px;text-align:right;">${escapeHtml(m.date || "")}</div>
+          </div>`;
       }).join("");
       thread.scrollTop = thread.scrollHeight;
     }
@@ -1277,6 +1432,7 @@
       all.push(msg);
       saveMessages(all);
       input.value = "";
+      document.querySelector("#chatModal .chat-form")?.classList.remove("has-text");
       await renderChatThread();
       if (document.getElementById("messagesModal")?.classList.contains("open")) renderMessagesModal();
 
@@ -1314,7 +1470,7 @@
       closeModal("messagesModal"); setActiveBottomTab("cab");
       const backdrop = document.getElementById("cabinetModal"), container = document.getElementById("cabinetContent");
       const user = getSessionUser(), allListings = getListings();
-      const myListings = user ? allListings.filter(x => (user.email && x.ownerEmail) ? normalizeEmail(x.ownerEmail) === normalizeEmail(user.email) : (user.phone && x.ownerPhone && normalizePhone(user.ownerPhone) === normalizePhone(user.phone))) : [];
+      const myListings = user ? allListings.filter(x => (user.email && x.ownerEmail) ? normalizeEmail(x.ownerEmail) === normalizeEmail(user.email) : (user.phone && x.ownerPhone && normalizePhone(x.ownerPhone) === normalizePhone(user.phone))) : [];
       const paidTotal = getOrders().filter(o => o.status === "paid").reduce((s, o) => s + Number(o.amount || 0), 0);
       document.getElementById("mobileNav").style.display = "none";
       backdrop.classList.add("auth-backdrop");
@@ -1441,7 +1597,8 @@
         ? `<div class="empty-msg-box"><h4>${t("no_messages")}</h4><p>${t("no_messages_sub")}</p></div>`
         : threads.map(m => {
             const peer = normalizeEmail(m.buyerEmail) === me ? m.sellerEmail : m.buyerEmail;
-            return `<button type="button" class="order-row" style="width:100%;text-align:left;cursor:pointer;" onclick="openChatForListing(${Number(m.listingId)}, '${escapeHtml(peer || "")}')"><div><strong>${escapeHtml(m.title)}</strong><div class="muted">${escapeHtml(m.text)}</div></div><span class="muted">${escapeHtml(m.date || "")}</span></button>`;
+            const previewText = m.text || (m.img ? "📷 Şəkil" : "");
+            return `<button type="button" class="order-row" style="width:100%;text-align:left;cursor:pointer;" onclick="openChatForListing(${Number(m.listingId)}, '${escapeHtml(peer || "")}')"><div><strong>${escapeHtml(m.title)}</strong><div class="muted">${escapeHtml(previewText)}</div></div><span class="muted">${escapeHtml(m.date || "")}</span></button>`;
           }).join("");
     }
 
