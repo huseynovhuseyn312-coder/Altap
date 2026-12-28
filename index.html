@@ -303,19 +303,30 @@
     .empty-msg-box h4 { font-size: 19px; font-weight: 700; color: #374151; margin-bottom: 8px; }
     .empty-msg-box p { font-size: 14px; color: #6b7280; max-width: 280px; line-height: 1.45; }
 
-    /* Tap.az tipli tam ekran mobil çat */
+    .thread-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 8px;
+    }
+    .thread-open-btn {
+      flex: 1; min-width: 0; background: transparent; border: none; text-align: left;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .thread-del-btn {
+      border: 1px solid rgba(217, 83, 79, 0.35); background: rgba(217, 83, 79, 0.08);
+      color: #b93632; border-radius: 9px; padding: 7px 10px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .thread-del-btn:hover { background: rgba(217, 83, 79, 0.16); }
+
     .modal-backdrop.chat-backdrop {
-      padding: 0;
-      background: #ffffff;
-      z-index: 97;
-      align-items: stretch;
-      justify-content: stretch;
+      padding: 0; background: #ffffff; z-index: 97;
+      align-items: stretch; justify-content: stretch;
     }
     .chat-modal-box {
       width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh;
       background: #ffffff; border: none; border-radius: 0;
       display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: none;
     }
     .chat-top-bar {
       display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px;
@@ -365,16 +376,24 @@
     }
     .chat-empty-shield svg { width: 76px; height: 88px; fill: #e5e7eb; }
     .chat-empty-shield p { font-size: 16px; line-height: 1.4; color: #7b808a; }
+    .chat-msg-row { display: flex; align-items: center; gap: 6px; }
+    .chat-msg-row.mine { justify-content: flex-end; }
+    .chat-msg-row.theirs { justify-content: flex-start; }
     .chat-bubble {
       max-width: 78%; padding: 10px 13px; border-radius: 16px;
-      font-size: 14.5px; line-height: 1.4; word-break: break-word;
+      font-size: 14.5px; line-height: 1.4; word-break: break-word; cursor: pointer;
     }
     .chat-bubble.mine {
-      align-self: flex-end; background: #fff1eb; color: #111827; border-bottom-right-radius: 4px;
+      background: #fff1eb; color: #111827; border-bottom-right-radius: 4px;
     }
     .chat-bubble.theirs {
-      align-self: flex-start; background: #f3f4f6; color: #111827; border-bottom-left-radius: 4px;
+      background: #f3f4f6; color: #111827; border-bottom-left-radius: 4px;
     }
+    .chat-msg-del {
+      border: none; background: transparent; color: #9ca3af; font-size: 13px;
+      cursor: pointer; padding: 4px 6px; border-radius: 8px;
+    }
+    .chat-msg-del:hover { color: #b93632; background: rgba(217,83,79,0.1); }
     .chat-form {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -801,7 +820,6 @@
     </div>
   </div>
 
-  <!-- Chat Modal (Tap.az tipli tam ekran mobil çat) -->
   <div class="modal-backdrop chat-backdrop" id="chatModal" onclick="closeOnBackdrop(event, 'chatModal')">
     <div class="chat-modal-box" onclick="event.stopPropagation()">
       <div class="chat-top-bar">
@@ -1161,7 +1179,7 @@
     };
     const INFO_SIDE_ORDER = ["help", "terms", "paid", "rules", "privacy", "about", "shops", "ads", "business"];
 
-    const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17", I18N_KEY = "altap_i18n_v1";
+    const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17", HIDDEN_THREADS_KEY = "altap_hidden_threads_v1", I18N_KEY = "altap_i18n_v1";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
     let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, currentLang = "az", activeMsgTab = "all";
     let pendingOtpEmail = "", activeChatListingId = null, activeChatPeerEmail = "";
@@ -1238,6 +1256,8 @@
     function getCurrentUserEmail() { const u = getSessionUser(); return normalizeEmail(u?.email || u?.phone || ""); }
     function getMessages() { return safeRead(MESSAGES_KEY, []); }
     function saveMessages(m) { safeWrite(MESSAGES_KEY, m); updateCounters(); }
+    function getHiddenThreads() { return safeRead(HIDDEN_THREADS_KEY, []); }
+    function saveHiddenThreads(arr) { safeWrite(HIDDEN_THREADS_KEY, arr); updateCounters(); }
 
     function canManageListing(item) {
       const user = getSessionUser(); if (!user) return false;
@@ -1304,11 +1324,60 @@
       } catch { return local; }
     }
 
+    async function deleteSingleMessage(msgId, ev) {
+      if (ev) ev.stopPropagation();
+      const idNum = Number(msgId);
+      const next = getMessages().filter(m => Number(m.id) !== idNum);
+      saveMessages(next);
+
+      if (hasSupabase()) {
+        const c = getPayCfg();
+        fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/messages?id=eq.${idNum}`, {
+          method: "DELETE", headers: sbHeaders()
+        }).catch(() => {});
+      }
+
+      await renderChatThread();
+      if (document.getElementById("messagesModal")?.classList.contains("open")) renderMessagesModal();
+      showToast("Mesaj silindi");
+    }
+
+    async function deleteThreadFromList(listingId, ev) {
+      if (ev) ev.stopPropagation();
+      const idNum = Number(listingId);
+
+      // 1. Lokal mesajlardan həmin elana aid olanları sil
+      const remaining = getMessages().filter(m => Number(m.listingId) !== idNum);
+      saveMessages(remaining);
+
+      // 2. Əgər bazadan gələn köhnə mesaj qalarsa, gizlədilmiş siyahıya əlavə et ki, siyahıdan mütləq silinsin
+      const hidden = new Set(getHiddenThreads().map(Number));
+      hidden.add(idNum);
+      saveHiddenThreads([...hidden]);
+
+      // 3. Supabase-dən silməyə cəhd et
+      if (hasSupabase()) {
+        const c = getPayCfg();
+        fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/messages?listing_id=eq.${idNum}`, {
+          method: "DELETE", headers: sbHeaders()
+        }).catch(() => {});
+      }
+
+      if (Number(activeChatListingId) === idNum) {
+        closeModal("chatModal");
+      }
+      renderMessagesModal();
+      showToast("Söhbət siyahıdan silindi");
+    }
+
     async function openChatForListing(listingId, peerEmail = "") {
       const me = getCurrentUserEmail();
       if (!me) { openCabinetModal(); showToast("Yazışmaq üçün kabinetə daxil olun"); return; }
       const item = getListings().find(x => Number(x.id) === Number(listingId));
       if (!item) return;
+
+      const hidden = getHiddenThreads().filter(x => Number(x) !== Number(listingId));
+      saveHiddenThreads(hidden);
 
       activeChatListingId = Number(listingId);
       activeChatPeerEmail = normalizeEmail(peerEmail || item.ownerEmail || item.phone || "");
@@ -1349,7 +1418,9 @@
 
     function showChatOptions() {
       const id = Number(document.getElementById("chatListingId")?.value || 0);
-      if (id) reportListing(id);
+      if (!id) return;
+      const choice = confirm("Bu söhbəti siyahıdan silmək istəyirsiniz?");
+      if (choice) deleteThreadFromList(id);
     }
 
     async function handleChatImage(ev) {
@@ -1402,10 +1473,13 @@
         const mine = normalizeEmail(m.senderEmail) === me;
         const safeImg = m.img ? sanitizeUrl(m.img) : "";
         return `
-          <div class="chat-bubble ${mine ? "mine" : "theirs"}">
-            ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="" style="max-width:220px;border-radius:10px;display:block;margin-bottom:4px;" />` : ""}
-            ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
-            <div class="muted" style="font-size:10.5px;margin-top:3px;text-align:right;">${escapeHtml(m.date || "")}</div>
+          <div class="chat-msg-row ${mine ? "mine" : "theirs"}">
+            ${mine ? `<button type="button" class="chat-msg-del" title="Sil" onclick="deleteSingleMessage(${Number(m.id)}, event)">🗑</button>` : ""}
+            <div class="chat-bubble ${mine ? "mine" : "theirs"}" onclick="${mine ? `deleteSingleMessage(${Number(m.id)}, event)` : ""}">
+              ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="" style="max-width:220px;border-radius:10px;display:block;margin-bottom:4px;" />` : ""}
+              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+              <div class="muted" style="font-size:10.5px;margin-top:3px;text-align:right;">${escapeHtml(m.date || "")}</div>
+            </div>
           </div>`;
       }).join("");
       thread.scrollTop = thread.scrollHeight;
@@ -1585,7 +1659,9 @@
     }
     function renderMessagesModal() {
       const me = getCurrentUserEmail();
+      const hidden = new Set(getHiddenThreads().map(Number));
       const raw = getMessages().filter(m => {
+        if (hidden.has(Number(m.listingId))) return false;
         if (activeMsgTab === "buy") return m.type === "buy" || (me && normalizeEmail(m.buyerEmail) === me && normalizeEmail(m.sellerEmail) !== me);
         if (activeMsgTab === "sell") return m.type === "sell" || (me && normalizeEmail(m.sellerEmail) === me);
         return true;
@@ -1598,7 +1674,17 @@
         : threads.map(m => {
             const peer = normalizeEmail(m.buyerEmail) === me ? m.sellerEmail : m.buyerEmail;
             const previewText = m.text || (m.img ? "📷 Şəkil" : "");
-            return `<button type="button" class="order-row" style="width:100%;text-align:left;cursor:pointer;" onclick="openChatForListing(${Number(m.listingId)}, '${escapeHtml(peer || "")}')"><div><strong>${escapeHtml(m.title)}</strong><div class="muted">${escapeHtml(previewText)}</div></div><span class="muted">${escapeHtml(m.date || "")}</span></button>`;
+            return `
+              <div class="thread-row">
+                <button type="button" class="thread-open-btn" onclick="openChatForListing(${Number(m.listingId)}, '${escapeHtml(peer || "")}')">
+                  <div style="min-width:0;">
+                    <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.title)}</strong>
+                    <div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(previewText)}</div>
+                  </div>
+                  <span class="muted" style="flex-shrink:0;">${escapeHtml(m.date || "")}</span>
+                </button>
+                <button type="button" class="thread-del-btn" onclick="deleteThreadFromList(${Number(m.listingId)}, event)">${t("btn.delete")}</button>
+              </div>`;
           }).join("");
     }
 
@@ -1665,7 +1751,8 @@
       document.getElementById("recentCount").textContent = getRecent().length;
       document.getElementById("cmpCount").textContent = getCompare().length;
       document.getElementById("repCount").textContent = getReports().length;
-      const m = new Set(getMessages().map(x => Number(x.listingId))).size;
+      const hidden = new Set(getHiddenThreads().map(Number));
+      const m = new Set(getMessages().filter(x => !hidden.has(Number(x.listingId))).map(x => Number(x.listingId))).size;
       const mc = document.getElementById("msgCount"); if (mc) mc.textContent = m;
       const mcm = document.getElementById("msgCountMobile"); if (mcm) mcm.textContent = m;
     }
