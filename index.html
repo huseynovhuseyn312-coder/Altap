@@ -616,6 +616,41 @@
     .toast { position: fixed; right: 14px; bottom: 84px; z-index: 97; background: var(--panel); border: 1px solid var(--gold); color: var(--text); padding: 9px 13px; border-radius: 10px; display: none; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
     .toast.show { display: block; }
 
+    /* Tap.az 2-addımlı Yeni Elan dizaynı */
+    .modal-backdrop.post-sheet-backdrop { padding: 0; background: #f4f5f7; z-index: 95; }
+    .modal.post-sheet {
+      width: 100%; max-width: 680px; height: 100dvh; max-height: 100dvh;
+      border: none; border-radius: 0; background: #f4f5f7; padding: 0;
+      display: flex; flex-direction: column;
+    }
+    .post-topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: #ffffff; border-bottom: 1px solid #eceef2;
+      padding: 12px 14px; display: grid; grid-template-columns: 44px 1fr auto;
+      align-items: center; gap: 8px;
+    }
+    .post-topbar-title { text-align: center; font-size: 17px; font-weight: 700; color: #111827; }
+    .post-reset-btn {
+      background: transparent; border: none; color: #ff5a1f;
+      font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px 8px;
+    }
+    .post-body-wrap { padding: 12px 14px 36px; overflow-y: auto; flex: 1; }
+    .post-card {
+      background: #ffffff; border: 1px solid #eceef2; border-radius: 14px;
+      padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .post-card-title { font-size: 15px; font-weight: 800; color: #111827; margin-bottom: 2px; }
+    .post-cat-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px;
+      cursor: pointer;
+    }
+    .post-submit-tap {
+      width: 100%; height: 50px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #ff6a1a, #e84b10); color: #fff;
+      font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 4px;
+    }
+
     @media (max-width: 980px) {
       .nav-actions { display: none; }
       .page-hero { grid-template-columns: 1fr; }
@@ -826,55 +861,100 @@
   <div class="modal-backdrop" id="payModal" onclick="closeOnBackdrop(event, 'payModal')"><div class="modal" id="payContent"></div></div>
   <div class="modal-backdrop" id="cabinetModal" onclick="closeOnBackdrop(event, 'cabinetModal')"><div id="cabinetContent" style="width:100%;"></div></div>
 
-  <div class="modal-backdrop" id="postModal" onclick="closeOnBackdrop(event, 'postModal')">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="postModalTitle">Yeni elan yerləşdir</h3>
-        <button class="btn" onclick="closeModal('postModal')">Bağla</button>
+  <div class="modal-backdrop post-sheet-backdrop" id="postModal" onclick="closeOnBackdrop(event, 'postModal')">
+    <div class="modal post-sheet">
+      <div class="post-topbar">
+        <button type="button" class="icon-nav-btn" aria-label="Geri" onclick="backToCategoryPicker()">‹</button>
+        <div class="post-topbar-title" id="postModalTitle">Yeni elan</div>
+        <button type="button" class="post-reset-btn" onclick="resetPostFormOnly()">Sıfırla</button>
       </div>
-      <form onsubmit="saveListing(event)" class="form-grid">
-        <input type="hidden" id="editId" />
-        <div><label class="muted">Kateqoriya</label><select id="pCat" onchange="renderPostSpecs()"></select></div>
-        <div><label class="muted">Bölgə / Şəhər</label><select id="pCity"></select></div>
-        <div class="form-full"><label class="muted">Başlıq (opsional)</label><input id="pTitle" placeholder="Məs: M-Paket, ideal vəziyyətdə" /></div>
-        <div><label class="muted">Qiymət rejimi</label>
-          <select id="pPriceMode" onchange="togglePriceInput()">
-            <option value="fixed">Rəqəmli (AZN)</option>
-            <option value="negotiable">Razılaşma yolu ilə</option>
-            <option value="barter">Barter / Pulsuz</option>
-          </select>
-        </div>
-        <div><label class="muted">Qiymət (AZN)</label><input id="pPrice" type="number" min="0" placeholder="25000" /></div>
-        <div><label class="muted">Köhnə qiymət (endirim üçün)</label><input id="pOldPrice" type="number" min="0" placeholder="Opsional" /></div>
-        <div><label class="muted">Telefon / WhatsApp</label><input id="pPhone" required value="994508848188" /></div>
-        <div><label class="muted">Satıcı adı</label><input id="pSeller" placeholder="Məs: Hüseyn" /></div>
+      <div class="post-body-wrap">
+        <form onsubmit="saveListing(event)" class="form-grid" id="postFormEl">
+          <input type="hidden" id="editId" />
 
-        <div class="form-full ai-box">
-          <div class="ai-box-head">
-            <strong style="color:var(--gold);font-size:13px;">✦ AI ilə avtomatik doldur</strong>
-            <div class="ai-box-actions">
-              <button type="button" class="btn btn-gold" id="aiFillBtn" onclick="generateWithAI(false)">AI ilə doldur</button>
-              <button type="button" class="btn" id="aiRewriteBtn" onclick="generateWithAI(true)">Yenidən yaz</button>
+          <div class="form-full post-card">
+            <div class="post-cat-bar" onclick="backToCategoryPicker()">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span id="postSelectedCatIcon" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;"></span>
+                <div>
+                  <div class="muted" style="font-size:11px;">Kateqoriya *</div>
+                  <div id="postSelectedCatText" style="font-weight:700;font-size:14.5px;color:#111827;">Seçilməyib</div>
+                </div>
+              </div>
+              <span style="color:#6b7280;font-size:18px;">⌄</span>
+            </div>
+            <div style="display:none;">
+              <select id="pCat" onchange="renderPostSpecs();syncSelectedCatHeader();"></select>
+            </div>
+            <div id="postSpecsWrap" class="form-grid"></div>
+          </div>
+
+          <div class="form-full post-card">
+            <div class="post-card-title">Şəhər və qiymət</div>
+            <div class="form-grid">
+              <div><label class="muted">Bölgə / Şəhər *</label><select id="pCity"></select></div>
+              <div>
+                <label class="muted">Qiymət rejimi</label>
+                <select id="pPriceMode" onchange="togglePriceInput()">
+                  <option value="fixed">Rəqəmli (AZN)</option>
+                  <option value="negotiable">Razılaşma yolu ilə</option>
+                  <option value="barter">Barter / Pulsuz</option>
+                </select>
+              </div>
+              <div class="form-full"><label class="muted">Qiymət (AZN) *</label><input id="pPrice" type="number" min="0" placeholder="25000" /></div>
             </div>
           </div>
-          <input id="aiNoteInput" type="text" placeholder="Qısa qeyd (məs: iPhone 14, 128 GB, yaxşı vəziyyətdə, 850 AZN)" />
-          <input id="aiInstructionInput" type="text" placeholder="Düzəliş tələbi (opsional, məs: daha qısa və rəsmi yaz)" />
-          <div id="aiStatus" class="muted">Şəkil yükləyin və ya qeyd yazın, sonra AI ilə doldurun.</div>
-        </div>
 
-        <div id="postSpecsWrap" class="form-full form-grid"></div>
-        <div class="form-full">
-          <label class="muted">Qalereyadan şəkil seç (avtomatik sıxılır)</label>
-          <input id="pFiles" type="file" accept="image/*" multiple onchange="handleFileUpload(event)" />
-          <div id="uploadedPreview" class="upload-preview"></div>
-        </div>
-        <div class="form-full"><label class="muted">Şəkil linkləri (opsional)</label><textarea id="pImgs" rows="2" placeholder="https://..., https://..."></textarea></div>
-        <div class="form-full"><label class="muted">Təsvir</label><textarea id="pDesc" rows="3"></textarea></div>
-        <label class="check-inline"><input id="pVip" type="checkbox" /> VIP (ödənişli)</label>
-        <label class="check-inline"><input id="pUrgent" type="checkbox" /> Təcili (ödənişli)</label>
-        <label class="check-inline"><input id="pCredit" type="checkbox" /> Kredit / Barter</label>
-        <div class="modal-actions form-full"><button class="btn btn-gold" type="submit" id="postSubmitBtn">Elanı dərc et</button></div>
-      </form>
+          <div class="form-full post-card">
+            <div class="post-card-title">Elanın başlığı və məzmun</div>
+            <div><label class="muted">Elanın başlığı *</label><input id="pTitle" placeholder="Məs: M-Paket, ideal vəziyyətdə" /></div>
+            <div><label class="muted">Təsvir (üstünlüklər və vacib məqamlar)</label><textarea id="pDesc" rows="4" placeholder="Məhsul haqqında ətraflı yazın..."></textarea></div>
+            <div class="ai-box">
+              <div class="ai-box-head">
+                <strong style="color:var(--gold);font-size:13px;">✦ AI ilə avtomatik doldur</strong>
+                <div class="ai-box-actions">
+                  <button type="button" class="btn btn-gold" id="aiFillBtn" onclick="generateWithAI(false)">AI ilə doldur</button>
+                  <button type="button" class="btn" id="aiRewriteBtn" onclick="generateWithAI(true)">Yenidən yaz</button>
+                </div>
+              </div>
+              <input id="aiNoteInput" type="text" placeholder="Qısa qeyd (məs: iPhone 14, 128 GB, yaxşı vəziyyətdə, 850 AZN)" />
+              <input id="aiInstructionInput" type="text" placeholder="Düzəliş tələbi (opsional, məs: daha qısa və rəsmi yaz)" />
+              <div id="aiStatus" class="muted">Şəkil yükləyin və ya qeyd yazın, sonra AI ilə doldurun.</div>
+            </div>
+          </div>
+
+          <div class="form-full post-card">
+            <div class="post-card-title">Şəkillər *</div>
+            <label for="pFiles" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #3b76f6;background:#f8fbff;border-radius:12px;padding:22px 12px;cursor:pointer;color:#2563eb;font-weight:700;">
+              <span style="font-size:28px;">📷</span>
+              <span>Şəkil əlavə et</span>
+            </label>
+            <input id="pFiles" type="file" accept="image/*" multiple style="display:none;" onchange="handleFileUpload(event)" />
+            <div id="uploadedPreview" class="upload-preview"></div>
+            <div><label class="muted">Şəkil linkləri (opsional)</label><textarea id="pImgs" rows="2" placeholder="https://..., https://..."></textarea></div>
+          </div>
+
+          <div class="form-full post-card">
+            <div class="post-card-title">Əlaqə məlumatları</div>
+            <div class="form-grid">
+              <div><label class="muted">Satıcı adı</label><input id="pSeller" placeholder="Məs: Hüseyn" /></div>
+              <div><label class="muted">Telefon / WhatsApp *</label><input id="pPhone" required value="994508848188" /></div>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;padding-top:4px;">
+              <label class="check-inline"><input id="pVip" type="checkbox" /> VIP (ödənişli)</label>
+              <label class="check-inline"><input id="pUrgent" type="checkbox" /> Təcili (ödənişli)</label>
+              <label class="check-inline"><input id="pCredit" type="checkbox" /> Kredit / Barter</label>
+            </div>
+          </div>
+
+          <div class="form-full">
+            <button class="post-submit-tap" type="submit" id="postSubmitBtn">Elanı əlavə et</button>
+            <div class="muted" style="text-align:center;margin-top:8px;">
+              <button type="button" class="mini-link" onclick="closeModal('postModal')">Bağla və ana səhifəyə qayıt</button>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1635,7 +1715,7 @@
       document.getElementById("pCity").innerHTML = cityOpts;
       document.getElementById("catCardsRow").innerHTML = `<button type="button" class="cat-card active" data-cat="" onclick="selectCat('')"><div class="cat-card-box">${catSvg("Katalog")}</div><span class="cat-card-label">Katalog</span></button>` + CATEGORIES.map(c => `<button type="button" class="cat-card" data-cat="${c}" onclick="selectCat('${c}')"><div class="cat-card-box">${catSvg(c)}</div><span class="cat-card-label">${c}</span></button>`).join("");
       document.getElementById("catBar").innerHTML = `<button class="cat-pill active" data-cat="" onclick="selectCat('')">Hamısı</button>` + CATEGORIES.map(c => `<button class="cat-pill" data-cat="${c}" onclick="selectCat('${c}')">${c}</button>`).join("");
-      renderDynamicFilters(); renderPostSpecs();
+      renderDynamicFilters(); renderPostSpecs(); syncSelectedCatHeader();
     }
     function onCategoryChange() { activeCat = document.getElementById("catSelect").value; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
     function selectCat(cat) { activeCat = cat; document.getElementById("catSelect").value = cat; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
@@ -1732,6 +1812,37 @@
       if (!inp) return;
       inp.style.display = val === "__custom__" ? "" : "none";
       if (val === "__custom__") inp.focus();
+    }
+
+    function syncSelectedCatHeader() {
+      const cat = document.getElementById("pCat")?.value || "";
+      const txt = document.getElementById("postSelectedCatText");
+      const ico = document.getElementById("postSelectedCatIcon");
+      if (txt) txt.textContent = cat || "Seçilməyib";
+      if (ico && cat) ico.innerHTML = catSvg(cat);
+    }
+
+    function backToCategoryPicker() {
+      closeModal("postModal");
+      openNewListingPicker();
+    }
+
+    function resetPostFormOnly() {
+      const curCat = document.getElementById("pCat")?.value || "";
+      document.getElementById("postFormEl")?.reset();
+      if (curCat) document.getElementById("pCat").value = curCat;
+      const user = getSessionUser();
+      if (user) {
+        document.getElementById("pPhone").value = (user.phone || "994508848188").replace(/\D/g, "");
+        document.getElementById("pSeller").value = user.name || "Satıcı";
+      }
+      document.getElementById("pPriceMode").value = "fixed";
+      togglePriceInput();
+      uploadedImgs = [];
+      renderPreview();
+      renderPostSpecs();
+      syncSelectedCatHeader();
+      showToast("Forma sıfırlandı");
     }
 
     function setView(v) {
@@ -2123,6 +2234,7 @@
           if (matched) {
             document.getElementById("pCat").value = matched;
             renderPostSpecs();
+            syncSelectedCatHeader();
           }
         }
 
@@ -2143,26 +2255,26 @@
 
     function openPostModal(presetCat = null) {
       const user = getSessionUser(); if (!user) { showToast("Əvvəlcə şəxsi kabinetə daxil olun"); openCabinetModal(); return; }
-      document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan yerləşdir"; document.getElementById("postSubmitBtn").textContent = "Elanı dərc et";
-      document.querySelector("#postModal form").reset();
+      document.getElementById("editId").value = ""; document.getElementById("postModalTitle").textContent = "Yeni elan"; document.getElementById("postSubmitBtn").textContent = "Elanı əlavə et";
+      document.getElementById("postFormEl").reset();
       if (presetCat && CATEGORIES.includes(presetCat)) document.getElementById("pCat").value = presetCat;
       document.getElementById("pPhone").value = (user.phone || "994508848188").replace(/\D/g, "");
       document.getElementById("pSeller").value = user.name || "Satıcı"; document.getElementById("pPriceMode").value = "fixed"; togglePriceInput();
       document.getElementById("aiStatus").textContent = "Şəkil yükləyin və ya qeyd yazın, sonra AI ilə doldurun.";
-      uploadedImgs = []; renderPreview(); renderPostSpecs(); document.getElementById("postModal").classList.add("open");
+      uploadedImgs = []; renderPreview(); renderPostSpecs(); syncSelectedCatHeader(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
       const item = getListings().find(x => x.id === id); if (!item) return;
       if (!canManageListing(item)) { showToast("Bu elanı yalnız sahibi redaktə edə bilər"); return; }
       document.getElementById("editId").value = String(item.id); document.getElementById("postModalTitle").textContent = "Elanı redaktə et"; document.getElementById("postSubmitBtn").textContent = "Yadda saxla";
       document.getElementById("pCat").value = item.cat; document.getElementById("pCity").value = item.city; document.getElementById("pTitle").value = item.title;
-      document.getElementById("pPriceMode").value = item.priceMode || "fixed"; togglePriceInput(); document.getElementById("pPrice").value = item.price || 0; document.getElementById("pOldPrice").value = item.oldPrice || "";
+      document.getElementById("pPriceMode").value = item.priceMode || "fixed"; togglePriceInput(); document.getElementById("pPrice").value = item.price || 0;
       document.getElementById("pPhone").value = item.phone || ""; document.getElementById("pSeller").value = item.seller || ""; document.getElementById("pDesc").value = item.desc || "";
       document.getElementById("pVip").checked = !!item.vip; document.getElementById("pUrgent").checked = !!item.urgent; document.getElementById("pCredit").checked = !!item.credit;
       const imgs = item.imgs || []; uploadedImgs = imgs.filter(u => String(u).startsWith("data:image/"));
       document.getElementById("pImgs").value = imgs.filter(u => !String(u).startsWith("data:image/")).join(", ");
       document.getElementById("aiStatus").textContent = "Şəkil yükləyin və ya qeyd yazın, sonra AI ilə doldurun.";
-      renderPreview(); renderPostSpecs(item.specs || {}); document.getElementById("postModal").classList.add("open");
+      renderPreview(); renderPostSpecs(item.specs || {}); syncSelectedCatHeader(); document.getElementById("postModal").classList.add("open");
     }
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
@@ -2195,7 +2307,8 @@
       const ownerEmail = existingItem ? (existingItem.ownerEmail || "") : normalizeEmail(user?.email || "");
       const vipState = existingItem ? !!existingItem.vip : false;
       const urgentState = existingItem ? !!existingItem.urgent : false;
-      const payload = { title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: Number(document.getElementById("pOldPrice").value || 0), phone: document.getElementById("pPhone").value.trim(), ownerPhone, ownerEmail, seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState, urgent: urgentState, credit: document.getElementById("pCredit").checked, specs };
+      const oldPriceVal = existingItem ? Number(existingItem.oldPrice || 0) : 0;
+      const payload = { title, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: oldPriceVal, phone: document.getElementById("pPhone").value.trim(), ownerPhone, ownerEmail, seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: vipState, urgent: urgentState, credit: document.getElementById("pCredit").checked, specs };
       let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
       else { savedId = Date.now(); list.unshift({ id: savedId, views: 0, date: "İndi", ...payload }); }
