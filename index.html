@@ -967,6 +967,17 @@
         .replace(/'/g, "&#39;");
     }
 
+    function sanitizeUrl(u) {
+      const s = String(u || "").trim();
+      if (!s) return "";
+      if (s.startsWith("data:image/")) return s;
+      try {
+        const p = new URL(s);
+        if (p.protocol === "https:" || p.protocol === "http:") return s;
+      } catch {}
+      return "";
+    }
+
     function trCat(cat) { return currentLang === "ru" ? (CAT_RU[cat] || cat) : cat; }
     function trSpecLabel(key) { return currentLang === "ru" ? (SPEC_LABELS_RU[key] || SPEC_LABELS[key] || key) : (SPEC_LABELS[key] || key); }
     function trDate(label) {
@@ -1059,7 +1070,7 @@
     ];
 
     const INFO_PAGES = {
-      help: { menu: "Top 10 sual / Yardım", title: "Yardım", body: `<p><strong>Elan necə verilir?</strong> "+" düyməsinə klikləyin.</p>` },
+      help: { menu: "Top 10 sual / Yardım", title: "Yardım", body: `<p><strong>Elan necə verilir?</strong> "+" düyməsinə klikləyin.</p><p><strong>Mesajlaşma:</strong> Elan səhifəsində "Mesaj yaz" düyməsi ilə satıcı ilə birbaşa yazışa bilərsiniz.</p>` },
       terms: { menu: "İstifadəçi razılaşması", title: "İstifadəçi razılaşması", body: `<p>Altap.az istifadə şərtləri.</p>` },
       rules: { menu: "Qaydalar", title: "Qaydalar", body: `<p>Elan yerləşdirmə qaydaları.</p>` },
       paid: { menu: "Ödənişli xidmətlər", title: "Ödənişli xidmətlər", body: `<p>VIP və Təcili paketlər.</p>` },
@@ -1156,12 +1167,13 @@
     }
 
     function mapDbRowToListing(r) {
+      const rawImgs = Array.isArray(r.imgs) ? r.imgs.map(sanitizeUrl).filter(Boolean) : [];
       return {
         id: Number(r.id), title: r.title, cat: r.cat, city: r.city, priceMode: r.price_mode || "fixed",
         price: Number(r.price || 0), oldPrice: Number(r.old_price || 0), vip: !!r.vip, urgent: !!r.urgent,
         credit: !!r.credit, views: Number(r.views || 0), seller: r.seller || "Satıcı", date: r.date_label || "İndi",
         phone: r.phone || "", ownerPhone: r.owner_phone || r.phone || "", ownerEmail: r.owner_email || "",
-        imgs: Array.isArray(r.imgs) && r.imgs.length ? r.imgs : [FALLBACK_IMG], desc: r.desc_text || "",
+        imgs: rawImgs.length ? rawImgs : [FALLBACK_IMG], desc: r.desc_text || "",
         specs: r.specs && typeof r.specs === "object" ? r.specs : {}
       };
     }
@@ -1182,7 +1194,11 @@
         const res = await fetch(`${c.sbUrl.replace(/\/$/, "")}/rest/v1/listings?select=*&order=id.desc`, { headers: sbHeaders() });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const rows = await res.json();
-        if (Array.isArray(rows)) { saveListings(rows.map(mapDbRowToListing)); render(); if (notify) showToast(`${rows.length}`); }
+        if (Array.isArray(rows) && rows.length) {
+          saveListings(rows.map(mapDbRowToListing));
+          render();
+          if (notify) showToast(`${rows.length} elan yeniləndi`);
+        }
       } catch (e) { if (notify) showToast(e.message); }
     }
     async function upsertListingSupabase(item) { if (!hasSupabase()) return; await fetch(`${getPayCfg().sbUrl.replace(/\/$/, "")}/rest/v1/listings`, { method: "POST", headers: sbHeaders(), body: JSON.stringify(mapListingToDbRow(item)) }).catch(() => {}); }
@@ -1378,20 +1394,24 @@
     async function handleSendEmailOtp() {
       const email = normalizeEmail(document.getElementById("authEmail")?.value || "");
       pendingOtpEmail = email;
+      const statusEl = document.getElementById("authStatus");
       try {
         const res = await fetch(`${getEdgeFunctionsBase()}/send-otp`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
-        if (!res.ok) throw new Error("OTP");
+        if (!res.ok) throw new Error("OTP göndərilə bilmədi");
         document.getElementById("otpStep").hidden = false;
-      } catch (e) { document.getElementById("authStatus").textContent = e.message; }
+        if (statusEl) statusEl.textContent = "Kod e-mail ünvanına göndərildi.";
+      } catch (e) { if (statusEl) statusEl.textContent = e.message; }
     }
     async function handleVerifyEmailOtp() {
       const code = document.getElementById("otpCode")?.value.trim() || "";
+      const statusEl = document.getElementById("authStatus");
       try {
         const res = await fetch(`${getEdgeFunctionsBase()}/verify-otp`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: pendingOtpEmail, code }) });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || "OTP");
-        safeWrite(SESSION_KEY, { email: pendingOtpEmail, name: "İstifadəçi" }); openCabinetModal();
-      } catch (e) { document.getElementById("authStatus").textContent = e.message; }
+        if (!res.ok) throw new Error(data.error || "Kod yanlışdır");
+        safeWrite(SESSION_KEY, { email: pendingOtpEmail, name: "İstifadəçi" });
+        openCabinetModal();
+      } catch (e) { if (statusEl) statusEl.textContent = e.message; }
     }
     function logoutCabinet() { localStorage.removeItem(SESSION_KEY); openCabinetModal(); }
 
@@ -1474,7 +1494,7 @@
 
     function getListings() { const d = safeRead(STORAGE_KEY, null); return Array.isArray(d) && d.length ? d : DEFAULT_LISTINGS; }
     function saveListings(list) { safeWrite(STORAGE_KEY, list); }
-    function resetDemoData() { saveListings(DEFAULT_LISTINGS); render(); }
+    function resetDemoData() { saveListings(DEFAULT_LISTINGS); render(); showToast("Demo baza bərpa edildi"); }
     function getFavs() { return safeRead(FAV_KEY, []); }
     function toggleFav(id, ev) { if (ev) ev.stopPropagation(); const s = new Set(getFavs()); s.has(id) ? s.delete(id) : s.add(id); safeWrite(FAV_KEY, [...s]); updateCounters(); if (currentPageId === id) openListingPage(id, false); render(); }
     function getRecent() { return safeRead(RECENT_KEY, []); }
@@ -1504,7 +1524,7 @@
     }
 
     function exportJson() { const blob = new Blob([JSON.stringify(getListings(), null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "altap.json"; a.click(); }
-    function importJson(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (Array.isArray(d)) { saveListings(d); render(); } } catch {} }; r.readAsText(f); }
+    function importJson(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (Array.isArray(d)) { saveListings(d); render(); showToast("JSON idxal edildi"); } } catch {} }; r.readAsText(f); }
 
     function getHistory() { return safeRead(HISTORY_KEY, []); }
     function saveHistory(q) { const c = q.trim(); if (c.length < 2) return; safeWrite(HISTORY_KEY, [c, ...getHistory().filter(x => x.toLowerCase() !== c.toLowerCase())].slice(0, 6)); }
@@ -1647,7 +1667,8 @@
         const score = scoreListing(item, parsed); if (score < 0) continue;
         scored.push({ item, score });
       }
-      if (sort === "new") scored.sort((a,b) => b.item.id - a.item.id);
+      if (sort === "vip") scored.sort((a,b) => (b.item.vip ? 1 : 0) - (a.item.vip ? 1 : 0) || b.item.id - a.item.id);
+      else if (sort === "new") scored.sort((a,b) => b.item.id - a.item.id);
       else if (sort === "views") scored.sort((a,b) => (b.item.views||0) - (a.item.views||0));
       else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - a.item.price);
       else if (sort === "priceDesc") scored.sort((a,b) => b.item.price - a.item.price);
@@ -1657,13 +1678,14 @@
       const grid = document.getElementById("listingsGrid");
       if (!scored.length) { grid.innerHTML = `<p class="muted">${t("no_results")}</p>`; return; }
       grid.innerHTML = scored.map(({ item }) => {
-        const imgs = Array.isArray(item.imgs) && item.imgs.length ? item.imgs : [FALLBACK_IMG];
+        const imgs = Array.isArray(item.imgs) && item.imgs.length ? item.imgs.map(sanitizeUrl).filter(Boolean) : [FALLBACK_IMG];
+        const thumb = imgs[0] || FALLBACK_IMG;
         const specsArr = Object.values(item.specs || {}).filter(Boolean).slice(0, 2);
         const hasDiscount = item.priceMode === "fixed" && item.oldPrice > item.price;
         return `
           <article class="card" onclick="openListingPage(${item.id})">
             <div class="thumb-wrap">
-              <img src="${imgs[0]}" alt="${escapeHtml(item.title)}" onerror="this.src='${FALLBACK_IMG}'" />
+              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" onerror="this.src='${FALLBACK_IMG}'" />
               <div class="badges">
                 ${item.vip ? `<span class="badge badge-vip">${t("badge.vip")}</span>` : ""}
                 ${item.urgent ? `<span class="badge badge-urgent">${t("badge.urgent")}</span>` : ""}
@@ -1692,7 +1714,8 @@
       const list = getListings(), idx = list.findIndex(x => x.id === id); if (idx === -1) return;
       if (countView) { list[idx].views = (list[idx].views || 0) + 1; saveListings(list); pushRecent(id); }
       currentPageId = id; const item = list[idx];
-      currentImgs = Array.isArray(item.imgs) && item.imgs.length ? item.imgs : [FALLBACK_IMG]; currentImgIdx = 0;
+      const safeImgs = Array.isArray(item.imgs) ? item.imgs.map(sanitizeUrl).filter(Boolean) : [];
+      currentImgs = safeImgs.length ? safeImgs : [FALLBACK_IMG]; currentImgIdx = 0;
       const phone = String(item.phone || "").replace(/\D/g, ""), isFav = getFavs().includes(item.id), isOwner = canManageListing(item);
       const specRows = Object.entries(item.specs || {}).filter(([,v])=>v!=="").map(([k,v])=>`<tr><td>${trSpecLabel(k)}</td><td>${escapeHtml(v)}</td></tr>`).join("");
 
@@ -1708,7 +1731,7 @@
         <div class="page-breadcrumb">${t("all_cats")} • ${trCat(item.cat)} • ${escapeHtml(item.city)}</div>
         <div class="page-hero">
           <div class="hero-gallery">
-            <img id="mainGalleryImg" class="hero-main" src="${currentImgs[0]}" alt="${escapeHtml(item.title)}" onclick="openLightbox(currentImgIdx)" />
+            <img id="mainGalleryImg" class="hero-main" src="${escapeHtml(currentImgs[0])}" alt="${escapeHtml(item.title)}" onclick="openLightbox(currentImgIdx)" />
             <span class="photo-counter" id="photoCounter">1/${currentImgs.length}</span>
           </div>
           <div class="page-info">
@@ -1754,9 +1777,9 @@
       if (updateHistory && location.hash.startsWith("#elan-")) history.pushState(null, "", location.pathname + location.search);
     }
     function filterBySeller(phone) { activeSellerPhone = phone; activeView = "all"; closeListingPage(true); render(); }
-    function reportListing(id) { const reason = prompt(t("report")); if (!reason) return; const reps = getReports(); reps.push({ id, reason, date: new Date().toLocaleString() }); safeWrite(REPORTS_KEY, reps); updateCounters(); }
-    function openCompareModal() { const ids = getCompare(), items = getListings().filter(x => ids.includes(x.id)); if (!items.length) return; document.getElementById("compareContent").innerHTML = `<div class="modal-head"><h3>${t("compare")}</h3><button class="btn" onclick="closeModal('compareModal')">${t("btn.close")}</button></div><table class="compare-table"><tr><th>${t("title_required").replace("*","")}</th>${items.map(i=>`<th>${escapeHtml(i.title)}</th>`).join("")}</tr><tr><td>${t("price_required").replace("*","")}</td>${items.map(i=>`<td>${escapeHtml(formatPrice(i))}</td>`).join("")}</tr></table>`; document.getElementById("compareModal").classList.add("open"); }
-    function openReportsModal() { const reps = getReports(); document.getElementById("reportsContent").innerHTML = `<div class="modal-head"><h3>${t("reports")} (${reps.length})</h3><button class="btn" onclick="closeModal('reportsModal')">${t("btn.close")}</button></div>` + reps.map(r => `<div style="padding:8px;">#${r.id} — ${escapeHtml(r.reason)}</div>`).join(""); document.getElementById("reportsModal").classList.add("open"); }
+    function reportListing(id) { const reason = prompt(t("report")); if (!reason) return; const reps = getReports(); reps.push({ id, reason, date: new Date().toLocaleString() }); safeWrite(REPORTS_KEY, reps); updateCounters(); showToast("Şikayət qeydə alındı"); }
+    function openCompareModal() { const ids = getCompare(), items = getListings().filter(x => ids.includes(x.id)); if (!items.length) { showToast("Müqayisə üçün elan seçin"); return; } document.getElementById("compareContent").innerHTML = `<div class="modal-head"><h3>${t("compare")}</h3><button class="btn" onclick="closeModal('compareModal')">${t("btn.close")}</button></div><table class="compare-table"><tr><th>${t("title_required").replace("*","")}</th>${items.map(i=>`<th>${escapeHtml(i.title)}</th>`).join("")}</tr><tr><td>${t("price_required").replace("*","")}</td>${items.map(i=>`<td>${escapeHtml(formatPrice(i))}</td>`).join("")}</tr></table>`; document.getElementById("compareModal").classList.add("open"); }
+    function openReportsModal() { const reps = getReports(); document.getElementById("reportsContent").innerHTML = `<div class="modal-head"><h3>${t("reports")} (${reps.length})</h3><button class="btn" onclick="closeModal('reportsModal')">${t("btn.close")}</button></div>` + (reps.length ? reps.map(r => `<div style="padding:8px;">#${r.id} — ${escapeHtml(r.reason)}</div>`).join("") : `<div class="muted" style="padding:8px;">Şikayət yoxdur.</div>`); document.getElementById("reportsModal").classList.add("open"); }
 
     function openPayModal(listingId, preferredPkgId = null) { selectedOrderListingId = listingId || getListings()[0]?.id; if (preferredPkgId) selectedPkgId = preferredPkgId; renderPayModal(); document.getElementById("payModal").classList.add("open"); }
     function renderPayModal() {
@@ -1766,22 +1789,34 @@
         <div class="pkg-grid">${VIP_PACKAGES.map(p => `<button type="button" class="pkg-card ${p.id===pkg.id?"active":""}" onclick="selectedPkgId='${p.id}';renderPayModal();"><div><strong>${p.title}</strong></div><div class="pkg-price">${p.price} AZN</div></button>`).join("")}</div>
         <div class="method-grid">${PAY_METHODS.map(m => `<button type="button" class="method-btn ${m.id===method.id?"active":""}" onclick="selectedMethodId='${m.id}';renderPayModal();">${m.label}</button>`).join("")}</div>
         <div class="pay-details-box"><strong>${method.label}</strong> • ${pkg.price} AZN • #${item?.id || ""}</div>
-        <button type="button" class="btn btn-gold" onclick="createPayOrder()">OK</button>`;
+        <button type="button" class="btn btn-gold" onclick="createPayOrder()">Sifariş yarat</button>`;
     }
-    function createPayOrder() { const item = getListings().find(x => x.id === Number(selectedOrderListingId)); if (!item) return; const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[1], method = PAY_METHODS.find(m => m.id === selectedMethodId) || PAY_METHODS[0], orders = getOrders(); const ord = { id: "PAY-" + String(Date.now()).slice(-5), listingId: item.id, pkgId: pkg.id, pkgTitle: pkg.title, amount: pkg.price, methodId: method.id, methodLabel: method.label, status: "pending", date: new Date().toLocaleString() }; orders.unshift(ord); saveOrders(orders); syncOrderSupabase(ord); renderPayModal(); }
+    function createPayOrder() { const item = getListings().find(x => x.id === Number(selectedOrderListingId)); if (!item) return; const pkg = VIP_PACKAGES.find(p => p.id === selectedPkgId) || VIP_PACKAGES[1], method = PAY_METHODS.find(m => m.id === selectedMethodId) || PAY_METHODS[0], orders = getOrders(); const ord = { id: "PAY-" + String(Date.now()).slice(-5), listingId: item.id, pkgId: pkg.id, pkgTitle: pkg.title, amount: pkg.price, methodId: method.id, methodLabel: method.label, status: "pending", date: new Date().toLocaleString() }; orders.unshift(ord); saveOrders(orders); syncOrderSupabase(ord); showToast(`Sifariş yaradıldı: ${ord.id}`); renderPayModal(); }
 
-    async function deleteListing(id) { const item = getListings().find(x => x.id === id); if (!item || !canManageListing(item)) return; await deleteListingSupabase(id); saveListings(getListings().filter(x => x.id !== id)); closeListingPage(true); render(); }
+    async function deleteListing(id) { const item = getListings().find(x => x.id === id); if (!item || !canManageListing(item)) return; await deleteListingSupabase(id); saveListings(getListings().filter(x => x.id !== id)); closeListingPage(true); render(); showToast("Elan silindi"); }
     function compressImage(file, maxSize = 900, quality = 0.72) { return new Promise((res) => { const fr = new FileReader(); fr.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, maxSize / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", quality)); }; img.src = fr.result; }; fr.readAsDataURL(file); }); }
     async function handleFileUpload(ev) { for (const f of [...(ev.target.files || [])].slice(0, 8)) if (f.type.startsWith("image/")) uploadedImgs.push(await compressImage(f)); renderPreview(); }
-    function renderPreview() { document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) => `<div class="preview-item"><img src="${src}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`).join(""); }
+    function renderPreview() { document.getElementById("uploadedPreview").innerHTML = uploadedImgs.map((src,i) => `<div class="preview-item"><img src="${escapeHtml(src)}" /><button type="button" class="preview-del" onclick="uploadedImgs.splice(${i},1);renderPreview();">×</button></div>`).join(""); }
 
-    async function generateWithAI() {
+    async function generateWithAI(isRewrite = false) {
       const note = (document.getElementById("aiNoteInput")?.value || "").trim();
+      const instruction = (document.getElementById("aiInstructionInput")?.value || "").trim();
+      const statusEl = document.getElementById("aiStatus");
       const cfg = getPayCfg();
-      const res = await fetch(`${getEdgeFunctionsBase()}/generate-listing`, { method: "POST", headers: { "Content-Type": "application/json", "apikey": cfg.sbKey, "Authorization": `Bearer ${cfg.sbKey}` }, body: JSON.stringify({ note }) });
-      const data = await res.json().catch(() => ({}));
-      if (data.title) document.getElementById("pTitle").value = data.title;
-      if (data.description) document.getElementById("pDesc").value = data.description;
+      if (statusEl) statusEl.textContent = "AI cavab hazırlayır...";
+      try {
+        const res = await fetch(`${getEdgeFunctionsBase()}/generate-listing`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": cfg.sbKey, "Authorization": `Bearer ${cfg.sbKey}` },
+          body: JSON.stringify({ note, instruction, rewrite: !!isRewrite, category: document.getElementById("pCat")?.value || "" })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (data.title) document.getElementById("pTitle").value = data.title;
+        if (data.description) document.getElementById("pDesc").value = data.description;
+        if (statusEl) statusEl.textContent = "AI mətnləri doldurdu.";
+      } catch (e) {
+        if (statusEl) statusEl.textContent = e.message || "AI xətası";
+      }
     }
 
     function openPostModal(presetCat = null) {
@@ -1795,6 +1830,7 @@
       document.getElementById("editId").value = String(item.id); document.getElementById("pCat").value = item.cat; document.getElementById("pCity").value = item.city; document.getElementById("pTitle").value = item.title;
       document.getElementById("pPriceMode").value = item.priceMode || "fixed"; togglePriceInput(); document.getElementById("pPrice").value = item.price || 0;
       document.getElementById("pPhone").value = item.phone || ""; document.getElementById("pSeller").value = item.seller || ""; document.getElementById("pDesc").value = item.desc || "";
+      uploadedImgs = Array.isArray(item.imgs) ? item.imgs.map(sanitizeUrl).filter(Boolean) : [];
       renderPreview(); renderPostSpecs(item.specs || {}); syncSelectedCatHeader(); document.getElementById("postModal").classList.add("open");
     }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); if (id === "cabinetModal" || id === "messagesModal") document.getElementById("mobileNav").style.display = "grid"; }
@@ -1805,8 +1841,27 @@
       const user = getSessionUser(); if (!user) { openCabinetModal(); return; }
       const editId = Number(document.getElementById("editId").value || 0), cat = document.getElementById("pCat").value, specs = {};
       document.querySelectorAll("#postSpecsWrap [data-spec]").forEach(el => { if (el.value !== "") specs[el.dataset.spec] = el.type === "number" ? Number(el.value) : el.value; });
-      const imgs = uploadedImgs.length ? uploadedImgs : [FALLBACK_IMG];
-      const payload = { title: document.getElementById("pTitle").value.trim() || cat, cat, city: document.getElementById("pCity").value, priceMode: document.getElementById("pPriceMode").value, price: Number(document.getElementById("pPrice").value || 0), oldPrice: 0, phone: document.getElementById("pPhone").value.trim(), ownerPhone: normalizePhone(user.phone || document.getElementById("pPhone").value), ownerEmail: normalizeEmail(user.email || ""), seller: document.getElementById("pSeller").value.trim() || "Satıcı", imgs, desc: document.getElementById("pDesc").value.trim(), vip: false, urgent: false, credit: document.getElementById("pCredit").checked, specs };
+      const extraLinks = (document.getElementById("pImgs")?.value || "").split(/[\s,]+/).map(sanitizeUrl).filter(Boolean);
+      const imgs = [...uploadedImgs, ...extraLinks];
+      const finalImgs = imgs.length ? imgs : [FALLBACK_IMG];
+      const payload = {
+        title: document.getElementById("pTitle").value.trim() || cat,
+        cat,
+        city: document.getElementById("pCity").value,
+        priceMode: document.getElementById("pPriceMode").value,
+        price: Number(document.getElementById("pPrice").value || 0),
+        oldPrice: 0,
+        phone: document.getElementById("pPhone").value.trim(),
+        ownerPhone: normalizePhone(user.phone || document.getElementById("pPhone").value),
+        ownerEmail: normalizeEmail(user.email || ""),
+        seller: document.getElementById("pSeller").value.trim() || "Satıcı",
+        imgs: finalImgs,
+        desc: document.getElementById("pDesc").value.trim(),
+        vip: !!document.getElementById("pVip")?.checked,
+        urgent: !!document.getElementById("pUrgent")?.checked,
+        credit: !!document.getElementById("pCredit")?.checked,
+        specs
+      };
       const list = getListings();
       let savedId = editId;
       if (editId) { const i = list.findIndex(x => x.id === editId); if (i !== -1) list[i] = { ...list[i], ...payload }; }
@@ -1814,7 +1869,7 @@
       saveListings(list);
       const savedObj = list.find(x => x.id === savedId);
       if (savedObj) await upsertListingSupabase(savedObj);
-      closeModal("postModal"); setView("all");
+      closeModal("postModal"); setView("all"); showToast("Elan yadda saxlanıldı");
     }
 
     try {
