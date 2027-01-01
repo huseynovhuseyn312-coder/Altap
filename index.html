@@ -1085,7 +1085,18 @@
       return "";
     }
 
-    function trCat(cat) { return currentLang === "ru" ? (CAT_RU[cat] || cat) : cat; }
+    function pickCatalogLabel(row) {
+      if (!row) return "";
+      if (currentLang === "ru") return row.name_ru || CAT_RU[row.name] || row.name_az || row.name || "";
+      if (currentLang === "en") return row.name_en || row.name_az || row.name || "";
+      return row.name_az || row.name || "";
+    }
+
+    function trCat(cat) {
+      const row = Array.isArray(dbCatalog.tree) ? dbCatalog.tree.find(r => r.name === cat || r.slug === cat) : null;
+      if (row) return pickCatalogLabel(row);
+      return currentLang === "ru" ? (CAT_RU[cat] || cat) : cat;
+    }
     function trSpecLabel(key) { return currentLang === "ru" ? (SPEC_LABELS_RU[key] || SPEC_LABELS[key] || key) : (SPEC_LABELS[key] || key); }
     function trDate(label) {
       if (!label) return "";
@@ -1286,10 +1297,10 @@
       const base = c.sbUrl.replace(/\/$/, "");
       try {
         const [treeRes, brandsRes, modelsRes, attrsRes] = await Promise.all([
-          fetch(`${base}/rest/v1/category_tree_view?is_active=eq.true&order=sort_order.asc,name.asc`, { headers: sbHeaders() }),
-          fetch(`${base}/rest/v1/brands?is_active=eq.true&order=name.asc`, { headers: sbHeaders() }),
-          fetch(`${base}/rest/v1/models?is_active=eq.true&order=name.asc`, { headers: sbHeaders() }),
-          fetch(`${base}/rest/v1/category_attributes?order=sort_order.asc,id.asc`, { headers: sbHeaders() })
+          fetch(`${base}/rest/v1/category_tree_view?select=id,name,name_az,name_ru,name_en,slug,parent_id,icon,sort_order,is_active,depth,full_path&is_active=eq.true&order=depth.asc,sort_order.asc,name.asc`, { headers: sbHeaders() }),
+          fetch(`${base}/rest/v1/brands?select=id,category_id,name,slug,is_popular,sort_order,is_active&order=is_popular.desc,sort_order.asc,name.asc`, { headers: sbHeaders() }),
+          fetch(`${base}/rest/v1/models?select=*&order=name.asc`, { headers: sbHeaders() }),
+          fetch(`${base}/rest/v1/category_attributes?select=id,category_id,name,name_az,name_ru,name_en,attribute_key,field_type,options,unit,is_filterable,is_required,sort_order&order=sort_order.asc,id.asc`, { headers: sbHeaders() })
         ]);
         if (!treeRes.ok) throw new Error("Catalog HTTP " + treeRes.status);
 
@@ -1306,14 +1317,17 @@
 
         for (const r of tree) {
           catIdByName[r.name] = Number(r.id);
+          if (r.slug) catIdByName[r.slug] = Number(r.id);
           catNameById[Number(r.id)] = r.name;
         }
         for (const b of brands) {
+          if (b.is_active === false) continue;
           const cid = Number(b.category_id);
           if (!brandsByCatId[cid]) brandsByCatId[cid] = [];
           brandsByCatId[cid].push(b);
         }
         for (const m of models) {
+          if (m.is_active === false) continue;
           const bid = Number(m.brand_id);
           if (!modelsByBrandId[bid]) modelsByBrandId[bid] = [];
           modelsByBrandId[bid].push(m);
@@ -1869,12 +1883,14 @@
       const rows = [];
       for (const m of mains) {
         const subs = getSubCategoryRows(m.name);
-        if (normalizeText(trCat(m.name)).includes(q) || normalizeText(m.name).includes(q)) {
-          rows.push({ name: m.name, label: trCat(m.name), subCount: subs.length });
+        const mLabel = pickCatalogLabel(m) || trCat(m.name);
+        if (normalizeText(mLabel).includes(q) || normalizeText(m.name).includes(q)) {
+          rows.push({ name: m.name, label: mLabel, subCount: subs.length });
         }
         for (const s of subs) {
-          if (q && (normalizeText(s.name).includes(q) || normalizeText(m.name).includes(q))) {
-            rows.push({ name: s.name, label: `${trCat(m.name)} › ${s.name}`, subCount: 0 });
+          const sLabel = pickCatalogLabel(s) || s.name;
+          if (q && (normalizeText(sLabel).includes(q) || normalizeText(s.name).includes(q) || normalizeText(mLabel).includes(q))) {
+            rows.push({ name: s.name, label: `${mLabel} › ${sLabel}`, subCount: 0 });
           }
         }
       }
@@ -2024,7 +2040,7 @@
     function renderDynamicFilters() {
       const wrap = document.getElementById("dynamicFilters");
       const dbBrands = getDbBrandsForCatName(activeCat);
-      const dbAttrs = getDbAttrsForCatName(activeCat);
+      const dbAttrs = getDbAttrsForCatName(activeCat).filter(a => a.is_filterable !== false);
       const fields = CATEGORY_FILTERS[activeCat] || [];
 
       if (!fields.length && !dbBrands.length && !dbAttrs.length) {
@@ -2065,10 +2081,11 @@
         for (const a of dbAttrs.slice(0, 4)) {
           const val = specFilterValues[a.attribute_key] || "";
           const opts = Array.isArray(a.options) ? a.options : [];
+          const aLbl = pickCatalogLabel(a) || a.name;
           if (a.field_type === "select" && opts.length) {
-            parts.push(`<select onchange="onSpecFilterChange('${escapeHtml(a.attribute_key)}', this.value)"><option value="">${escapeHtml(a.name)}: ${t("all_items")}</option>${opts.map(o => `<option value="${escapeHtml(o)}" ${val===o?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select>`);
+            parts.push(`<select onchange="onSpecFilterChange('${escapeHtml(a.attribute_key)}', this.value)"><option value="">${escapeHtml(aLbl)}: ${t("all_items")}</option>${opts.map(o => `<option value="${escapeHtml(o)}" ${val===o?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select>`);
           } else {
-            parts.push(`<input type="${a.field_type === "number" ? "number" : "text"}" value="${escapeHtml(val)}" placeholder="${escapeHtml(a.name)}" oninput="onSpecFilterChange('${escapeHtml(a.attribute_key)}', this.value)" />`);
+            parts.push(`<input type="${a.field_type === "number" ? "number" : "text"}" value="${escapeHtml(val)}" placeholder="${escapeHtml(aLbl)}${a.unit ? ` (${escapeHtml(a.unit)})` : ""}" oninput="onSpecFilterChange('${escapeHtml(a.attribute_key)}', this.value)" />`);
           }
         }
       }
@@ -2094,7 +2111,7 @@
       const subs = getSubCategoryRows(cat);
       if (subs.length) {
         subWrap.style.display = "";
-        subSel.innerHTML = `<option value="">Alt kateqoriya seçin (opsional)</option>` + subs.map(s => `<option value="${escapeHtml(s.name)}" ${selectedSub === s.name ? "selected" : ""}>${escapeHtml(s.name)}</option>`).join("");
+        subSel.innerHTML = `<option value="">Alt kateqoriya seçin (opsional)</option>` + subs.map(s => `<option value="${escapeHtml(s.name)}" ${selectedSub === s.name ? "selected" : ""}>${escapeHtml(pickCatalogLabel(s) || s.name)}</option>`).join("");
       } else {
         subWrap.style.display = "none";
         subSel.innerHTML = "";
@@ -2149,10 +2166,11 @@
       for (const a of dbAttrs) {
         const val = existing[a.attribute_key] ?? "";
         const opts = Array.isArray(a.options) ? a.options : [];
+        const aLbl = `${pickCatalogLabel(a) || a.name}${a.unit ? ` (${a.unit})` : ""}`;
         if (a.field_type === "select" && opts.length) {
-          parts.push(`<div><label class="muted">${escapeHtml(a.name)}</label><select id="ps_${escapeHtml(a.attribute_key)}" data-spec="${escapeHtml(a.attribute_key)}"><option value="">${escapeHtml(a.name)}</option>${opts.map(o => `<option value="${escapeHtml(o)}" ${String(val)===String(o)?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select></div>`);
+          parts.push(`<div><label class="muted">${escapeHtml(aLbl)}</label><select id="ps_${escapeHtml(a.attribute_key)}" data-spec="${escapeHtml(a.attribute_key)}"><option value="">${escapeHtml(aLbl)}</option>${opts.map(o => `<option value="${escapeHtml(o)}" ${String(val)===String(o)?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select></div>`);
         } else {
-          parts.push(`<div><label class="muted">${escapeHtml(a.name)}</label><input id="ps_${escapeHtml(a.attribute_key)}" data-spec="${escapeHtml(a.attribute_key)}" type="${a.field_type === "number" ? "number" : "text"}" value="${escapeHtml(val)}" /></div>`);
+          parts.push(`<div><label class="muted">${escapeHtml(aLbl)}</label><input id="ps_${escapeHtml(a.attribute_key)}" data-spec="${escapeHtml(a.attribute_key)}" type="${a.field_type === "number" ? "number" : "text"}" value="${escapeHtml(val)}" /></div>`);
         }
       }
       wrap.innerHTML = parts.join("");
@@ -2228,7 +2246,7 @@
       if (sort === "vip") scored.sort((a,b) => (b.item.vip ? 1 : 0) - (a.item.vip ? 1 : 0) || b.item.id - a.item.id);
       else if (sort === "new") scored.sort((a,b) => b.item.id - a.item.id);
       else if (sort === "views") scored.sort((a,b) => (b.item.views||0) - (a.item.views||0));
-      else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - a.item.price);
+      else if (sort === "priceAsc") scored.sort((a,b) => a.item.price - b.item.price);
       else if (sort === "priceDesc") scored.sort((a,b) => b.item.price - a.item.price);
       else scored.sort((a,b) => b.score - a.score || b.item.id - a.item.id);
 
