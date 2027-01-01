@@ -1143,15 +1143,19 @@
       "Abşeron", "Biləsuvar", "Cəlilabad", "Masallı", "Quba", "Qəbələ", "Şamaxı", "Salyan", "Sabirabad", "İmişli"
     ];
 
+    const VEHICLE_SPECS = [
+      { key: "brand", label: "Marka", type: "select", options: CAR_BRANDS },
+      { key: "model", label: "Model", type: "model" },
+      { key: "fuel", label: "Yanacaq", type: "select", options: ["Benzin", "Dizel", "Hibrid", "Elektrik"] },
+      { key: "gearbox", label: "Sürətlər qutusu", type: "select", options: ["Avtomat", "Mexaniki", "Variator"] },
+      { key: "yearMin", label: "İl (min)", type: "number", isMinFor: "year" },
+      { key: "yearMax", label: "İl (maks)", type: "number", isMaxFor: "year" }
+    ];
+
     const CATEGORY_FILTERS = {
-      "Avtomobil": [
-        { key: "brand", label: "Marka", type: "select", options: CAR_BRANDS },
-        { key: "model", label: "Model", type: "model" },
-        { key: "fuel", label: "Yanacaq", type: "select", options: ["Benzin", "Dizel", "Hibrid", "Elektrik"] },
-        { key: "gearbox", label: "Sürətlər qutusu", type: "select", options: ["Avtomat", "Mexaniki", "Variator"] },
-        { key: "yearMin", label: "İl (min)", type: "number", isMinFor: "year" },
-        { key: "yearMax", label: "İl (maks)", type: "number", isMaxFor: "year" }
-      ],
+      "Avtomobil": VEHICLE_SPECS,
+      "Nəqliyyat": VEHICLE_SPECS,
+      "Minik avtomobilləri": VEHICLE_SPECS,
       "Əmlak": [
         { key: "dealType", label: "Növ", type: "select", options: ["Satış", "Kirayə (aylıq)", "Kirayə (günlük)"] },
         { key: "rooms", label: "Otaq", type: "select", options: ["1", "2", "3", "4", "5+"] },
@@ -1167,6 +1171,31 @@
         { key: "condition", label: "Vəziyyət", type: "select", options: ["Yeni", "İdeal"] }
       ]
     };
+
+    function isVehicleCategoryName(name) {
+      const s = normalizeText(name || "");
+      return s.includes("avtomobil") || s.includes("neqliyyat") || s.includes("minik");
+    }
+
+    function getVehicleBrands(cat, parentCat) {
+      const dbBrands = [
+        ...getDbBrandsForCatName(cat),
+        ...getDbBrandsForCatName(parentCat)
+      ];
+      const names = [...new Set(dbBrands.map(b => b.name).filter(Boolean))];
+      if (names.length) return names;
+      return isVehicleCategoryName(cat) || isVehicleCategoryName(parentCat) ? CAR_BRANDS : [];
+    }
+
+    function getVehicleModels(cat, parentCat, brand) {
+      const dbModels = [
+        ...getDbModelsForBrandName(cat, brand),
+        ...getDbModelsForBrandName(parentCat, brand)
+      ];
+      const names = [...new Set(dbModels.map(m => m.name).filter(Boolean))];
+      if (names.length) return names;
+      return CAR_MODELS[brand] || [];
+    }
 
     const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#f4f4f6"/><text x="50%" y="50%" fill="#b88b1e" font-family="sans-serif" font-size="34" text-anchor="middle" dominant-baseline="middle">Altap</text></svg>`);
     const DEFAULT_LISTINGS = [
@@ -2076,7 +2105,7 @@
       const wrap = document.getElementById("dynamicFilters");
       const dbBrands = getDbBrandsForCatName(activeCat);
       const dbAttrs = getDbAttrsForCatName(activeCat).filter(a => a.is_filterable !== false);
-      const fields = CATEGORY_FILTERS[activeCat] || [];
+      const fields = CATEGORY_FILTERS[activeCat] || (isVehicleCategoryName(activeCat) ? VEHICLE_SPECS : []);
 
       if (!fields.length && !dbBrands.length && !dbAttrs.length) {
         wrap.innerHTML = "";
@@ -2092,13 +2121,12 @@
           const val = specFilterValues[f.key] || "";
           const lbl = trSpecLabel(f.key) || f.label;
           if (f.key === "brand") {
-            const list = dbBrands.length ? dbBrands.map(b => b.name) : CAR_BRANDS;
+            const list = getVehicleBrands(activeCat, "").length ? getVehicleBrands(activeCat, "") : CAR_BRANDS;
             return `<select onchange="onSpecFilterChange('brand', this.value)"><option value="">${lbl}: ${t("all_items")}</option>${list.map(b => `<option value="${escapeHtml(b)}" ${val===b?"selected":""}>${escapeHtml(b)}${brandCounts[b]?` (${brandCounts[b]})`:""}</option>`).join("")}</select>`;
           }
           if (f.type === "model") {
             const brand = specFilterValues.brand || "";
-            const dbModels = getDbModelsForBrandName(activeCat, brand).map(m => m.name);
-            const list = dbModels.length ? dbModels : (CAR_MODELS[brand] || []);
+            const list = getVehicleModels(activeCat, "", brand);
             return `<select ${brand ? "" : "disabled"} onchange="onSpecFilterChange('model', this.value)"><option value="">${lbl}</option>${list.map(m => `<option value="${escapeHtml(m)}" ${val===m?"selected":""}>${escapeHtml(m)}</option>`).join("")}</select>`;
           }
           if (f.type === "select") return `<select onchange="onSpecFilterChange('${f.key}', this.value)"><option value="">${lbl}: ${t("all_items")}</option>${f.options.map(o => `<option value="${escapeHtml(o)}" ${val===o?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select>`;
@@ -2159,13 +2187,61 @@
     }
     function onPostSubCatChange() {
       const subName = document.getElementById("pSubCat")?.value || "";
-      if (subName) renderPostSpecs({}, subName);
+      renderPostSpecs({}, subName || null);
     }
 
     function renderPostSpecs(existing = {}, effectiveCatName = null) {
-      const cat = effectiveCatName || document.getElementById("pCat").value;
       const parentCat = document.getElementById("pCat").value;
+      const subCat = document.getElementById("pSubCat")?.value || "";
+      const cat = effectiveCatName || subCat || parentCat;
       const wrap = document.getElementById("postSpecsWrap");
+
+      if (isVehicleCategoryName(cat) || isVehicleCategoryName(parentCat)) {
+        const brands = getVehicleBrands(cat, parentCat);
+        const brandVal = existing.brand || "";
+        const models = brandVal ? getVehicleModels(cat, parentCat, brandVal) : [];
+        const modelVal = existing.model || "";
+        const fuelVal = existing.fuel || "";
+        const gearboxVal = existing.gearbox || "";
+        const yearVal = existing.year ?? "";
+
+        wrap.innerHTML = `
+          <div>
+            <label class="muted">${trSpecLabel("brand")}</label>
+            <select id="ps_brand" data-spec="brand" onchange="syncPostModel(this.value)">
+              <option value="">${trSpecLabel("brand")}</option>
+              ${brands.map(b => `<option value="${escapeHtml(b)}" ${brandVal === b ? "selected" : ""}>${escapeHtml(b)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="muted">${trSpecLabel("model")}</label>
+            <select id="ps_model" data-spec="model" ${brandVal ? "" : "disabled"}>
+              <option value="">${trSpecLabel("model")}</option>
+              ${models.map(m => `<option value="${escapeHtml(m)}" ${modelVal === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="muted">${trSpecLabel("fuel")}</label>
+            <select id="ps_fuel" data-spec="fuel">
+              <option value="">${trSpecLabel("fuel")}</option>
+              ${["Benzin", "Dizel", "Hibrid", "Elektrik"].map(o => `<option value="${o}" ${fuelVal === o ? "selected" : ""}>${o}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="muted">${trSpecLabel("gearbox")}</label>
+            <select id="ps_gearbox" data-spec="gearbox">
+              <option value="">${trSpecLabel("gearbox")}</option>
+              ${["Avtomat", "Mexaniki", "Variator"].map(o => `<option value="${o}" ${gearboxVal === o ? "selected" : ""}>${o}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="muted">${trSpecLabel("year")}</label>
+            <input id="ps_year" data-spec="year" type="number" value="${escapeHtml(yearVal)}" placeholder="2020" />
+          </div>
+        `;
+        return;
+      }
+
       const fields = CATEGORY_FILTERS[cat] || CATEGORY_FILTERS[parentCat] || [];
       const dbBrands = getDbBrandsForCatName(cat).length ? getDbBrandsForCatName(cat) : getDbBrandsForCatName(parentCat);
       const dbAttrs = getDbAttrsForCatName(cat).length ? getDbAttrsForCatName(cat) : getDbAttrsForCatName(parentCat);
@@ -2176,8 +2252,7 @@
           const lbl = trSpecLabel(f.key) || f.label;
           if (f.type === "model") {
             const brand = existing.brand || "";
-            const dbModels = (getDbModelsForBrandName(cat, brand).length ? getDbModelsForBrandName(cat, brand) : getDbModelsForBrandName(parentCat, brand)).map(m => m.name);
-            const list = dbModels.length ? dbModels : (CAR_MODELS[brand] || []);
+            const list = getVehicleModels(cat, parentCat, brand);
             return `<div><label class="muted">${lbl}</label><select id="ps_model" data-spec="model" ${brand?"":"disabled"}><option value="">${lbl}</option>${list.map(m=>`<option value="${escapeHtml(m)}" ${val===m?"selected":""}>${escapeHtml(m)}</option>`).join("")}</select></div>`;
           }
           if (f.type === "select") {
@@ -2194,9 +2269,9 @@
       if (dbBrands.length) {
         const bVal = existing.brand || "";
         parts.push(`<div><label class="muted">Marka</label><select id="ps_brand" data-spec="brand" onchange="syncPostModel(this.value)"><option value="">Marka</option>${dbBrands.map(b => `<option value="${escapeHtml(b.name)}" ${bVal===b.name?"selected":""}>${escapeHtml(b.name)}</option>`).join("")}</select></div>`);
-        const dbModels = getDbModelsForBrandName(cat, bVal);
+        const dbModels = getVehicleModels(cat, parentCat, bVal);
         const mVal = existing.model || "";
-        parts.push(`<div><label class="muted">Model</label><select id="ps_model" data-spec="model" ${bVal?"":"disabled"}><option value="">Model</option>${dbModels.map(m => `<option value="${escapeHtml(m.name)}" ${mVal===m.name?"selected":""}>${escapeHtml(m.name)}</option>`).join("")}</select></div>`);
+        parts.push(`<div><label class="muted">Model</label><select id="ps_model" data-spec="model" ${bVal?"":"disabled"}><option value="">Model</option>${dbModels.map(m => `<option value="${escapeHtml(m)}" ${mVal===m?"selected":""}>${escapeHtml(m)}</option>`).join("")}</select></div>`);
       }
       for (const a of dbAttrs) {
         const val = existing[a.attribute_key] ?? "";
@@ -2212,9 +2287,10 @@
     }
     function syncPostModel(brand) {
       const el = document.getElementById("ps_model"); if (!el) return;
-      const cat = document.getElementById("pSubCat")?.value || document.getElementById("pCat")?.value || "";
-      const dbModels = getDbModelsForBrandName(cat, brand).map(m => m.name);
-      const list = dbModels.length ? dbModels : (CAR_MODELS[brand] || []);
+      const parentCat = document.getElementById("pCat")?.value || "";
+      const subCat = document.getElementById("pSubCat")?.value || "";
+      const cat = subCat || parentCat;
+      const list = getVehicleModels(cat, parentCat, brand);
       el.innerHTML = `<option value="">${trSpecLabel("model")}</option>` + list.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
       el.disabled = !brand;
     }
@@ -2235,7 +2311,7 @@
     function clearFilters() { activeCat = ""; activeSellerPhone = ""; specFilterValues = {}; ["qInput","catSelect","citySelect","minPrice","maxPrice"].forEach(id => document.getElementById(id).value = ""); highlightCatBar(); renderDynamicFilters(); render(); }
     function matchesDynamicSpecs(item) {
       const specs = item.specs || {};
-      const fields = CATEGORY_FILTERS[activeCat] || [];
+      const fields = CATEGORY_FILTERS[activeCat] || (isVehicleCategoryName(activeCat) ? VEHICLE_SPECS : []);
       for (const f of fields) {
         const val = specFilterValues[f.key]; if (!val) continue;
         if (f.isMinFor && Number(specs[f.isMinFor]||0) < Number(val)) return false;
