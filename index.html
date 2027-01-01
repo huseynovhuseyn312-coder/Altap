@@ -733,7 +733,7 @@
         <label class="check-inline"><input id="onlyDiscount" type="checkbox" onchange="render()" /> <span data-i18n="filter.discount">Endirimli</span></label>
         <label class="check-inline"><input id="onlyCredit" type="checkbox" onchange="render()" /> <span data-i18n="filter.credit">Kredit / Barter</span></label>
         <label class="check-inline"><input id="onlyPhoto" type="checkbox" onchange="render()" /> <span data-i18n="filter.photo">Şəkilli</span></label>
-        <button type="button" class="btn" data-i18n="btn.refresh_db" onclick="syncFromSupabase(true)">Bazadan yenilə</button>
+        <button type="button" class="btn" data-i18n="btn.refresh_db" onclick="syncFromSupabase(true);syncCatalogFromSupabase(true);">Bazadan yenilə</button>
         <button type="button" class="btn" data-i18n="btn.reset_demo" onclick="resetDemoData()">Demo bazanı bərpa et</button>
       </div>
     </section>
@@ -892,7 +892,11 @@
               </div>
               <span style="color:#6b7280;font-size:18px;">⌄</span>
             </div>
-            <div style="display:none;"><select id="pCat" onchange="renderPostSpecs();syncSelectedCatHeader();"></select></div>
+            <div style="display:none;"><select id="pCat" onchange="onPostCatChange()"></select></div>
+            <div id="pSubCatWrap" style="display:none;">
+              <label class="muted">Alt kateqoriya</label>
+              <select id="pSubCat" onchange="onPostSubCatChange()"></select>
+            </div>
             <div id="postSpecsWrap" class="form-grid"></div>
           </div>
 
@@ -1095,8 +1099,10 @@
     function catSvg(cat) {
       const map = {
         "Avtomobil": `<svg width="46" height="34" viewBox="0 0 64 40" fill="none"><rect x="8" y="18" width="48" height="13" rx="5" fill="#e86a17"/><path d="M16 19L23 9H41L48 19H16Z" fill="#b88b1e"/><circle cx="19" cy="31" r="5" fill="#151518"/><circle cx="45" cy="31" r="5" fill="#151518"/></svg>`,
+        "Nəqliyyat": `<svg width="46" height="34" viewBox="0 0 64 40" fill="none"><rect x="8" y="18" width="48" height="13" rx="5" fill="#e86a17"/><path d="M16 19L23 9H41L48 19H16Z" fill="#b88b1e"/><circle cx="19" cy="31" r="5" fill="#151518"/><circle cx="45" cy="31" r="5" fill="#151518"/></svg>`,
         "Ehtiyat hissələri": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" stroke="#b88b1e" stroke-width="5"/><circle cx="24" cy="24" r="5" fill="#e86a17"/></svg>`,
         "Əmlak": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M8 22L24 9L40 22V40H8V22Z" fill="#e0b741"/><rect x="19" y="26" width="10" height="14" rx="2" fill="#151518"/></svg>`,
+        "Daşınmaz əmlak": `<svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M8 22L24 9L40 22V40H8V22Z" fill="#e0b741"/><rect x="19" y="26" width="10" height="14" rx="2" fill="#151518"/></svg>`,
         "Saat & Lüks": `<svg width="38" height="40" viewBox="0 0 44 48" fill="none"><circle cx="22" cy="24" r="13" fill="#151518" stroke="#b88b1e" stroke-width="4"/><circle cx="22" cy="24" r="2.5" fill="#e0b741"/></svg>`,
         "Elektronika": `<svg width="42" height="38" viewBox="0 0 56 44" fill="none"><rect x="8" y="6" width="32" height="24" rx="3" fill="#3a5a8c"/><rect x="42" y="14" width="10" height="20" rx="2.5" fill="#b88b1e"/></svg>`
       };
@@ -1185,11 +1191,20 @@
     };
     const INFO_SIDE_ORDER = ["help", "terms", "paid", "rules", "privacy", "about", "shops", "ads", "business"];
 
-    const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17", HIDDEN_THREADS_KEY = "altap_hidden_threads_v1", DELETED_MSG_IDS_KEY = "altap_deleted_msg_ids_v1", I18N_KEY = "altap_i18n_v1";
+    const STORAGE_KEY = "altap_listings_v17", FAV_KEY = "altap_favs_v17", RECENT_KEY = "altap_recent_v17", COMPARE_KEY = "altap_compare_v17", REPORTS_KEY = "altap_reports_v17", HISTORY_KEY = "altap_history_v17", ORDERS_KEY = "altap_orders_v17", PAYCFG_KEY = "altap_paycfg_v17", SESSION_KEY = "altap_session_v17", MESSAGES_KEY = "altap_messages_v17", HIDDEN_THREADS_KEY = "altap_hidden_threads_v1", DELETED_MSG_IDS_KEY = "altap_deleted_msg_ids_v1", I18N_KEY = "altap_i18n_v1", CATALOG_CACHE_KEY = "altap_catalog_cache_v1";
     let activeCat = "", activeView = "all", activeSellerPhone = "", currentPageId = null, currentImgs = [], currentImgIdx = 0, specFilterValues = {}, uploadedImgs = [], historyTimer = null;
     let selectedPkgId = "vip7", selectedMethodId = "m10", selectedOrderListingId = null, currentLang = "az", activeMsgTab = "all";
     let pendingOtpEmail = "", activeChatListingId = null, activeChatPeerEmail = "", suppressNextClick = false;
     let i18nMap = safeRead(I18N_KEY, { az: {}, ru: {} });
+
+    let dbCatalog = safeRead(CATALOG_CACHE_KEY, {
+      tree: [],
+      brandsByCatId: {},
+      modelsByBrandId: {},
+      attrsByCatId: {},
+      catIdByName: {},
+      catNameById: {}
+    });
 
     function safeRead(key, fb) { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fb; } catch { return fb; } }
     function safeWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
@@ -1242,6 +1257,84 @@
     function hasSupabase() { const c = getPayCfg(); return !!(c.sbUrl && c.sbKey); }
     function sbHeaders() { const c = getPayCfg(); return { "Content-Type": "application/json", "apikey": c.sbKey, "Authorization": `Bearer ${c.sbKey}`, "Prefer": "resolution=merge-duplicates" }; }
     function getEdgeFunctionsBase() { return `${(getPayCfg().sbUrl || DEFAULT_SB_URL).replace(/\/$/, "")}/functions/v1`; }
+
+    function getAllCategoryNames() {
+      if (Array.isArray(dbCatalog.tree) && dbCatalog.tree.length) {
+        const names = dbCatalog.tree.map(r => r.name).filter(Boolean);
+        return [...new Set([...CATEGORIES, ...names])];
+      }
+      return CATEGORIES;
+    }
+
+    function getMainCategoryRows() {
+      if (Array.isArray(dbCatalog.tree) && dbCatalog.tree.length) {
+        return dbCatalog.tree.filter(r => r.parent_id == null);
+      }
+      return CATEGORIES.map((name, i) => ({ id: i + 1, name, slug: name, parent_id: null, parent_slug: null, sort_order: i + 1 }));
+    }
+
+    function getSubCategoryRows(parentName) {
+      if (!Array.isArray(dbCatalog.tree) || !dbCatalog.tree.length) return [];
+      const parent = dbCatalog.tree.find(r => r.name === parentName || r.slug === parentName);
+      if (!parent) return [];
+      return dbCatalog.tree.filter(r => Number(r.parent_id) === Number(parent.id));
+    }
+
+    async function syncCatalogFromSupabase(notify = false) {
+      if (!hasSupabase()) return;
+      const c = getPayCfg();
+      const base = c.sbUrl.replace(/\/$/, "");
+      try {
+        const [treeRes, brandsRes, modelsRes, attrsRes] = await Promise.all([
+          fetch(`${base}/rest/v1/category_tree_view?is_active=eq.true&order=sort_order.asc,name.asc`, { headers: sbHeaders() }),
+          fetch(`${base}/rest/v1/brands?is_active=eq.true&order=name.asc`, { headers: sbHeaders() }),
+          fetch(`${base}/rest/v1/models?is_active=eq.true&order=name.asc`, { headers: sbHeaders() }),
+          fetch(`${base}/rest/v1/category_attributes?order=sort_order.asc,id.asc`, { headers: sbHeaders() })
+        ]);
+        if (!treeRes.ok) throw new Error("Catalog HTTP " + treeRes.status);
+
+        const tree = await treeRes.json();
+        const brands = brandsRes.ok ? await brandsRes.json() : [];
+        const models = modelsRes.ok ? await modelsRes.json() : [];
+        const attrs = attrsRes.ok ? await attrsRes.json() : [];
+
+        const brandsByCatId = {};
+        const modelsByBrandId = {};
+        const attrsByCatId = {};
+        const catIdByName = {};
+        const catNameById = {};
+
+        for (const r of tree) {
+          catIdByName[r.name] = Number(r.id);
+          catNameById[Number(r.id)] = r.name;
+        }
+        for (const b of brands) {
+          const cid = Number(b.category_id);
+          if (!brandsByCatId[cid]) brandsByCatId[cid] = [];
+          brandsByCatId[cid].push(b);
+        }
+        for (const m of models) {
+          const bid = Number(m.brand_id);
+          if (!modelsByBrandId[bid]) modelsByBrandId[bid] = [];
+          modelsByBrandId[bid].push(m);
+        }
+        for (const a of attrs) {
+          const cid = Number(a.category_id);
+          if (!attrsByCatId[cid]) attrsByCatId[cid] = [];
+          attrsByCatId[cid].push(a);
+        }
+
+        dbCatalog = { tree, brandsByCatId, modelsByBrandId, attrsByCatId, catIdByName, catNameById };
+        safeWrite(CATALOG_CACHE_KEY, dbCatalog);
+
+        initSelects(false);
+        render();
+        if (document.getElementById("newCatModal")?.classList.contains("open")) renderNewCatPicker();
+        if (notify) showToast(`Kataloq yeniləndi: ${tree.length} kateqoriya, ${brands.length} marka`);
+      } catch (e) {
+        if (notify) showToast("Kataloq xətası: " + e.message);
+      }
+    }
 
     async function syncTranslationsFromSupabase() {
       if (!hasSupabase()) return;
@@ -1772,8 +1865,20 @@
     }
     function renderNewCatPicker() {
       const q = normalizeText(document.getElementById("newCatSearch").value || "");
-      const items = CATEGORIES.filter(c => normalizeText(trCat(c)).includes(q) || normalizeText(c).includes(q));
-      document.getElementById("newCatList").innerHTML = items.map(c => `<button type="button" class="cat-pick-item" onclick="pickCategoryForPost('${escapeHtml(c)}')"><span class="cat-pick-left"><span class="cat-pick-thumb">${catSvg(c)}</span><span class="cat-pick-title">${escapeHtml(trCat(c))}</span></span><span class="cat-pick-arrow">›</span></button>`).join("") || `<p class="muted">${t("no_results")}</p>`;
+      const mains = getMainCategoryRows();
+      const rows = [];
+      for (const m of mains) {
+        const subs = getSubCategoryRows(m.name);
+        if (normalizeText(trCat(m.name)).includes(q) || normalizeText(m.name).includes(q)) {
+          rows.push({ name: m.name, label: trCat(m.name), subCount: subs.length });
+        }
+        for (const s of subs) {
+          if (q && (normalizeText(s.name).includes(q) || normalizeText(m.name).includes(q))) {
+            rows.push({ name: s.name, label: `${trCat(m.name)} › ${s.name}`, subCount: 0 });
+          }
+        }
+      }
+      document.getElementById("newCatList").innerHTML = rows.map(r => `<button type="button" class="cat-pick-item" onclick="pickCategoryForPost('${escapeHtml(r.name)}')"><span class="cat-pick-left"><span class="cat-pick-thumb">${catSvg(r.name)}</span><span class="cat-pick-title">${escapeHtml(r.label)}${r.subCount ? ` <span class="muted">(${r.subCount})</span>` : ""}</span></span><span class="cat-pick-arrow">›</span></button>`).join("") || `<p class="muted">${t("no_results")}</p>`;
     }
     function pickCategoryForPost(cat) { closeModal("newCatModal"); openPostModal(cat); }
 
@@ -1869,21 +1974,28 @@
       const curCity = document.getElementById("citySelect").value;
       const curPCat = document.getElementById("pCat").value;
       const curPCity = document.getElementById("pCity").value;
-      document.getElementById("catSelect").innerHTML = `<option value="">${t("all_cats")}</option>` + CATEGORIES.map(c => `<option value="${c}" ${curCat===c?"selected":""}>${trCat(c)}</option>`).join("");
-      document.getElementById("pCat").innerHTML = CATEGORIES.map(c => `<option value="${c}" ${curPCat===c?"selected":""}>${trCat(c)}</option>`).join("");
+      const mainRows = getMainCategoryRows();
+      const mainNames = mainRows.map(r => r.name);
+      const allCatNames = getAllCategoryNames();
+
+      document.getElementById("catSelect").innerHTML = `<option value="">${t("all_cats")}</option>` + allCatNames.map(c => `<option value="${escapeHtml(c)}" ${curCat===c?"selected":""}>${escapeHtml(trCat(c))}</option>`).join("");
+      document.getElementById("pCat").innerHTML = allCatNames.map(c => `<option value="${escapeHtml(c)}" ${curPCat===c?"selected":""}>${escapeHtml(trCat(c))}</option>`).join("");
+
       const cityOpts = REGIONS.map(r => `<option value="${r}">${r}</option>`).join("");
       document.getElementById("citySelect").innerHTML = `<option value="">${t("all_regions")}</option>` + cityOpts;
       document.getElementById("citySelect").value = curCity;
       document.getElementById("pCity").innerHTML = cityOpts;
       if (curPCity) document.getElementById("pCity").value = curPCity;
+
       document.getElementById("catCardsRow").innerHTML =
         `<button type="button" class="cat-card ${activeCat===""?"active":""}" data-cat="" onclick="selectCat('')"><div class="cat-card-box">${catSvg("Katalog")}</div><span class="cat-card-label">${t("catalog")}</span></button>` +
-        CATEGORIES.map(c => `<button type="button" class="cat-card ${activeCat===c?"active":""}" data-cat="${c}" onclick="selectCat('${c}')"><div class="cat-card-box">${catSvg(c)}</div><span class="cat-card-label">${trCat(c)}</span></button>`).join("");
+        mainNames.map(c => `<button type="button" class="cat-card ${activeCat===c?"active":""}" data-cat="${escapeHtml(c)}" onclick="selectCat('${escapeHtml(c)}')"><div class="cat-card-box">${catSvg(c)}</div><span class="cat-card-label">${escapeHtml(trCat(c))}</span></button>`).join("");
       document.getElementById("catBar").innerHTML =
         `<button class="cat-pill ${activeCat===""?"active":""}" data-cat="" onclick="selectCat('')">${t("all_items")}</button>` +
-        CATEGORIES.map(c => `<button class="cat-pill ${activeCat===c?"active":""}" data-cat="${c}" onclick="selectCat('${c}')">${trCat(c)}</button>`).join("");
+        mainNames.map(c => `<button class="cat-pill ${activeCat===c?"active":""}" data-cat="${escapeHtml(c)}" onclick="selectCat('${escapeHtml(c)}')">${escapeHtml(trCat(c))}</button>`).join("");
+
       renderDynamicFilters();
-      if (rebuildSpecs) { renderPostSpecs(); syncSelectedCatHeader(); }
+      if (rebuildSpecs) { syncPostSubCategories(); renderPostSpecs(); syncSelectedCatHeader(); }
     }
     function onCategoryChange() { activeCat = document.getElementById("catSelect").value; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
     function selectCat(cat) { activeCat = cat; document.getElementById("catSelect").value = cat; specFilterValues = {}; highlightCatBar(); renderDynamicFilters(); render(); }
@@ -1892,19 +2004,75 @@
       document.querySelectorAll(".cat-card").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat));
     }
 
+    function getDbBrandsForCatName(catName) {
+      const cid = dbCatalog.catIdByName?.[catName];
+      if (!cid) return [];
+      return dbCatalog.brandsByCatId?.[cid] || [];
+    }
+    function getDbModelsForBrandName(catName, brandName) {
+      const brands = getDbBrandsForCatName(catName);
+      const b = brands.find(x => x.name === brandName);
+      if (!b) return [];
+      return dbCatalog.modelsByBrandId?.[Number(b.id)] || [];
+    }
+    function getDbAttrsForCatName(catName) {
+      const cid = dbCatalog.catIdByName?.[catName];
+      if (!cid) return [];
+      return dbCatalog.attrsByCatId?.[cid] || [];
+    }
+
     function renderDynamicFilters() {
-      const wrap = document.getElementById("dynamicFilters"), fields = CATEGORY_FILTERS[activeCat] || [];
-      if (!fields.length) { wrap.innerHTML = ""; wrap.classList.add("empty"); return; }
+      const wrap = document.getElementById("dynamicFilters");
+      const dbBrands = getDbBrandsForCatName(activeCat);
+      const dbAttrs = getDbAttrsForCatName(activeCat);
+      const fields = CATEGORY_FILTERS[activeCat] || [];
+
+      if (!fields.length && !dbBrands.length && !dbAttrs.length) {
+        wrap.innerHTML = "";
+        wrap.classList.add("empty");
+        return;
+      }
       wrap.classList.remove("empty");
       const brandCounts = getBrandCounts(getListings());
-      wrap.innerHTML = fields.map(f => {
-        const val = specFilterValues[f.key] || "";
-        const lbl = trSpecLabel(f.key) || f.label;
-        if (f.key === "brand") return `<select onchange="onSpecFilterChange('brand', this.value)"><option value="">${lbl}: ${t("all_items")}</option>${CAR_BRANDS.map(b => `<option value="${b}" ${val===b?"selected":""}>${b}${brandCounts[b]?` (${brandCounts[b]})`:""}</option>`).join("")}</select>`;
-        if (f.type === "model") { const brand = specFilterValues.brand || ""; return `<select ${brand ? "" : "disabled"} onchange="onSpecFilterChange('model', this.value)"><option value="">${lbl}</option>${(CAR_MODELS[brand] || []).map(m => `<option value="${m}" ${val===m?"selected":""}>${m}</option>`).join("")}</select>`; }
-        if (f.type === "select") return `<select onchange="onSpecFilterChange('${f.key}', this.value)"><option value="">${lbl}: ${t("all_items")}</option>${f.options.map(o => `<option value="${o}" ${val===o?"selected":""}>${o}</option>`).join("")}</select>`;
-        return `<input type="number" value="${val}" placeholder="${lbl}" oninput="onSpecFilterChange('${f.key}', this.value)" />`;
-      }).join("");
+      const parts = [];
+
+      if (fields.length) {
+        parts.push(...fields.map(f => {
+          const val = specFilterValues[f.key] || "";
+          const lbl = trSpecLabel(f.key) || f.label;
+          if (f.key === "brand") {
+            const list = dbBrands.length ? dbBrands.map(b => b.name) : CAR_BRANDS;
+            return `<select onchange="onSpecFilterChange('brand', this.value)"><option value="">${lbl}: ${t("all_items")}</option>${list.map(b => `<option value="${escapeHtml(b)}" ${val===b?"selected":""}>${escapeHtml(b)}${brandCounts[b]?` (${brandCounts[b]})`:""}</option>`).join("")}</select>`;
+          }
+          if (f.type === "model") {
+            const brand = specFilterValues.brand || "";
+            const dbModels = getDbModelsForBrandName(activeCat, brand).map(m => m.name);
+            const list = dbModels.length ? dbModels : (CAR_MODELS[brand] || []);
+            return `<select ${brand ? "" : "disabled"} onchange="onSpecFilterChange('model', this.value)"><option value="">${lbl}</option>${list.map(m => `<option value="${escapeHtml(m)}" ${val===m?"selected":""}>${escapeHtml(m)}</option>`).join("")}</select>`;
+          }
+          if (f.type === "select") return `<select onchange="onSpecFilterChange('${f.key}', this.value)"><option value="">${lbl}: ${t("all_items")}</option>${f.options.map(o => `<option value="${escapeHtml(o)}" ${val===o?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select>`;
+          return `<input type="number" value="${escapeHtml(val)}" placeholder="${escapeHtml(lbl)}" oninput="onSpecFilterChange('${f.key}', this.value)" />`;
+        }));
+      } else {
+        if (dbBrands.length) {
+          const val = specFilterValues.brand || "";
+          parts.push(`<select onchange="onSpecFilterChange('brand', this.value)"><option value="">Marka: ${t("all_items")}</option>${dbBrands.map(b => `<option value="${escapeHtml(b.name)}" ${val===b.name?"selected":""}>${escapeHtml(b.name)}</option>`).join("")}</select>`);
+          const brand = specFilterValues.brand || "";
+          const dbModels = getDbModelsForBrandName(activeCat, brand);
+          const mVal = specFilterValues.model || "";
+          parts.push(`<select ${brand ? "" : "disabled"} onchange="onSpecFilterChange('model', this.value)"><option value="">Model</option>${dbModels.map(m => `<option value="${escapeHtml(m.name)}" ${mVal===m.name?"selected":""}>${escapeHtml(m.name)}</option>`).join("")}</select>`);
+        }
+        for (const a of dbAttrs.slice(0, 4)) {
+          const val = specFilterValues[a.attribute_key] || "";
+          const opts = Array.isArray(a.options) ? a.options : [];
+          if (a.field_type === "select" && opts.length) {
+            parts.push(`<select onchange="onSpecFilterChange('${escapeHtml(a.attribute_key)}', this.value)"><option value="">${escapeHtml(a.name)}: ${t("all_items")}</option>${opts.map(o => `<option value="${escapeHtml(o)}" ${val===o?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select>`);
+          } else {
+            parts.push(`<input type="${a.field_type === "number" ? "number" : "text"}" value="${escapeHtml(val)}" placeholder="${escapeHtml(a.name)}" oninput="onSpecFilterChange('${escapeHtml(a.attribute_key)}', this.value)" />`);
+          }
+        }
+      }
+      wrap.innerHTML = parts.join("");
     }
     function onSpecFilterChange(k, v) { specFilterValues[k] = v; if (k === "brand") specFilterValues.model = ""; renderDynamicFilters(); render(); }
 
@@ -1918,19 +2086,83 @@
       wrap.querySelectorAll(".active-chip").forEach((b, i) => { b.onclick = () => { chips[i].clear(); render(); }; });
     }
 
-    function renderPostSpecs(existing = {}) {
-      const cat = document.getElementById("pCat").value, wrap = document.getElementById("postSpecsWrap"), fields = CATEGORY_FILTERS[cat] || [];
-      wrap.innerHTML = fields.filter(f => !f.isMinFor && !f.isMaxFor).map(f => {
-        const val = existing[f.key] ?? "";
-        const lbl = trSpecLabel(f.key) || f.label;
-        if (f.type === "model") { const brand = existing.brand || ""; return `<div><label class="muted">${lbl}</label><select id="ps_model" data-spec="model" ${brand?"":"disabled"}><option value="">${lbl}</option>${(CAR_MODELS[brand] || []).map(m=>`<option value="${m}" ${val===m?"selected":""}>${m}</option>`).join("")}</select></div>`; }
-        if (f.type === "select") { const h = f.key === "brand" ? `onchange="syncPostModel(this.value)"` : ""; return `<div><label class="muted">${lbl}</label><select id="ps_${f.key}" data-spec="${f.key}" ${h}><option value="">${lbl}</option>${f.options.map(o=>`<option value="${o}" ${val===o?"selected":""}>${o}</option>`).join("")}</select></div>`; }
-        return `<div><label class="muted">${lbl}</label><input id="ps_${f.key}" data-spec="${f.key}" type="number" value="${val}" /></div>`;
-      }).join("");
+    function syncPostSubCategories(selectedSub = "") {
+      const cat = document.getElementById("pCat")?.value || "";
+      const subWrap = document.getElementById("pSubCatWrap");
+      const subSel = document.getElementById("pSubCat");
+      if (!subWrap || !subSel) return;
+      const subs = getSubCategoryRows(cat);
+      if (subs.length) {
+        subWrap.style.display = "";
+        subSel.innerHTML = `<option value="">Alt kateqoriya seçin (opsional)</option>` + subs.map(s => `<option value="${escapeHtml(s.name)}" ${selectedSub === s.name ? "selected" : ""}>${escapeHtml(s.name)}</option>`).join("");
+      } else {
+        subWrap.style.display = "none";
+        subSel.innerHTML = "";
+      }
+    }
+    function onPostCatChange() {
+      syncPostSubCategories("");
+      renderPostSpecs();
+      syncSelectedCatHeader();
+    }
+    function onPostSubCatChange() {
+      const subName = document.getElementById("pSubCat")?.value || "";
+      if (subName) renderPostSpecs({}, subName);
+    }
+
+    function renderPostSpecs(existing = {}, effectiveCatName = null) {
+      const cat = effectiveCatName || document.getElementById("pCat").value;
+      const parentCat = document.getElementById("pCat").value;
+      const wrap = document.getElementById("postSpecsWrap");
+      const fields = CATEGORY_FILTERS[cat] || CATEGORY_FILTERS[parentCat] || [];
+      const dbBrands = getDbBrandsForCatName(cat).length ? getDbBrandsForCatName(cat) : getDbBrandsForCatName(parentCat);
+      const dbAttrs = getDbAttrsForCatName(cat).length ? getDbAttrsForCatName(cat) : getDbAttrsForCatName(parentCat);
+
+      if (fields.length) {
+        wrap.innerHTML = fields.filter(f => !f.isMinFor && !f.isMaxFor).map(f => {
+          const val = existing[f.key] ?? "";
+          const lbl = trSpecLabel(f.key) || f.label;
+          if (f.type === "model") {
+            const brand = existing.brand || "";
+            const dbModels = (getDbModelsForBrandName(cat, brand).length ? getDbModelsForBrandName(cat, brand) : getDbModelsForBrandName(parentCat, brand)).map(m => m.name);
+            const list = dbModels.length ? dbModels : (CAR_MODELS[brand] || []);
+            return `<div><label class="muted">${lbl}</label><select id="ps_model" data-spec="model" ${brand?"":"disabled"}><option value="">${lbl}</option>${list.map(m=>`<option value="${escapeHtml(m)}" ${val===m?"selected":""}>${escapeHtml(m)}</option>`).join("")}</select></div>`;
+          }
+          if (f.type === "select") {
+            const list = f.key === "brand" && dbBrands.length ? dbBrands.map(b => b.name) : f.options;
+            const h = f.key === "brand" ? `onchange="syncPostModel(this.value)"` : "";
+            return `<div><label class="muted">${lbl}</label><select id="ps_${f.key}" data-spec="${f.key}" ${h}><option value="">${lbl}</option>${list.map(o=>`<option value="${escapeHtml(o)}" ${val===o?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select></div>`;
+          }
+          return `<div><label class="muted">${lbl}</label><input id="ps_${f.key}" data-spec="${f.key}" type="number" value="${escapeHtml(val)}" /></div>`;
+        }).join("");
+        return;
+      }
+
+      const parts = [];
+      if (dbBrands.length) {
+        const bVal = existing.brand || "";
+        parts.push(`<div><label class="muted">Marka</label><select id="ps_brand" data-spec="brand" onchange="syncPostModel(this.value)"><option value="">Marka</option>${dbBrands.map(b => `<option value="${escapeHtml(b.name)}" ${bVal===b.name?"selected":""}>${escapeHtml(b.name)}</option>`).join("")}</select></div>`);
+        const dbModels = getDbModelsForBrandName(cat, bVal);
+        const mVal = existing.model || "";
+        parts.push(`<div><label class="muted">Model</label><select id="ps_model" data-spec="model" ${bVal?"":"disabled"}><option value="">Model</option>${dbModels.map(m => `<option value="${escapeHtml(m.name)}" ${mVal===m.name?"selected":""}>${escapeHtml(m.name)}</option>`).join("")}</select></div>`);
+      }
+      for (const a of dbAttrs) {
+        const val = existing[a.attribute_key] ?? "";
+        const opts = Array.isArray(a.options) ? a.options : [];
+        if (a.field_type === "select" && opts.length) {
+          parts.push(`<div><label class="muted">${escapeHtml(a.name)}</label><select id="ps_${escapeHtml(a.attribute_key)}" data-spec="${escapeHtml(a.attribute_key)}"><option value="">${escapeHtml(a.name)}</option>${opts.map(o => `<option value="${escapeHtml(o)}" ${String(val)===String(o)?"selected":""}>${escapeHtml(o)}</option>`).join("")}</select></div>`);
+        } else {
+          parts.push(`<div><label class="muted">${escapeHtml(a.name)}</label><input id="ps_${escapeHtml(a.attribute_key)}" data-spec="${escapeHtml(a.attribute_key)}" type="${a.field_type === "number" ? "number" : "text"}" value="${escapeHtml(val)}" /></div>`);
+        }
+      }
+      wrap.innerHTML = parts.join("");
     }
     function syncPostModel(brand) {
       const el = document.getElementById("ps_model"); if (!el) return;
-      el.innerHTML = `<option value="">${trSpecLabel("model")}</option>` + (CAR_MODELS[brand] || []).map(m => `<option value="${m}">${m}</option>`).join("");
+      const cat = document.getElementById("pSubCat")?.value || document.getElementById("pCat")?.value || "";
+      const dbModels = getDbModelsForBrandName(cat, brand).map(m => m.name);
+      const list = dbModels.length ? dbModels : (CAR_MODELS[brand] || []);
+      el.innerHTML = `<option value="">${trSpecLabel("model")}</option>` + list.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
       el.disabled = !brand;
     }
     function syncSelectedCatHeader() {
@@ -1939,7 +2171,7 @@
       if (cat) document.getElementById("postSelectedCatIcon").innerHTML = catSvg(cat);
     }
     function backToCategoryPicker() { closeModal("postModal"); openNewListingPicker(); }
-    function resetPostFormOnly() { document.getElementById("postFormEl")?.reset(); uploadedImgs = []; renderPreview(); renderPostSpecs(); }
+    function resetPostFormOnly() { document.getElementById("postFormEl")?.reset(); uploadedImgs = []; renderPreview(); syncPostSubCategories(""); renderPostSpecs(); }
 
     function setView(v) {
       closeModal("messagesModal"); closeModal("cabinetModal"); closeInfoPage(); closeListingPage(false);
@@ -1950,11 +2182,16 @@
     function clearFilters() { activeCat = ""; activeSellerPhone = ""; specFilterValues = {}; ["qInput","catSelect","citySelect","minPrice","maxPrice"].forEach(id => document.getElementById(id).value = ""); highlightCatBar(); renderDynamicFilters(); render(); }
     function matchesDynamicSpecs(item) {
       const specs = item.specs || {};
-      for (const f of (CATEGORY_FILTERS[activeCat] || [])) {
+      const fields = CATEGORY_FILTERS[activeCat] || [];
+      for (const f of fields) {
         const val = specFilterValues[f.key]; if (!val) continue;
         if (f.isMinFor && Number(specs[f.isMinFor]||0) < Number(val)) return false;
         if (f.isMaxFor && Number(specs[f.isMaxFor]||0) > Number(val)) return false;
         if (!f.isMinFor && !f.isMaxFor && String(specs[f.key]||"") !== String(val)) return false;
+      }
+      for (const [k, val] of Object.entries(specFilterValues)) {
+        if (!val || fields.some(f => f.key === k)) continue;
+        if (String(specs[k]||"") !== String(val)) return false;
       }
       return true;
     }
@@ -1969,13 +2206,14 @@
       const all = getListings();
       renderActiveBrandIndex(all);
 
+      const subNames = activeCat ? getSubCategoryRows(activeCat).map(s => s.name) : [];
       const scored = [];
       for (const item of all) {
         const imgs = Array.isArray(item.imgs) ? item.imgs : [];
         if (activeView === "fav" && !favs.has(item.id)) continue;
         if (activeView === "recent" && !recent.includes(item.id)) continue;
         if (activeSellerPhone && String(item.phone || "").replace(/\D/g, "") !== String(activeSellerPhone).replace(/\D/g, "")) continue;
-        if (activeCat && item.cat !== activeCat) continue;
+        if (activeCat && item.cat !== activeCat && !subNames.includes(item.cat)) continue;
         if (city && item.city !== city) continue;
         if (onlyVip && !item.vip) continue;
         if (onlyUrgent && !item.urgent) continue;
@@ -2142,8 +2380,9 @@
     function openPostModal(presetCat = null) {
       if (!getSessionUser()) { openCabinetModal(); return; }
       document.getElementById("editId").value = ""; document.getElementById("postFormEl").reset();
-      if (presetCat && CATEGORIES.includes(presetCat)) document.getElementById("pCat").value = presetCat;
-      togglePriceInput(); uploadedImgs = []; renderPreview(); renderPostSpecs(); syncSelectedCatHeader(); document.getElementById("postModal").classList.add("open");
+      const allCats = getAllCategoryNames();
+      if (presetCat && allCats.includes(presetCat)) document.getElementById("pCat").value = presetCat;
+      togglePriceInput(); uploadedImgs = []; renderPreview(); syncPostSubCategories(""); renderPostSpecs(); syncSelectedCatHeader(); document.getElementById("postModal").classList.add("open");
     }
     function openEditModal(id) {
       const item = getListings().find(x => x.id === id); if (!item || !canManageListing(item)) return;
@@ -2151,7 +2390,7 @@
       document.getElementById("pPriceMode").value = item.priceMode || "fixed"; togglePriceInput(); document.getElementById("pPrice").value = item.price || 0;
       document.getElementById("pPhone").value = item.phone || ""; document.getElementById("pSeller").value = item.seller || ""; document.getElementById("pDesc").value = item.desc || "";
       uploadedImgs = Array.isArray(item.imgs) ? item.imgs.map(sanitizeUrl).filter(Boolean) : [];
-      renderPreview(); renderPostSpecs(item.specs || {}); syncSelectedCatHeader(); document.getElementById("postModal").classList.add("open");
+      renderPreview(); syncPostSubCategories(""); renderPostSpecs(item.specs || {}); syncSelectedCatHeader(); document.getElementById("postModal").classList.add("open");
     }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); if (id === "cabinetModal" || id === "messagesModal") document.getElementById("mobileNav").style.display = "grid"; }
     function closeOnBackdrop(ev, id) { if (ev.target.id === id) closeModal(id); }
@@ -2159,7 +2398,11 @@
     async function saveListing(ev) {
       ev.preventDefault();
       const user = getSessionUser(); if (!user) { openCabinetModal(); return; }
-      const editId = Number(document.getElementById("editId").value || 0), cat = document.getElementById("pCat").value, specs = {};
+      const editId = Number(document.getElementById("editId").value || 0);
+      const mainCat = document.getElementById("pCat").value;
+      const subCat = document.getElementById("pSubCat")?.value || "";
+      const cat = subCat || mainCat;
+      const specs = {};
       document.querySelectorAll("#postSpecsWrap [data-spec]").forEach(el => { if (el.value !== "") specs[el.dataset.spec] = el.type === "number" ? Number(el.value) : el.value; });
       const extraLinks = (document.getElementById("pImgs")?.value || "").split(/[\s,]+/).map(sanitizeUrl).filter(Boolean);
       const imgs = [...uploadedImgs, ...extraLinks];
@@ -2193,7 +2436,9 @@
     }
 
     try {
-      initSelects(); updateCounters(); render(); syncFromSupabase(false);
+      initSelects(); updateCounters(); render();
+      syncCatalogFromSupabase(false);
+      syncFromSupabase(false);
       applyTranslations(); syncTranslationsFromSupabase();
     } catch (e) { document.getElementById("listingsGrid").innerHTML = `<p class="muted">${escapeHtml(e.message)}</p>`; }
   </script>
